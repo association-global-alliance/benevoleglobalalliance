@@ -323,6 +323,44 @@ nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.9
 .home-stats .wrap{grid-template-columns:repeat(6,1fr)}
 @media(max-width:900px){.home-stats .wrap{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.mission-detail-grid{grid-template-columns:1fr}.apply-actions .btn{flex:1 1 100%}.create-mission-band .btn{width:100%}.home-stats .wrap{grid-template-columns:1fr 1fr}.cat-mission,.mission,.home-mission{padding:18px}}
+/* ---- Messagerie interne + notifications ---- */
+#bellBtn{position:relative;flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg-card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#bellBtn[hidden]{display:none!important}
+#bellBtn svg{width:23px;height:23px;stroke:var(--ink)}
+.bell-badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:.78rem;display:grid;place-items:center;padding:0 6px}
+.bell-badge[hidden]{display:none!important}
+.account-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.account-tabs button{border:1.5px solid var(--line);background:var(--bg-card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font:inherit;min-height:44px}
+.account-tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tab-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--coral);color:#fff;font-size:.78rem;font-weight:800;padding:0 6px;margin-left:6px;vertical-align:middle}
+.tab-badge[hidden]{display:none!important}
+.msg-list{display:flex;flex-direction:column;gap:12px;margin-top:16px;min-width:0}
+.msg-item{display:block;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink);min-width:0}
+.msg-item:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.msg-item.unread{border-color:var(--blue);background:var(--bg-soft)}
+.msg-item-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.msg-item h3{font-size:1.05rem;overflow-wrap:anywhere}
+.msg-item .msg-mission{color:var(--teal);font-weight:700;font-size:.92rem;margin:6px 0 0;overflow-wrap:anywhere}
+.msg-item .msg-preview{color:var(--ink-2);margin:8px 0 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg-date{color:var(--ink-2);font-size:.85rem;white-space:nowrap}
+.unread-badge{background:var(--coral);color:#fff;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.msg-thread{display:flex;flex-direction:column;gap:12px;margin-top:18px;min-width:0}
+.msg-row{display:flex;flex-direction:column;max-width:78%;min-width:0}
+.msg-row.mine{align-self:flex-end;align-items:flex-end}
+.msg-row.theirs{align-self:flex-start;align-items:flex-start}
+.msg-bubble{border-radius:18px;padding:12px 16px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
+.msg-row.mine .msg-bubble{background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg-row.theirs .msg-bubble{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg-meta{color:var(--ink-2);font-size:.82rem;margin-top:5px;overflow-wrap:anywhere}
+.msg-form{margin-top:20px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.msg-form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink);min-height:96px;resize:vertical}
+.msg-form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.notif-item{display:block;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;text-decoration:none;color:var(--ink);min-width:0}
+.notif-item:hover{border-color:var(--blue)}
+.notif-item.unread{border-color:var(--blue);background:var(--bg-soft)}
+.notif-item h3{font-size:1.02rem}
+.notif-item p{color:var(--ink-2);margin:6px 0 0;overflow-wrap:anywhere}
+@media(max-width:560px){.msg-row{max-width:92%}.msg-item,.notif-item{padding:16px}.msg-form{padding:16px}.msg-form-actions .btn{width:100%}.account-tabs button{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -340,6 +378,7 @@ nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.9
       <option value="es">ES · Español</option>
       <option value="de">DE · Deutsch</option>
     </select>
+    <a id="bellBtn" href="#/notifications" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="bell-badge" id="bellBadge" hidden>0</span></a>
     <a class="btn btn-ghost" id="accountBtn" href="#/connexion">Se connecter</a>
     <a class="btn btn-primary" href="#/candidature" data-page-link="candidature">Je deviens bénévole</a>
   </div>
@@ -452,7 +491,7 @@ nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.9
       <div class="steps" style="margin-top:26px">
         <div class="step"><div class="num">1</div><h3>Choisissez un domaine</h3><p>Parcourez les domaines et les missions types, puis repérez ce qui correspond à vos envies et à vos disponibilités.</p></div>
         <div class="step"><div class="num">2</div><h3>Créez votre compte et candidatez</h3><p>Créez votre compte bénévole, puis postulez directement sur le site aux missions publiées par les associations du réseau.</p></div>
-        <div class="step"><div class="num">3</div><h3>Suivez votre candidature</h3><p>L'association concernée accepte ou refuse votre candidature ; vous suivez son statut dans votre compte, puis vous commencez la mission ensemble.</p></div>
+        <div class="step"><div class="num">3</div><h3>Suivez votre candidature</h3><p>L'association concernée accepte ou refuse votre candidature ; vous suivez son statut dans votre compte. Dès l'envoi, une conversation s'ouvre avec l'association dans votre messagerie, et vous êtes prévenu dans vos notifications à chaque réponse.</p></div>
       </div>
     </div>
   </section>
@@ -522,7 +561,7 @@ nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.9
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Choisissez un domaine</h3><p>Parcourez les domaines et les missions types, puis repérez ce qui correspond à vos envies et à vos disponibilités.</p></div>
         <div class="step"><div class="num">2</div><h3>Créez votre compte et candidatez</h3><p>Créez votre compte bénévole, puis postulez directement sur le site aux missions publiées par les associations du réseau.</p></div>
-        <div class="step"><div class="num">3</div><h3>Suivez votre candidature</h3><p>L'association concernée accepte ou refuse votre candidature ; vous suivez son statut dans votre compte, puis vous commencez la mission ensemble.</p></div>
+        <div class="step"><div class="num">3</div><h3>Suivez votre candidature</h3><p>L'association concernée accepte ou refuse votre candidature ; vous suivez son statut dans votre compte. Dès l'envoi, une conversation s'ouvre avec l'association dans votre messagerie, et vous êtes prévenu dans vos notifications à chaque réponse.</p></div>
       </div>
 
       <div class="engage">
@@ -589,7 +628,7 @@ nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.9
       <details><summary>Faut-il de l'expérience pour devenir bénévole ?</summary><p>Non. La plupart des missions types ne demandent aucune expérience : l'association qui vous accueille vous explique ce qu'il y a à faire. Certaines missions spécialisées (traduction, informatique, communication) s'appuient sur des compétences que vous pouvez simplement indiquer dans votre candidature.</p></details>
       <details><summary>Puis-je être bénévole à distance ?</summary><p>Oui. Plusieurs besoins du réseau se font entièrement à distance : communication, réseaux sociaux, traduction, tâches administratives ou informatiques. Précisez-le dans le formulaire.</p></details>
       <details><summary>Combien de temps dois-je donner ?</summary><p>C'est vous qui choisissez : une aide ponctuelle pour un événement, ou un engagement régulier de quelques heures par semaine ou par mois. Vous pouvez arrêter ou faire une pause en prévenant l'association.</p></details>
-      <details><summary>Comment ma candidature est-elle traitée ?</summary><p>Chaque fiche mission contient son formulaire de candidature intégré. Avec un compte bénévole, le formulaire est pré-rempli avec votre profil : vous ajoutez votre motivation, vos disponibilités et vos compétences, puis vous envoyez votre candidature directement depuis la fiche. Elle arrive avec le statut « En attente » chez l'association concernée — ou chez Global Alliance pour les missions types et les missions d'exemple — qui l'accepte ou la refuse ; vous suivez son statut dans votre compte. Sans compte, le formulaire de la fiche vous invite à créer un compte bénévole ou à vous connecter, puis vous ramène directement à la mission.</p></details>
+      <details><summary>Comment ma candidature est-elle traitée ?</summary><p>Chaque fiche mission contient son formulaire de candidature intégré. Avec un compte bénévole, le formulaire est pré-rempli avec votre profil : vous ajoutez votre motivation, vos disponibilités et vos compétences, puis vous envoyez votre candidature directement depuis la fiche. Elle arrive avec le statut « En attente » chez l'association concernée — ou chez Global Alliance pour les missions types et les missions d'exemple — qui l'accepte ou la refuse ; vous suivez son statut dans votre compte. Dès l'envoi de la candidature, une conversation s'ouvre automatiquement entre vous et l'association concernée dans la messagerie de votre compte, et vos notifications vous préviennent des réponses et de la décision. Sans compte, le formulaire de la fiche vous invite à créer un compte bénévole ou à vous connecter, puis vous ramène directement à la mission.</p></details>
       <details><summary>Je représente une association, comment proposer une mission ?</summary><p>Créez un compte association, puis créez votre mission depuis votre compte : titre, domaine, description, lieu, dates et nombre de bénévoles recherchés. Si votre association est marquée « de confiance » par Global Alliance, la mission est publiée directement ; sinon, elle est validée avant publication. Vous recevez ensuite les candidatures des bénévoles dans votre compte.</p></details>
       <details><summary>Mon adresse e-mail est-elle visible par les autres membres ?</summary><p>Non. Votre adresse e-mail sert uniquement à la connexion et n'est jamais affichée publiquement. Vos coordonnées de contact ne sont visibles que par les administrateurs et, pour une candidature, par l'association concernée.</p></details>
       <details><summary>Puis-je choisir le secteur où j'interviens ?</summary><p>Oui. L'annuaire des secteurs répertorie les missions types par région, par département et par ville : ouvrez la page de votre secteur pour voir les missions qui y sont rattachées, puis candidatez — le formulaire reprend automatiquement le secteur choisi. Les missions à distance sont accessibles depuis tous les secteurs, et les missions terrain sont aujourd'hui coordonnées autour du siège de Global Alliance, à Cholet (Maine-et-Loire).</p></details>
@@ -2529,6 +2568,66 @@ PHRASES.push(
 ["Créez votre mission directement sur le site, puis recevez les candidatures des bénévoles dans votre compte.", "Create your assignment directly on the site, then receive volunteers' applications in your account.", "Cree su misión directamente en el sitio y reciba las candidaturas de los voluntarios en su cuenta.", "Erstellen Sie Ihren Einsatz direkt auf der Website und erhalten Sie die Bewerbungen der Freiwilligen in Ihrem Konto."]
 );
 
+/* Traductions : messagerie interne, notifications, e-mails */
+PHRASES.push(
+["Dès l'envoi, une conversation s'ouvre avec l'association dans votre messagerie, et vous êtes prévenu dans vos notifications à chaque réponse.","As soon as you send it, a conversation opens with the association in your messages, and your notifications alert you to every reply.","En cuanto la envía, se abre una conversación con la asociación en su mensajería, y sus notificaciones le avisan de cada respuesta.","Sobald Sie sie senden, öffnet sich eine Konversation mit dem Verein in Ihren Nachrichten, und Ihre Benachrichtigungen melden Ihnen jede Antwort."],
+["Dès l'envoi de la candidature, une conversation s'ouvre automatiquement entre vous et l'association concernée dans la messagerie de votre compte, et vos notifications vous préviennent des réponses et de la décision.","As soon as the application is sent, a conversation automatically opens between you and the association concerned in your account messages, and your notifications alert you to replies and to the decision.","En cuanto se envía la candidatura, se abre automáticamente una conversación entre usted y la asociación correspondiente en la mensajería de su cuenta, y sus notificaciones le avisan de las respuestas y de la decisión.","Sobald die Bewerbung gesendet ist, öffnet sich automatisch eine Konversation zwischen Ihnen und dem betreffenden Verein in den Nachrichten Ihres Kontos, und Ihre Benachrichtigungen melden Ihnen Antworten und die Entscheidung."],
+["Messages","Messages","Mensajes","Nachrichten"],
+["Mon profil","My profile","Mi perfil","Mein Profil"],
+["E-mail de notification (facultatif)","Notification email (optional)","Correo de notificación (opcional)","Benachrichtigungs-E-Mail (optional)"],
+["Facultatif : cette adresse sert uniquement à vous prévenir par e-mail (nouveau message, candidature reçue, acceptée ou refusée). Elle n'est jamais affichée publiquement.","Optional: this address is used only to alert you by email (new message, application received, accepted or refused). It is never displayed publicly.","Opcional: esta dirección sirve únicamente para avisarle por correo (nuevo mensaje, candidatura recibida, aceptada o rechazada). Nunca se muestra públicamente.","Optional: Diese Adresse dient nur dazu, Sie per E-Mail zu benachrichtigen (neue Nachricht, Bewerbung erhalten, angenommen oder abgelehnt). Sie wird nie öffentlich angezeigt."],
+["Pour recevoir aussi ces alertes par e-mail, ajoutez votre e-mail de notification dans votre profil ci-dessus.","To also receive these alerts by email, add your notification email to your profile above.","Para recibir también estas alertas por correo, añada su correo de notificación en su perfil arriba.","Um diese Hinweise auch per E-Mail zu erhalten, hinterlegen Sie oben in Ihrem Profil Ihre Benachrichtigungs-E-Mail."],
+["Candidature envoyée ✓ La messagerie n'a pas encore pu s'ouvrir : retrouvez votre candidature dans votre compte, la conversation s'ouvrira depuis votre messagerie.","Application sent ✓ Messaging could not open yet: find your application in your account, the conversation will open from your messages.","Candidatura enviada ✓ La mensajería aún no ha podido abrirse: encuentre su candidatura en su cuenta, la conversación se abrirá desde su mensajería.","Bewerbung gesendet ✓ Die Nachrichten konnten noch nicht geöffnet werden: Sie finden Ihre Bewerbung in Ihrem Konto, die Konversation öffnet sich aus Ihren Nachrichten."],
+["Messagerie","Messages","Mensajería","Nachrichten"],
+["Notifications","Notifications","Notificaciones","Benachrichtigungen"],
+["Nouveau message","New message","Nuevo mensaje","Neue Nachricht"],
+["Nouvelle candidature","New application","Nueva candidatura","Neue Bewerbung"],
+["Candidature acceptée","Application accepted","Candidatura aceptada","Bewerbung angenommen"],
+["Candidature refusée","Application refused","Candidatura rechazada","Bewerbung abgelehnt"],
+["Ouvrir la conversation","Open the conversation","Abrir la conversación","Konversation öffnen"],
+["Ouvrir ma messagerie","Open my messages","Abrir mi mensajería","Meine Nachrichten öffnen"],
+["Retour aux messages","Back to messages","Volver a los mensajes","Zurück zu den Nachrichten"],
+["Écrire un message…","Write a message…","Escribir un mensaje…","Nachricht schreiben…"],
+["Votre message","Your message","Su mensaje","Ihre Nachricht"],
+["Envoyer le message","Send the message","Enviar el mensaje","Nachricht senden"],
+["Message envoyé ✓","Message sent ✓","Mensaje enviado ✓","Nachricht gesendet ✓"],
+["Non lu","Unread","No leído","Ungelesen"],
+["Tout marquer comme lu","Mark all as read","Marcar todo como leído","Alle als gelesen markieren"],
+["Supprimer la conversation","Delete the conversation","Eliminar la conversación","Konversation löschen"],
+["Confirmer la suppression","Confirm deletion","Confirmar la eliminación","Löschen bestätigen"],
+["Conversation supprimée ✓","Conversation deleted ✓","Conversación eliminada ✓","Konversation gelöscht ✓"],
+["conversations","conversations","conversaciones","Konversationen"],
+["Mission :","Assignment:","Misión:","Einsatz:"],
+["Quand un bénévole candidate à une mission, une conversation s'ouvre automatiquement entre le bénévole et l'association concernée. Retrouvez ici toutes vos conversations, liées à chaque mission.","When a volunteer applies to an assignment, a conversation automatically opens between the volunteer and the association concerned. Find all your conversations here, linked to each assignment.","Cuando un voluntario se postula a una misión, se abre automáticamente una conversación entre el voluntario y la asociación correspondiente. Encuentre aquí todas sus conversaciones, vinculadas a cada misión.","Wenn sich eine Freiwillige auf einen Einsatz bewirbt, öffnet sich automatisch eine Konversation zwischen der Freiwilligen und dem betreffenden Verein. Hier finden Sie alle Ihre Konversationen, verknüpft mit jedem Einsatz."],
+["Vous n'avez pas encore de conversation. Dès que vous candidatez à une mission — ou qu'un bénévole candidate à une de vos missions — la conversation s'ouvre ici automatiquement.","You have no conversation yet. As soon as you apply to an assignment — or a volunteer applies to one of your assignments — the conversation opens here automatically.","Aún no tiene ninguna conversación. En cuanto se postule a una misión — o un voluntario se postule a una de sus misiones — la conversación se abrirá aquí automáticamente.","Sie haben noch keine Konversation. Sobald Sie sich auf einen Einsatz bewerben — oder eine Freiwillige sich auf einen Ihrer Einsätze bewirbt — öffnet sich die Konversation hier automatisch."],
+["Aucune conversation pour le moment.","No conversations yet.","Ninguna conversación por el momento.","Noch keine Konversationen."],
+["Aucun message dans cette conversation pour le moment. Écrivez le premier ci-dessous.","No message in this conversation yet. Write the first one below.","Ningún mensaje en esta conversación por el momento. Escriba el primero abajo.","Noch keine Nachricht in dieser Konversation. Schreiben Sie unten die erste."],
+["Cette conversation est introuvable ou ne vous est pas accessible.","This conversation could not be found or is not accessible to you.","Esta conversación no se encuentra o no es accesible para usted.","Diese Konversation wurde nicht gefunden oder ist für Sie nicht zugänglich."],
+["Connectez-vous pour voir vos messages et vos notifications.","Sign in to see your messages and notifications.","Inicie sesión para ver sus mensajes y notificaciones.","Melden Sie sich an, um Ihre Nachrichten und Benachrichtigungen zu sehen."],
+["Vous êtes prévenu ici quand vous recevez un message, quand un bénévole candidate à une de vos missions et quand votre candidature est acceptée ou refusée.","You are alerted here when you receive a message, when a volunteer applies to one of your assignments and when your application is accepted or refused.","Aquí se le avisa cuando recibe un mensaje, cuando un voluntario se postula a una de sus misiones y cuando su candidatura es aceptada o rechazada.","Hier werden Sie benachrichtigt, wenn Sie eine Nachricht erhalten, wenn sich eine Freiwillige auf einen Ihrer Einsätze bewirbt und wenn Ihre Bewerbung angenommen oder abgelehnt wird."],
+["Aucune notification pour le moment.","No notifications yet.","Ninguna notificación por el momento.","Noch keine Benachrichtigungen."],
+["Toutes les notifications sont marquées comme lues ✓","All notifications are marked as read ✓","Todas las notificaciones están marcadas como leídas ✓","Alle Benachrichtigungen sind als gelesen markiert ✓"],
+["Lecture seule : vous voyez cette conversation en tant qu'administrateur, sans y participer.","Read-only: you are viewing this conversation as an administrator, without taking part in it.","Solo lectura: ve esta conversación como administrador, sin participar en ella.","Nur Lesen: Sie sehen diese Konversation als Administrator, ohne daran teilzunehmen."],
+["Toutes les conversations du site, entre bénévoles et associations. Cliquez pour lire le fil ; la suppression est réservée aux administrateurs.","All the site's conversations, between volunteers and associations. Click to read the thread; deletion is reserved for administrators.","Todas las conversaciones del sitio, entre voluntarios y asociaciones. Haga clic para leer el hilo; la eliminación está reservada a los administradores.","Alle Konversationen der Website, zwischen Freiwilligen und Vereinen. Klicken Sie, um den Verlauf zu lesen; das Löschen ist Administratoren vorbehalten."],
+["Aucune conversation ne correspond à ce filtre.","No conversation matches this filter.","Ninguna conversación coincide con este filtro.","Keine Konversation entspricht diesem Filter."],
+["Candidature envoyée ✓ Une conversation est ouverte avec l'association : vous pouvez lui écrire dès maintenant.","Application sent ✓ A conversation is open with the association: you can write to them right away.","Candidatura enviada ✓ Se ha abierto una conversación con la asociación: puede escribirle ahora mismo.","Bewerbung gesendet ✓ Eine Konversation mit dem Verein ist geöffnet: Sie können ihm sofort schreiben."],
+["Candidature envoyée ✓ Vous pouvez suivre son statut « En attente » dans votre compte et écrire à l'association depuis votre messagerie.","Application sent ✓ You can track its \"Pending\" status in your account and write to the association from your messages.","Candidatura enviada ✓ Puede seguir su estado «En espera» en su cuenta y escribir a la asociación desde su mensajería.","Bewerbung gesendet ✓ Sie können ihren Status „Ausstehend“ in Ihrem Konto verfolgen und dem Verein aus Ihren Nachrichten schreiben."],
+["E-mails","Emails","Correos electrónicos","E-Mails"],
+["Configuration des e-mails (EmailJS)","Email configuration (EmailJS)","Configuración de correos (EmailJS)","E-Mail-Konfiguration (EmailJS)"],
+["Service ID EmailJS","EmailJS Service ID","Service ID de EmailJS","EmailJS Service ID"],
+["Template ID EmailJS","EmailJS Template ID","Template ID de EmailJS","EmailJS Template ID"],
+["Clé publique EmailJS","EmailJS public key","Clave pública de EmailJS","Öffentlicher EmailJS-Schlüssel"],
+["Enregistrer la configuration","Save the configuration","Guardar la configuración","Konfiguration speichern"],
+["Configuration des e-mails enregistrée ✓","Email configuration saved ✓","Configuración de correos guardada ✓","E-Mail-Konfiguration gespeichert ✓"],
+["Envoyer un e-mail de test à Global Alliance","Send a test email to Global Alliance","Enviar un correo de prueba a Global Alliance","Test-E-Mail an Global Alliance senden"],
+["E-mail de test envoyé ✓ Vérifiez la boîte association.globalalliance@gmail.com.","Test email sent ✓ Check the association.globalalliance@gmail.com inbox.","Correo de prueba enviado ✓ Compruebe la bandeja association.globalalliance@gmail.com.","Test-E-Mail gesendet ✓ Prüfen Sie das Postfach association.globalalliance@gmail.com."],
+["Remplissez d'abord les trois champs EmailJS, puis enregistrez la configuration.","First fill in the three EmailJS fields, then save the configuration.","Rellene primero los tres campos de EmailJS y guarde la configuración.","Füllen Sie zuerst die drei EmailJS-Felder aus und speichern Sie die Konfiguration."],
+["Textes des e-mails envoyés","Texts of the emails sent","Textos de los correos enviados","Texte der gesendeten E-Mails"],
+["Les e-mails partent via EmailJS, un service d'envoi qui fonctionne depuis le navigateur, sans serveur. Tant que les trois champs ci-dessous sont vides, aucun e-mail n'est envoyé ni simulé : seules les notifications dans le compte fonctionnent. Une fois la configuration remplie, un e-mail est déclenché sur les mêmes événements (nouveau message, nouvelle candidature, candidature acceptée ou refusée) lorsque l'adresse du destinataire est connue du site — pour Global Alliance, association.globalalliance@gmail.com. Les e-mails partent vers l'e-mail de notification que chaque membre choisit d'ajouter à son profil ; sans cette adresse, seule la notification dans le compte est créée.","Emails are sent via EmailJS, a sending service that works from the browser, with no server. While the three fields below are empty, no email is sent or simulated: only in-account notifications work. Once the configuration is filled in, an email is triggered on the same events (new message, new application, application accepted or refused) when the recipient's address is known to the site — for Global Alliance, association.globalalliance@gmail.com. Emails go to the notification email each member chooses to add to their profile; without that address, only the in-account notification is created.","Los correos se envían mediante EmailJS, un servicio de envío que funciona desde el navegador, sin servidor. Mientras los tres campos siguientes estén vacíos, no se envía ni se simula ningún correo: solo funcionan las notificaciones en la cuenta. Una vez completada la configuración, se activa un correo en los mismos eventos (nuevo mensaje, nueva candidatura, candidatura aceptada o rechazada) cuando la dirección del destinatario es conocida por el sitio — para Global Alliance, association.globalalliance@gmail.com. Los correos se envían al correo de notificación que cada miembro elige añadir a su perfil; sin esa dirección, solo se crea la notificación en la cuenta.","E-Mails werden über EmailJS versendet, einen Versanddienst, der aus dem Browser funktioniert, ohne Server. Solange die drei Felder unten leer sind, wird keine E-Mail gesendet oder simuliert: Nur die Benachrichtigungen im Konto funktionieren. Ist die Konfiguration ausgefüllt, wird bei denselben Ereignissen (neue Nachricht, neue Bewerbung, Bewerbung angenommen oder abgelehnt) eine E-Mail ausgelöst, wenn die Adresse des Empfängers der Website bekannt ist — für Global Alliance association.globalalliance@gmail.com. E-Mails gehen an die Benachrichtigungs-E-Mail, die jedes Mitglied freiwillig in seinem Profil hinterlegt; ohne diese Adresse wird nur die Benachrichtigung im Konto erstellt."],
+["Dans le modèle EmailJS, mettez {{to_email}} comme destinataire, {{sujet}} comme objet, et {{message}} comme corps. Devant {{lien}}, mettez l'adresse du site : https://associationglobalalliance.github.io/benevoleglobalalliance/ — les variables {{nom}} et {{mission}} sont aussi disponibles.","In the EmailJS template, put {{to_email}} as the recipient, {{sujet}} as the subject, and {{message}} as the body. Before {{lien}}, put the site address: https://associationglobalalliance.github.io/benevoleglobalalliance/ — the {{nom}} and {{mission}} variables are also available.","En la plantilla de EmailJS, ponga {{to_email}} como destinatario, {{sujet}} como asunto y {{message}} como cuerpo. Delante de {{lien}}, ponga la dirección del sitio: https://associationglobalalliance.github.io/benevoleglobalalliance/ — las variables {{nom}} y {{mission}} también están disponibles.","Setzen Sie in der EmailJS-Vorlage {{to_email}} als Empfänger, {{sujet}} als Betreff und {{message}} als Text. Vor {{lien}} setzen Sie die Website-Adresse: https://associationglobalalliance.github.io/benevoleglobalalliance/ — die Variablen {{nom}} und {{mission}} stehen ebenfalls zur Verfügung."],
+["Votre adresse e-mail sert uniquement à la connexion : elle n'est jamais affichée publiquement. Vos coordonnées de contact ne sont visibles que par les administrateurs et, pour une candidature, par l'association concernée. Vos messages ne sont visibles que par vous, l'association concernée et les administrateurs.","Your email address is used only for signing in: it is never displayed publicly. Your contact details are visible only to administrators and, for an application, to the association concerned. Your messages are visible only to you, the association concerned and administrators.","Su dirección de correo sirve únicamente para iniciar sesión: nunca se muestra públicamente. Sus datos de contacto solo son visibles para los administradores y, en el caso de una candidatura, para la asociación correspondiente. Sus mensajes solo son visibles para usted, la asociación correspondiente y los administradores.","Ihre E-Mail-Adresse dient nur zur Anmeldung: Sie wird nie öffentlich angezeigt. Ihre Kontaktdaten sind nur für Administratoren und, bei einer Bewerbung, für den betreffenden Verein sichtbar. Ihre Nachrichten sind nur für Sie, den betreffenden Verein und Administratoren sichtbar."]
+);
+
 /* ================= COMPTES, MISSIONS D'ASSOCIATIONS, CANDIDATURES, ADMINISTRATION =================
    Même principe que les autres sites de Julien : comptes Firebase Auth +
    Firestore, projet indépendant « benevoles-global-alliance ». Si la
@@ -2548,7 +2647,16 @@ PHRASES.push(
    - missions/{id} : mission créée par une association, statut « Publiée »
      si l'association est de confiance, sinon « En attente de validation ».
    - candidatures/{id} : candidature d'un bénévole à une mission publiée,
-     statut « En attente », puis « Acceptée » ou « Refusée ». */
+     statut « En attente », puis « Acceptée » ou « Refusée ».
+   - conversations/{candidatureId} + sous-collection messages : messagerie
+     interne ouverte automatiquement à l'envoi d'une candidature, entre le
+     bénévole et l'association (associationId vide = Global Alliance, répondue
+     par un administrateur). participants, dernierMessage, compteurs non lus
+     unreadBenevole / unreadAssociation.
+   - notifications/{id} : centre de notifications (message, nouvelle
+     candidature, candidature acceptée/refusée), destinataireId, lu.
+   - config/emailjs : configuration EmailJS (serviceId, templateId,
+     publicKey) saisie par l'admin ; vide = aucun e-mail envoyé. */
 var FIREBASE_CONFIG={
   apiKey:"AIzaSyDUrFisLGCSB5jZr6c17KyHvO5_iGqOcYo",
   authDomain:"benevoles-global-alliance.firebaseapp.com",
@@ -2559,9 +2667,9 @@ var FIREBASE_CONFIG={
 };
 var FB={ready:false,auth:null,db:null,user:null,profile:null,profileLoaded:false};
 var publishedMissions=[];
-var EMAIL_MENTION="Votre adresse e-mail sert uniquement à la connexion : elle n'est jamais affichée publiquement. Vos coordonnées de contact ne sont visibles que par les administrateurs et, pour une candidature, par l'association concernée.";
+var EMAIL_MENTION="Votre adresse e-mail sert uniquement à la connexion : elle n'est jamais affichée publiquement. Vos coordonnées de contact ne sont visibles que par les administrateurs et, pour une candidature, par l'association concernée. Vos messages ne sont visibles que par vous, l'association concernée et les administrateurs.";
 function fbConfigured(){
-  return !!FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId==="benevoles-global-alliance"&&typeof window!=="undefined"&&!!window.firebase;
+  return typeof FIREBASE_CONFIG!=="undefined"&&!!FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.projectId==="benevoles-global-alliance"&&typeof window!=="undefined"&&!!window.firebase;
 }
 function initialMissionStatus(confiance){ return confiance?"Publiée":"En attente de validation"; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
@@ -2596,11 +2704,11 @@ function missionZ(m){
   return z.length?z:["national"];
 }
 function publishedItems(){
-  return publishedMissions.filter(function(m){ return m.statut==="Publiée"; }).map(function(m){
+  return (publishedMissions||[]).filter(function(m){ return m.statut==="Publiée"; }).map(function(m){
     return {kind:"asso",id:m.id,t:m.titre||"",d:m.domaine||"",place:m.lieuType||"terrain",rythme:m.rythme||"ponctuel",z:missionZ(m),desc:m.description||"",taches:m.taches||"",competences:m.competences||"",associationId:m.associationId||"",associationNom:m.associationNom||"",dates:m.dates||"",nombreBenevoles:m.nombreBenevoles||"",ville:m.ville||"",lieuPrecis:m.lieuPrecis||"",statut:m.statut};
   });
 }
-if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess,POSTES_ADMIN:POSTES_ADMIN,isAdminPoste:isAdminPoste,exampleMissions:(typeof exampleMissions!=="undefined"?exampleMissions:[]),buildCandidatureData:buildCandidatureData,inlineApplyHTML:inlineApplyHTML};
+if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess,POSTES_ADMIN:POSTES_ADMIN,isAdminPoste:isAdminPoste,exampleMissions:(typeof exampleMissions!=="undefined"?exampleMissions:[]),buildCandidatureData:buildCandidatureData,inlineApplyHTML:inlineApplyHTML,buildConversationData:buildConversationData,openingMessageText:openingMessageText,emailTexts:emailTexts};
 function sectorLabelFromFields(m){
   if(m.lieuType==="distance") return "Partout — à distance";
   var parts=[];
@@ -2617,10 +2725,19 @@ function statusBadge(statut){
 }
 function updateAccountBtn(){
   var b=document.getElementById("accountBtn"); if(!b) return;
-  b.textContent=FB.user?"Mon compte":"Se connecter";
+  var total=(FB.unreadMsg||0)+(FB.unreadNotif||0);
+  b.textContent=FB.user?("Mon compte"+(total>0?" ("+total+")":"")):"Se connecter";
   b.setAttribute("href",FB.user?"#/compte":"#/connexion");
+  var bell=document.getElementById("bellBtn"), badge=document.getElementById("bellBadge");
+  if(bell) bell.hidden=!FB.user;
+  if(badge){ badge.hidden=!(FB.user&&(FB.unreadNotif||0)>0); badge.textContent=String(FB.unreadNotif||0); }
+  var tm=document.getElementById("tabBadgeMessages"), tn=document.getElementById("tabBadgeNotifications");
+  if(tm){ tm.hidden=!(FB.unreadMsg>0); tm.textContent=String(FB.unreadMsg||0); }
+  if(tn){ tn.hidden=!(FB.unreadNotif>0); tn.textContent=String(FB.unreadNotif||0); }
+  if(window.translateDom) translateDom(b);
 }
 function accountShell(title,kicker,inner){
+  if(typeof stopMsgPageListeners==="function") stopMsgPageListeners();
   homeMain.hidden=true; app.hidden=false;
   app.innerHTML='<div class="wrap"><nav class="breadcrumb"><button type="button" data-home="top">Accueil</button><span>›</span><span aria-current="page">'+esc(title)+'</span></nav>'
     +'<div class="cat-hero"><p class="kicker" style="color:var(--amber)">'+esc(kicker)+'</p><h1>'+esc(title)+'</h1></div>'
@@ -2795,14 +2912,31 @@ document.addEventListener("submit",function(e){
   fields.motivation=fields.motivation.trim(); fields.disponibilites=fields.disponibilites.trim();
   fields.competences=fields.competences.trim(); fields.telephone=fields.telephone.trim();
   if(btn){ btn.disabled=true; btn.textContent="Envoi en cours…"; if(window.translateDom) translateDom(btn); }
+  var candData=null;
   FB.db.collection("candidatures").where("benevoleId","==",FB.user.uid).where("missionId","==",target.id).get().then(function(snap){
     if(snap&&!snap.empty){ showMsg("Vous avez déjà candidaté à cette mission. Suivez son statut dans votre compte."); if(btn){ btn.disabled=false; btn.textContent="Envoyer ma candidature"; } return null; }
-    var data=buildCandidatureData(target,FB.profile||{},fields,FB.user.uid);
-    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-    return FB.db.collection("candidatures").add(data);
+    candData=buildCandidatureData(target,FB.profile||{},fields,FB.user.uid);
+    candData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    return FB.db.collection("candidatures").add(candData);
+  }).then(function(res){
+    if(!res) return null;
+    /* Conversation ouverte automatiquement + notification à l'association.
+       Si la messagerie échoue, la candidature reste envoyée et la conversation
+       sera rouverte à la première visite de la messagerie. */
+    var lien="#/messages/"+res.id;
+    return createConversationForCandidature(candData,res.id).then(function(){ return true; }).catch(function(){ return false; }).then(function(convOk){
+      res.__convOk=convOk;
+      notifyUser(candData.associationId,"nouvelle_candidature","Nouvelle candidature",
+        (candData.benevoleNom||"Un bénévole")+" a candidaté à votre mission « "+(candData.missionTitre||"")+" ».",
+        lien,{missionTitre:candData.missionTitre||""});
+      maybeSendEmailToUser("nouvelle_candidature",candData.associationId,
+        {nom:candData.benevoleNom||"",missionTitre:candData.missionTitre||"",lien:lien});
+      return res;
+    });
   }).then(function(res){
     if(!res) return;
-    showMsg('Candidature envoyée ✓ Vous pouvez suivre son statut « En attente » dans votre compte. <a href="#/compte">Voir mes candidatures</a>',true);
+    if(res.__convOk) showMsg('Candidature envoyée ✓ Une conversation est ouverte avec l\'association : vous pouvez lui écrire dès maintenant. <a href="#/messages/'+esc(res.id)+'">Ouvrir la conversation</a> · <a href="#/compte">Voir mes candidatures</a>',true);
+    else showMsg('Candidature envoyée ✓ La messagerie n\'a pas encore pu s\'ouvrir : retrouvez votre candidature dans votre compte, la conversation s\'ouvrira depuis votre messagerie. <a href="#/messages">Ouvrir ma messagerie</a> · <a href="#/compte">Voir mes candidatures</a>',true);
     if(btn){ btn.disabled=true; btn.textContent="Candidature envoyée ✓"; if(window.translateDom) translateDom(btn); }
     pendingApplyId="";
   }).catch(function(err){
@@ -2885,6 +3019,7 @@ function openRegister(type,push){
     +'</p><div class="note"><strong>Vous avez déjà un compte ?</strong><br><a href="#/connexion" style="font-weight:700">Se connecter →</a></div></div>'
     +'<form class="form-card" id="registerForm">'+typeChoice+specific
     +'<div class="field"><label for="regTelephone">Téléphone (facultatif)</label><input id="regTelephone" type="tel" autocomplete="tel" placeholder="Ex. : 06 00 00 00 00"></div>'
+    +'<div class="field"><label for="regEmailNotif">E-mail de notification (facultatif)</label><input id="regEmailNotif" type="email" autocomplete="email" placeholder="vous@exemple.fr"><p style="color:var(--ink-2);font-size:.9rem;margin:6px 0 0">Facultatif : cette adresse sert uniquement à vous prévenir par e-mail (nouveau message, candidature reçue, acceptée ou refusée). Elle n\'est jamais affichée publiquement.</p></div>'
     +'<div class="field"><label for="regEmail">Adresse e-mail *</label><input id="regEmail" type="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>'
     +'<div class="field"><label for="regPassword">Mot de passe *</label><input id="regPassword" type="password" required autocomplete="new-password" minlength="6"></div>'
     +'<p class="privacy-note">'+EMAIL_MENTION+'</p>'
@@ -2913,10 +3048,14 @@ function openRegister(type,push){
         admin:false,confiance:false,grade:"",roles:[],poste:"",
         permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false,confiance:false}};
     }
+    profile.emailNotification=fieldVal("regEmailNotif");
     profile.membreDepuis=new Date().toISOString().slice(0,10);
     FB.auth.createUserWithEmailAndPassword(email,password).then(function(cred){
       profile.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-      return FB.db.collection("users").doc(cred.user.uid).set(profile);
+      return FB.db.collection("users").doc(cred.user.uid).set(profile).then(function(){
+        if(profile.emailNotification) return FB.db.collection("contacts").doc(cred.user.uid).set({emailNotification:profile.emailNotification,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){ return null; });
+        return null;
+      });
     }).then(function(){
       var dest=pendingReturn; pendingReturn=""; if(dest){ location.hash=dest.slice(1); routeFromHash(dest); if(pendingApplyId) setTimeout(function(){ openInlineApply(pendingApplyId); },350); } else location.hash="/compte";
     }).catch(function(err){ setMsg("registerMsg",authErrorMsg(err)); });
@@ -2960,6 +3099,7 @@ function openAccount(push){
     +'</div><div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">'
     +(isAsso?'<a class="btn btn-primary" href="#/creer-mission">Créer une mission</a>':'<a class="btn btn-primary" href="#/missions">Voir les missions</a>')
     +(hasAnyAdminAccess(p)?'<a class="btn btn-amber" href="#/admin">Panneau d\'administration</a>':"")
+    +'<a class="btn btn-ghost" href="#/messages">Messages</a><a class="btn btn-ghost" href="#/notifications">Notifications</a>'
     +'<button class="btn btn-ghost" type="button" id="logoutBtn">Se déconnecter</button></div></div>';
   var profileForm;
   if(isAsso){
@@ -2974,6 +3114,7 @@ function openAccount(push){
       +'<div class="field"><label for="profDomaine">Domaine d\'activité</label><select id="profDomaine">'+domainOptions(p.domaine||"")+'</select></div>'
       +'<div class="field"><label for="profPresentation">Présentation de l\'association</label><textarea id="profPresentation">'+esc(p.presentation||"")+'</textarea></div>'
       +'<div class="field"><label for="profTelephone">Téléphone (facultatif)</label><input id="profTelephone" type="tel" value="'+esc(p.telephone||"")+'"></div>'
+      +'<div class="field"><label for="profEmailNotif">E-mail de notification (facultatif)</label><input id="profEmailNotif" type="email" autocomplete="email" value="'+esc(p.emailNotification||"")+'" placeholder="vous@exemple.fr"><p style="color:var(--ink-2);font-size:.9rem;margin:6px 0 0">Facultatif : cette adresse sert uniquement à vous prévenir par e-mail (nouveau message, candidature reçue, acceptée ou refusée). Elle n\'est jamais affichée publiquement.</p></div>'
       +'<button class="btn btn-primary" type="submit">Enregistrer mon profil</button><p id="profileMsg" role="status"></p></form>';
   }else{
     profileForm='<form class="form-card" id="profileForm"><h3 style="margin-bottom:16px">Mon profil bénévole</h3>'
@@ -2988,13 +3129,34 @@ function openAccount(push){
       +'</select></div>'
       +'<div class="field"><label for="profCompetences">Compétences</label><textarea id="profCompetences">'+esc(p.competences||"")+'</textarea></div>'
       +'<div class="field"><label for="profTelephone">Téléphone (facultatif)</label><input id="profTelephone" type="tel" value="'+esc(p.telephone||"")+'"></div>'
+      +'<div class="field"><label for="profEmailNotif">E-mail de notification (facultatif)</label><input id="profEmailNotif" type="email" autocomplete="email" value="'+esc(p.emailNotification||"")+'" placeholder="vous@exemple.fr"><p style="color:var(--ink-2);font-size:.9rem;margin:6px 0 0">Facultatif : cette adresse sert uniquement à vous prévenir par e-mail (nouveau message, candidature reçue, acceptée ou refusée). Elle n\'est jamais affichée publiquement.</p></div>'
       +'<button class="btn btn-primary" type="submit">Enregistrer mon profil</button><p id="profileMsg" role="status"></p></form>';
   }
   var sections=isAsso
     ? '<h2 style="margin:34px 0 14px;font-size:1.5rem">Mes missions</h2><div id="myMissions"><p class="sub">Chargement…</p></div>'
       +'<h2 style="margin:34px 0 14px;font-size:1.5rem">Candidatures reçues</h2><div id="myReceived"><p class="sub">Chargement…</p></div>'
     : '<h2 style="margin:34px 0 14px;font-size:1.5rem">Mes candidatures</h2><div id="myApplications"><p class="sub">Chargement…</p></div>';
-  accountShell("Mon compte","Mon compte",head+'<div style="margin-top:22px">'+profileForm+'</div>'+sections);
+  var tabs='<nav class="account-tabs" aria-label="Mon compte">'
+    +'<button type="button" data-account-tab="compte-profil">Mon profil</button>'
+    +'<button type="button" data-account-tab="compte-suivi">'+(isAsso?"Mes missions":"Mes candidatures")+'</button>'
+    +'<button type="button" data-account-tab="compte-messages">Messages<span class="tab-badge" id="tabBadgeMessages" hidden>0</span></button>'
+    +'<button type="button" data-account-tab="compte-notifications">Notifications<span class="tab-badge" id="tabBadgeNotifications" hidden>0</span></button></nav>';
+  var msgSections='<div id="compte-messages"><h2 style="margin:34px 0 6px;font-size:1.5rem">Messages</h2>'
+    +'<p class="sub" style="margin-top:0">Quand un bénévole candidate à une mission, une conversation s\'ouvre automatiquement entre le bénévole et l\'association concernée. Retrouvez ici toutes vos conversations, liées à chaque mission.</p>'
+    +'<div id="myMessages"><p class="sub">Chargement…</p></div>'
+    +'<div style="margin-top:14px"><a class="btn btn-ghost" href="#/messages">Ouvrir ma messagerie</a></div></div>'
+    +'<div id="compte-notifications"><h2 style="margin:34px 0 6px;font-size:1.5rem">Notifications</h2>'
+    +'<p class="sub" style="margin-top:0">Vous êtes prévenu ici quand vous recevez un message, quand un bénévole candidate à une de vos missions et quand votre candidature est acceptée ou refusée.</p>'
+    +'<div id="myNotifications"><p class="sub">Chargement…</p></div>'
+    +'<p class="sub">Pour recevoir aussi ces alertes par e-mail, ajoutez votre e-mail de notification dans votre profil ci-dessus.</p></div>';
+  accountShell("Mon compte","Mon compte",head+tabs+'<div id="compte-profil" style="margin-top:22px">'+profileForm+'</div><div id="compte-suivi">'+sections+'</div>'+msgSections);
+  app.querySelectorAll("[data-account-tab]").forEach(function(b){ b.addEventListener("click",function(){
+    var el=document.getElementById(b.getAttribute("data-account-tab"));
+    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+  }); });
+  updateAccountBtn();
+  loadConversationsInto("myMessages",false);
+  loadNotificationsInto("myNotifications");
   wireSectorFields("prof",p);
   document.getElementById("logoutBtn").addEventListener("click",function(){
     FB.auth.signOut().then(function(){ location.hash="/"; });
@@ -3002,7 +3164,7 @@ function openAccount(push){
   document.getElementById("profileForm").addEventListener("submit",function(e){
     e.preventDefault();
     var sec=readSectorFields("prof");
-    var upd={ville:fieldVal("profVille"),codePostal:fieldVal("profCp"),region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,telephone:fieldVal("profTelephone")};
+    var upd={ville:fieldVal("profVille"),codePostal:fieldVal("profCp"),region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,telephone:fieldVal("profTelephone"),emailNotification:fieldVal("profEmailNotif")};
     if(isAsso){
       upd.nom=fieldVal("profNom"); upd.rnaSiret=fieldVal("profRna"); upd.contactNom=fieldVal("profContact");
       upd.adresse=fieldVal("profAdresse"); upd.domaine=fieldVal("profDomaine"); upd.presentation=fieldVal("profPresentation");
@@ -3013,6 +3175,8 @@ function openAccount(push){
     }
     FB.db.collection("users").doc(FB.user.uid).update(upd).then(function(){
       Object.keys(upd).forEach(function(k){ FB.profile[k]=upd[k]; });
+      return syncNotificationContact(upd.emailNotification);
+    }).then(function(){
       setMsg("profileMsg","Profil enregistré ✓",true);
     }).catch(function(err){ setMsg("profileMsg",authErrorMsg(err)); });
   });
@@ -3031,9 +3195,12 @@ function candidatureCardHTML(c,mode){
   if(c.motivation) h+='<p data-no-i18n>'+esc(c.motivation)+'</p>';
   if(c.disponibilites) h+='<p><strong>Disponibilités :</strong> <span data-no-i18n>'+esc(c.disponibilites)+'</span></p>';
   if(c.competences) h+='<p><strong>Compétences :</strong> <span data-no-i18n>'+esc(c.competences)+'</span></p>';
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">';
   if((mode==="received"||mode==="admin")&&c.statut==="En attente"){
-    h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-primary" type="button" data-cand-accept="'+esc(c.id)+'">Accepter</button><button class="btn btn-ghost" type="button" data-cand-refuse="'+esc(c.id)+'">Refuser</button></div>';
+    h+='<button class="btn btn-primary" type="button" data-cand-accept="'+esc(c.id)+'">Accepter</button><button class="btn btn-ghost" type="button" data-cand-refuse="'+esc(c.id)+'">Refuser</button>';
   }
+  if(c.id) h+='<a class="btn btn-ghost" href="#/messages/'+esc(c.id)+'">Ouvrir la conversation</a>';
+  h+='</div>';
   return h+'</article>';
 }
 function bindCandidatureActions(root,refresh){
@@ -3041,9 +3208,22 @@ function bindCandidatureActions(root,refresh){
   root.querySelectorAll("[data-cand-refuse]").forEach(function(b){ b.addEventListener("click",function(){ updateCandidatureStatus(b.dataset.candRefuse,"Refusée",refresh); }); });
 }
 function updateCandidatureStatus(id,statut,refresh){
-  FB.db.collection("candidatures").doc(id).update({statut:statut,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
-    .then(function(){ if(refresh) refresh(); })
-    .catch(function(err){ window.alert?null:null; setMsg("adminMsg",authErrorMsg(err)); });
+  FB.db.collection("candidatures").doc(id).get().then(function(doc){
+    var cand=doc.exists?doc.data():{};
+    return FB.db.collection("candidatures").doc(id).update({statut:statut,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+      .then(function(){
+        var acceptee=statut==="Acceptée";
+        var type=acceptee?"candidature_acceptee":"candidature_refusee";
+        var lien="#/messages/"+id;
+        var assoNom=cand.associationNom||profileDisplayName(FB.profile||{})||"Global Alliance";
+        notifyUser(cand.benevoleId,type,acceptee?"Candidature acceptée":"Candidature refusée",
+          acceptee?("Votre candidature à la mission « "+(cand.missionTitre||"")+" » a été acceptée par "+assoNom+".")
+                  :(assoNom+" n'a pas retenu votre candidature à la mission « "+(cand.missionTitre||"")+" »."),
+          lien,{missionTitre:cand.missionTitre||""});
+        maybeSendEmailToUser(type,cand.benevoleId,{nom:assoNom,missionTitre:cand.missionTitre||"",lien:lien});
+        if(refresh) refresh();
+      });
+  }).catch(function(err){ setMsg("adminMsg",authErrorMsg(err)); });
 }
 function loadMyApplications(){
   var box=document.getElementById("myApplications"); if(!box) return;
@@ -3084,6 +3264,498 @@ function loadMyMissions(){
     if(window.translateDom) translateDom(box);
   }).catch(function(){ box.innerHTML='<div class="note">Service momentanément indisponible.</div>'; });
 }
+/* ---------- Messagerie interne, notifications, e-mails ----------
+   À l'envoi d'une candidature, une conversation s'ouvre automatiquement
+   entre le bénévole et l'association concernée (conversations/{candidatureId}
+   + sous-collection messages), avec la motivation comme premier message.
+   Pour les missions types / d'exemple, l'association est Global Alliance
+   (associationId vide) : un administrateur répond en son nom.
+   Notifications : nouveau message, nouvelle candidature (association),
+   candidature acceptée/refusée (bénévole) — cloche + centre de notifications.
+   E-mails EmailJS : envoyés seulement si la configuration admin est remplie
+   ET si l'adresse du destinataire est connue du site (Global Alliance) ;
+   les adresses des membres n'étant pas stockées, rien n'est simulé. */
+var MSG_PAGE_UNSUBS=[];
+var BADGE_UNSUBS=[];
+var ENSURED_CONV_FOR="";
+var EMAIL_CONFIG=null;
+var EMAIL_CONFIG_LOADED=false;
+var GA_EMAIL="association.globalalliance@gmail.com";
+function stopMsgPageListeners(){ (MSG_PAGE_UNSUBS||[]).forEach(function(u){ try{u();}catch(e){} }); MSG_PAGE_UNSUBS=[]; }
+function stopBadgeListeners(){ (BADGE_UNSUBS||[]).forEach(function(u){ try{u();}catch(e){} }); BADGE_UNSUBS=[]; FB.unreadMsg=0; FB.unreadNotif=0; }
+function tsMillis(v){
+  if(!v) return 0;
+  if(typeof v.toMillis==="function") return v.toMillis();
+  if(v.seconds) return v.seconds*1000;
+  var d=new Date(v); return isNaN(d.getTime())?0:d.getTime();
+}
+function fmtDateTime(v){
+  var ms=tsMillis(v); if(!ms) return "";
+  var loc={fr:"fr-FR",en:"en-GB",es:"es-ES",de:"de-DE"}[(typeof LANG!=="undefined"?LANG:"fr")]||"fr-FR";
+  try{ return new Date(ms).toLocaleString(loc,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+  catch(e){ return new Date(ms).toLocaleString(); }
+}
+function isSiteAdmin(){ return !!(FB.profile&&permOf(FB.profile).administrateur); }
+function convSide(c){
+  if(!FB.user||!c) return "";
+  if(c.benevoleId===FB.user.uid) return "benevole";
+  if(c.associationId&&c.associationId===FB.user.uid) return "association";
+  if(!c.associationId&&isSiteAdmin()) return "association";
+  return "";
+}
+function convOtherName(c){
+  var side=convSide(c);
+  if(side==="benevole") return c.associationNom||"Global Alliance";
+  if(side==="association") return c.benevoleNom||"Bénévole";
+  return (c.benevoleNom||"Bénévole")+" ↔ "+(c.associationNom||"Global Alliance");
+}
+function convUnread(c){
+  var side=convSide(c);
+  if(side==="benevole") return c.unreadBenevole||0;
+  if(side==="association") return c.unreadAssociation||0;
+  return 0;
+}
+function openingMessageText(cand){
+  var t="Bonjour, je viens de candidater à la mission « "+(cand.missionTitre||"")+" ».";
+  if(cand.motivation) t+="\n\n"+cand.motivation;
+  return t;
+}
+function buildConversationData(cand,candId){
+  var participants=[cand.benevoleId];
+  if(cand.associationId&&cand.associationId!==cand.benevoleId) participants.push(cand.associationId);
+  return {
+    candidatureId:candId,missionId:cand.missionId||"",missionTitre:cand.missionTitre||"",
+    missionKind:cand.missionKind||"",domaine:cand.domaine||"",
+    benevoleId:cand.benevoleId,benevoleNom:cand.benevoleNom||"",
+    associationId:cand.associationId||"",associationNom:cand.associationNom||"Global Alliance",
+    participants:participants,
+    dernierMessage:openingMessageText(cand).slice(0,160),
+    dernierExpediteurId:cand.benevoleId,
+    unreadBenevole:0,unreadAssociation:1
+  };
+}
+function createConversationForCandidature(cand,candId){
+  var ref=FB.db.collection("conversations").doc(candId);
+  return ref.get().then(function(doc){
+    if(doc.exists) return false;
+    var data=buildConversationData(cand,candId);
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    data.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+    data.dernierMessageAt=firebase.firestore.FieldValue.serverTimestamp();
+    var batch=FB.db.batch();
+    batch.set(ref,data);
+    batch.set(ref.collection("messages").doc("ouverture"),{
+      expediteurId:cand.benevoleId,expediteurNom:cand.benevoleNom||"",expediteurRole:"benevole",
+      texte:openingMessageText(cand),
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    return batch.commit().then(function(){ return true; });
+  });
+}
+/* Rattrapage : les candidatures envoyées avant la messagerie (ou dont la
+   création de conversation a échoué) ouvrent leur conversation à la première
+   visite de la messagerie / du compte, une fois par session et par compte. */
+function ensureMyConversations(){
+  if(!FB.user||!FB.db||!FB.profileLoaded) return Promise.resolve();
+  if(ENSURED_CONV_FOR===FB.user.uid) return Promise.resolve();
+  ENSURED_CONV_FOR=FB.user.uid;
+  var queries=[];
+  var p=FB.profile||{};
+  if(p.type==="association") queries.push(FB.db.collection("candidatures").where("associationId","==",FB.user.uid).get());
+  else queries.push(FB.db.collection("candidatures").where("benevoleId","==",FB.user.uid).get());
+  if(isSiteAdmin()) queries.push(FB.db.collection("candidatures").where("associationId","==","").get());
+  return Promise.all(queries.map(function(q){ return q.catch(function(){ return null; }); })).then(function(snaps){
+    var jobs=[];
+    snaps.forEach(function(snap){
+      if(!snap) return;
+      snap.forEach(function(doc){
+        var cand=doc.data();
+        jobs.push(createConversationForCandidature(cand,doc.id).catch(function(){ return false; }));
+      });
+    });
+    return Promise.all(jobs);
+  }).catch(function(){ return null; });
+}
+/* ---------- E-mails EmailJS (branchement, rien de simulé) ---------- */
+function emailTexts(type,ctx){
+  ctx=ctx||{};
+  var nom=ctx.nom||"", mission=ctx.missionTitre||"", lien=ctx.lien||"#/compte";
+  var pied="\n\nRetrouvez tout dans votre compte Bénévoles Global Alliance : "+lien+"\n— Global Alliance";
+  if(type==="message") return {sujet:"Nouveau message — Bénévoles Global Alliance",
+    corps:"Bonjour,\n\n"+nom+" vous a envoyé un message au sujet de la mission « "+mission+" » sur Bénévoles Global Alliance."+pied};
+  if(type==="nouvelle_candidature") return {sujet:"Nouvelle candidature sur votre mission — Bénévoles Global Alliance",
+    corps:"Bonjour,\n\n"+nom+" vient de candidater à votre mission « "+mission+" » sur Bénévoles Global Alliance. Une conversation est ouverte avec ce bénévole dans votre messagerie."+pied};
+  if(type==="candidature_acceptee") return {sujet:"Votre candidature est acceptée — Bénévoles Global Alliance",
+    corps:"Bonjour,\n\nBonne nouvelle : votre candidature à la mission « "+mission+" » a été acceptée par "+nom+". Vous pouvez continuer la conversation dans votre messagerie pour préparer la mission ensemble."+pied};
+  if(type==="candidature_refusee") return {sujet:"Réponse à votre candidature — Bénévoles Global Alliance",
+    corps:"Bonjour,\n\n"+nom+" n'a pas retenu votre candidature à la mission « "+mission+" » cette fois-ci. Merci pour votre engagement : d'autres missions vous attendent sur Bénévoles Global Alliance."+pied};
+  if(type==="test") return {sujet:"E-mail de test — Bénévoles Global Alliance",
+    corps:"Bonjour,\n\nCeci est l'e-mail de test de la configuration EmailJS du site Bénévoles Global Alliance. Si vous le recevez, l'envoi d'e-mails fonctionne."+pied};
+  return {sujet:"Bénévoles Global Alliance",corps:"Bonjour,\n\nVous avez une nouvelle notification sur Bénévoles Global Alliance."+pied};
+}
+function loadEmailConfig(force){
+  if(EMAIL_CONFIG_LOADED&&!force) return Promise.resolve(EMAIL_CONFIG);
+  if(!FB.db||!FB.user) return Promise.resolve(null);
+  return FB.db.collection("config").doc("emailjs").get().then(function(doc){
+    EMAIL_CONFIG=doc.exists?doc.data():null;
+    EMAIL_CONFIG_LOADED=true;
+    return EMAIL_CONFIG;
+  }).catch(function(){ EMAIL_CONFIG=null; EMAIL_CONFIG_LOADED=true; return null; });
+}
+function emailConfigComplete(cfg){
+  return !!(cfg&&cfg.serviceId&&cfg.templateId&&cfg.publicKey);
+}
+function loadEmailJsSdk(){
+  if(window.emailjs) return Promise.resolve(window.emailjs);
+  return new Promise(function(resolve,reject){
+    var sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+    sc.onload=function(){ window.emailjs?resolve(window.emailjs):reject(new Error("emailjs")); };
+    sc.onerror=function(){ reject(new Error("emailjs")); };
+    document.head.appendChild(sc);
+  });
+}
+/* Envoi réel uniquement : configuration remplie + adresse destinataire connue.
+   Sinon, retour silencieux (aucun e-mail simulé). */
+function maybeSendEmail(type,toEmail,ctx){
+  if(!toEmail) return Promise.resolve(false);
+  return loadEmailConfig(false).then(function(cfg){
+    if(!emailConfigComplete(cfg)) return false;
+    var txt=emailTexts(type,ctx);
+    return loadEmailJsSdk().then(function(emailjs){
+      return emailjs.send(cfg.serviceId,cfg.templateId,{
+        to_email:toEmail,sujet:txt.sujet,message:txt.corps,
+        lien:(ctx&&ctx.lien)||"#/compte",nom:(ctx&&ctx.nom)||"",mission:(ctx&&ctx.missionTitre)||""
+      },{publicKey:cfg.publicKey});
+    }).then(function(){ return true; });
+  }).catch(function(){ return false; });
+}
+/* Adresse e-mail de notification : chaque membre peut en ajouter une dans
+   son profil (opt-in). Elle est stockée dans contacts/{uid}, lisible par un
+   membre connecté qui connaît l'identifiant (mission, candidature,
+   conversation), jamais listable ni affichée publiquement. Sans adresse,
+   seule la notification dans le compte est créée. */
+function syncNotificationContact(email){
+  if(!FB.user||!FB.db) return Promise.resolve(false);
+  var ref=FB.db.collection("contacts").doc(FB.user.uid);
+  if(email) return ref.set({emailNotification:email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ return true; }).catch(function(){ return false; });
+  return ref.delete().then(function(){ return true; }).catch(function(){ return false; });
+}
+function resolveNotificationEmail(uid){
+  if(!uid) return Promise.resolve(GA_EMAIL);
+  if(!FB.db) return Promise.resolve("");
+  return FB.db.collection("contacts").doc(uid).get().then(function(doc){
+    return doc.exists?(doc.data().emailNotification||""):"";
+  }).catch(function(){ return ""; });
+}
+function maybeSendEmailToUser(type,uid,ctx){
+  return resolveNotificationEmail(uid).then(function(email){
+    return maybeSendEmail(type,email,ctx);
+  });
+}
+/* ---------- Notifications ---------- */
+function notifyUser(destId,type,titre,texte,lien,ctx){
+  if(!destId||!FB.user||destId===FB.user.uid) return Promise.resolve(false);
+  return FB.db.collection("notifications").add({
+    destinataireId:destId,expediteurId:FB.user.uid,
+    expediteurNom:profileDisplayName(FB.profile||{})||"",
+    type:type,titre:titre,texte:texte,lien:lien||"#/compte",
+    missionTitre:(ctx&&ctx.missionTitre)||"",lu:false,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){ return true; }).catch(function(){ return false; });
+}
+function notifTitle(n){
+  if(n.type==="message") return "Nouveau message";
+  if(n.type==="nouvelle_candidature") return "Nouvelle candidature";
+  if(n.type==="candidature_acceptee") return "Candidature acceptée";
+  if(n.type==="candidature_refusee") return "Candidature refusée";
+  return n.titre||"Notifications";
+}
+function notificationItemHTML(n){
+  return '<a class="notif-item'+(n.lu?"":" unread")+'" href="'+esc(n.lien||"#/compte")+'" data-notif-id="'+esc(n.id)+'">'
+    +'<div class="msg-item-head"><h3>'+esc(notifTitle(n))+'</h3>'
+    +(n.lu?"":'<span class="unread-badge">Non lu</span>')
+    +'<span class="msg-date" data-no-i18n>'+esc(fmtDateTime(n.createdAt))+'</span></div>'
+    +(n.texte?'<p data-no-i18n>'+esc(n.texte)+'</p>':"")+'</a>';
+}
+function loadNotificationsInto(boxId){
+  var box=document.getElementById(boxId); if(!box||!FB.user) return;
+  var unsub=FB.db.collection("notifications").where("destinataireId","==",FB.user.uid)
+    .onSnapshot(function(snap){
+      var list=[]; snap.forEach(function(doc){ var d=doc.data(); d.id=doc.id; list.push(d); });
+      list.sort(function(a,b){ return tsMillis(b.createdAt)-tsMillis(a.createdAt); });
+      box.innerHTML=list.length?'<div class="msg-list">'+list.map(notificationItemHTML).join("")+'</div>'
+        :'<div class="note">Aucune notification pour le moment.</div>';
+      box.querySelectorAll("[data-notif-id]").forEach(function(a){
+        a.addEventListener("click",function(){
+          FB.db.collection("notifications").doc(a.getAttribute("data-notif-id")).update({lu:true}).catch(function(){});
+        });
+      });
+      if(window.translateDom) translateDom(box);
+    },function(){ box.innerHTML='<div class="note">Service momentanément indisponible.</div>'; if(window.translateDom) translateDom(box); });
+  MSG_PAGE_UNSUBS.push(unsub);
+}
+function openNotifications(push){
+  if(push!==false&&location.hash!=="#/notifications") location.hash="/notifications";
+  if(!fbConfigured()){ accountShell("Notifications","Mon compte",unavailableHTML()); bindUnavailableCopy(); return; }
+  if(!FB.user){
+    accountShell("Notifications","Mon compte",
+      '<p class="sub" style="margin-top:0">Connectez-vous pour voir vos messages et vos notifications.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="#/connexion">Se connecter</a><a class="btn btn-ghost" href="#/inscription/benevole">Créer un compte bénévole</a></div>');
+    return;
+  }
+  accountShell("Notifications","Mon compte",
+    '<p class="sub" style="margin-top:0">Vous êtes prévenu ici quand vous recevez un message, quand un bénévole candidate à une de vos missions et quand votre candidature est acceptée ou refusée.</p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-ghost" type="button" id="markAllReadBtn">Tout marquer comme lu</button>'
+    +'<a class="btn btn-primary" href="#/messages">Ouvrir ma messagerie</a><a class="btn btn-ghost" href="#/compte">Retour à mon compte</a></div>'
+    +'<p id="notifMsg" role="status"></p><div id="notifList"><p class="sub">Chargement…</p></div>');
+  loadNotificationsInto("notifList");
+  var btn=document.getElementById("markAllReadBtn");
+  if(btn) btn.addEventListener("click",function(){
+    FB.db.collection("notifications").where("destinataireId","==",FB.user.uid).where("lu","==",false).get().then(function(snap){
+      var batch=FB.db.batch();
+      snap.forEach(function(doc){ batch.update(doc.ref,{lu:true}); });
+      return batch.commit();
+    }).then(function(){ setMsg("notifMsg","Toutes les notifications sont marquées comme lues ✓",true); })
+      .catch(function(err){ setMsg("notifMsg",authErrorMsg(err)); });
+  });
+}
+/* ---------- Conversations : liste, fil, envoi ---------- */
+function conversationItemHTML(c,adminMode){
+  var unread=convUnread(c);
+  var title=adminMode?((c.benevoleNom||"Bénévole")+" ↔ "+(c.associationNom||"Global Alliance")):convOtherName(c);
+  return '<div class="msg-item'+(unread>0?" unread":"")+'">'
+    +'<a href="#/messages/'+esc(c.id)+'" style="text-decoration:none;color:inherit;display:block">'
+    +'<div class="msg-item-head"><h3 data-no-i18n>'+esc(title)+'</h3>'
+    +(unread>0?'<span class="unread-badge">Non lu · '+unread+'</span>':"")
+    +'<span class="msg-date" data-no-i18n>'+esc(fmtDateTime(c.dernierMessageAt||c.updatedAt||c.createdAt))+'</span></div>'
+    +(c.missionTitre?'<p class="msg-mission">Mission : <span data-no-i18n>'+esc(c.missionTitre)+'</span></p>':"")
+    +(c.dernierMessage?'<p class="msg-preview" data-no-i18n>'+esc(c.dernierMessage)+'</p>':"")
+    +'</a>'
+    +(adminMode?'<div style="margin-top:12px"><button class="btn btn-ghost" type="button" data-del-conv="'+esc(c.id)+'">Supprimer la conversation</button></div>':"")
+    +'</div>';
+}
+function bindDeleteConversationButtons(root,after){
+  root.querySelectorAll("[data-del-conv]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.getAttribute("data-confirm")!=="1"){
+        b.setAttribute("data-confirm","1"); b.textContent="Confirmer la suppression";
+        if(window.translateDom) translateDom(b);
+        return;
+      }
+      b.disabled=true;
+      deleteConversation(b.getAttribute("data-del-conv")).then(function(){
+        if(after) after();
+      }).catch(function(err){ b.disabled=false; setMsg("adminMsg",authErrorMsg(err)); });
+    });
+  });
+}
+function deleteConversation(id){
+  var ref=FB.db.collection("conversations").doc(id);
+  return ref.collection("messages").get().then(function(snap){
+    var batch=FB.db.batch();
+    snap.forEach(function(doc){ batch.delete(doc.ref); });
+    batch.delete(ref);
+    return batch.commit();
+  });
+}
+function loadConversationsInto(boxId,adminMode){
+  var box=document.getElementById(boxId); if(!box||!FB.user) return;
+  ensureMyConversations().then(function(){
+    if(!document.getElementById(boxId)) return;
+    var query=adminMode?FB.db.collection("conversations")
+      :FB.db.collection("conversations").where("participants","array-contains",FB.user.uid);
+    var unsub=query.onSnapshot(function(snap){
+      var list=[]; snap.forEach(function(doc){ var d=doc.data(); d.id=doc.id; list.push(d); });
+      if(adminMode&&ADMIN_STATE&&ADMIN_STATE.search){
+        var q=ADMIN_STATE.search.toLowerCase();
+        list=list.filter(function(c){ return ((c.benevoleNom||"")+" "+(c.associationNom||"")+" "+(c.missionTitre||"")).toLowerCase().indexOf(q)>-1; });
+      }
+      list.sort(function(a,b){ return tsMillis(b.dernierMessageAt||b.updatedAt||b.createdAt)-tsMillis(a.dernierMessageAt||a.updatedAt||a.createdAt); });
+      if(adminMode&&typeof ADMIN_STATE!=="undefined") ADMIN_STATE.conversations=list;
+      box.innerHTML=list.length?'<div class="msg-list">'+list.map(function(c){ return conversationItemHTML(c,adminMode); }).join("")+'</div>'
+        :'<div class="note">'+(adminMode?"Aucune conversation pour le moment.":"Vous n'avez pas encore de conversation. Dès que vous candidatez à une mission — ou qu'un bénévole candidate à une de vos missions — la conversation s'ouvre ici automatiquement.")+'</div>';
+      if(adminMode) bindDeleteConversationButtons(box,function(){ setMsg("adminMsg","Conversation supprimée ✓",true); });
+      if(window.translateDom) translateDom(box);
+    },function(){ box.innerHTML='<div class="note">Service momentanément indisponible.</div>'; if(window.translateDom) translateDom(box); });
+    MSG_PAGE_UNSUBS.push(unsub);
+  });
+}
+function openMessages(push){
+  if(push!==false&&location.hash!=="#/messages") location.hash="/messages";
+  if(!fbConfigured()){ accountShell("Messagerie","Mon compte",unavailableHTML()); bindUnavailableCopy(); return; }
+  if(!FB.user){
+    accountShell("Messagerie","Mon compte",
+      '<p class="sub" style="margin-top:0">Connectez-vous pour voir vos messages et vos notifications.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="#/connexion">Se connecter</a><a class="btn btn-ghost" href="#/inscription/benevole">Créer un compte bénévole</a></div>');
+    return;
+  }
+  accountShell("Messagerie","Mon compte",
+    '<p class="sub" style="margin-top:0">Quand un bénévole candidate à une mission, une conversation s\'ouvre automatiquement entre le bénévole et l\'association concernée. Retrouvez ici toutes vos conversations, liées à chaque mission.</p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-ghost" href="#/notifications">Notifications</a><a class="btn btn-ghost" href="#/compte">Retour à mon compte</a></div>'
+    +'<div id="convList"><p class="sub">Chargement…</p></div>');
+  loadConversationsInto("convList",false);
+}
+function markConversationRead(c){
+  var side=convSide(c); if(!side) return;
+  var upd={};
+  upd[side==="benevole"?"unreadBenevole":"unreadAssociation"]=0;
+  FB.db.collection("conversations").doc(c.id).update(upd).catch(function(){});
+  if(side==="benevole") c.unreadBenevole=0; else c.unreadAssociation=0;
+}
+function sendConversationMessage(c,texte){
+  var side=convSide(c);
+  var ref=FB.db.collection("conversations").doc(c.id);
+  var expediteurNom=side==="association"?(c.associationNom||"Global Alliance"):(c.benevoleNom||profileDisplayName(FB.profile||{}));
+  var batch=FB.db.batch();
+  batch.set(ref.collection("messages").doc(),{
+    expediteurId:FB.user.uid,expediteurNom:expediteurNom,expediteurRole:side,
+    texte:texte,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  var upd={
+    dernierMessage:texte.slice(0,160),dernierExpediteurId:FB.user.uid,
+    dernierMessageAt:firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if(side==="benevole"){ upd.unreadAssociation=firebase.firestore.FieldValue.increment(1); upd.unreadBenevole=0; }
+  else { upd.unreadBenevole=firebase.firestore.FieldValue.increment(1); upd.unreadAssociation=0; }
+  batch.update(ref,upd);
+  return batch.commit().then(function(){
+    var otherId=side==="benevole"?c.associationId:c.benevoleId;
+    var lien="#/messages/"+c.id;
+    notifyUser(otherId,"message","Nouveau message",
+      expediteurNom+" vous a envoyé un message au sujet de la mission « "+(c.missionTitre||"")+" ».",
+      lien,{missionTitre:c.missionTitre||""});
+    maybeSendEmailToUser("message",otherId,
+      {nom:expediteurNom,missionTitre:c.missionTitre||"",lien:lien});
+    return true;
+  });
+}
+function openConversation(id,push){
+  if(push!==false&&location.hash!=="#/messages/"+id) location.hash="/messages/"+id;
+  if(!fbConfigured()){ accountShell("Messagerie","Mon compte",unavailableHTML()); bindUnavailableCopy(); return; }
+  if(!FB.user){
+    accountShell("Messagerie","Mon compte",
+      '<p class="sub" style="margin-top:0">Connectez-vous pour voir vos messages et vos notifications.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="#/connexion">Se connecter</a></div>');
+    return;
+  }
+  accountShell("Messagerie","Mon compte",'<p class="sub" style="margin-top:0">Chargement…</p>');
+  var renderConv=function(c){
+    var side=convSide(c);
+    var canReply=!!side;
+    accountShell(convOtherName(c),"Messagerie",
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/messages">Retour aux messages</a>'
+      +(isSiteAdmin()?'<a class="btn btn-ghost" href="#/admin">Panneau d\'administration</a>':"")
+      +(isSiteAdmin()?'<button class="btn btn-ghost" type="button" data-del-conv="'+esc(c.id)+'">Supprimer la conversation</button>':"")
+      +'</div><p id="adminMsg" role="status"></p>'
+      +'<div class="side-card" style="margin-top:18px"><h3 data-no-i18n>'+esc(convOtherName(c))+'</h3>'
+      +(c.missionTitre?'<p class="msg-mission" style="color:var(--teal);font-weight:700">Mission : <span data-no-i18n>'+esc(c.missionTitre)+'</span></p>':"")
+      +(c.domaine?'<p>'+esc(c.domaine)+'</p>':"")
+      +(!canReply?'<p>Lecture seule : vous voyez cette conversation en tant qu\'administrateur, sans y participer.</p>':"")
+      +'</div>'
+      +'<div class="msg-thread" id="msgThread"><p class="sub">Chargement…</p></div>'
+      +(canReply?'<form class="msg-form" id="msgForm"><div class="field" style="margin:0"><label for="msgTexte">Votre message</label>'
+        +'<textarea id="msgTexte" maxlength="4000" required placeholder="Écrire un message…"></textarea></div>'
+        +'<div class="msg-form-actions"><button class="btn btn-primary" type="submit">Envoyer le message</button>'
+        +'<p id="msgSendMsg" role="status" style="margin:0"></p></div></form>':""));
+    bindDeleteConversationButtons(app,function(){ location.hash="/messages"; routeFromHash("#/messages"); });
+    markConversationRead(c);
+    var lastCount=-1;
+    var unsub=FB.db.collection("conversations").doc(c.id).collection("messages").onSnapshot(function(snap){
+      var list=[]; snap.forEach(function(doc){ var d=doc.data(); d.id=doc.id; list.push(d); });
+      list.sort(function(a,b){
+        var ta=a.createdAt?tsMillis(a.createdAt):9007199254740991;
+        var tb=b.createdAt?tsMillis(b.createdAt):9007199254740991;
+        return ta-tb;
+      });
+      var box=document.getElementById("msgThread"); if(!box) return;
+      box.innerHTML=list.length?list.map(function(m){
+        var mine=m.expediteurId===FB.user.uid||(side&&m.expediteurRole===side&&!c.associationId);
+        return '<div class="msg-row '+(mine?"mine":"theirs")+'">'
+          +'<div class="msg-bubble" data-no-i18n>'+esc(m.texte||"")+'</div>'
+          +'<div class="msg-meta"><span data-no-i18n>'+esc(m.expediteurNom||"")+'</span>'
+          +(m.createdAt?' · <span data-no-i18n>'+esc(fmtDateTime(m.createdAt))+'</span>':"")+'</div></div>';
+      }).join(""):'<div class="note">Aucun message dans cette conversation pour le moment. Écrivez le premier ci-dessous.</div>';
+      if(window.translateDom) translateDom(box);
+      if(list.length>lastCount&&lastCount>-1) markConversationRead(c);
+      lastCount=list.length;
+      box.scrollIntoView({block:"end"});
+    },function(){
+      var box=document.getElementById("msgThread");
+      if(box){ box.innerHTML='<div class="note">Service momentanément indisponible.</div>'; if(window.translateDom) translateDom(box); }
+    });
+    MSG_PAGE_UNSUBS.push(unsub);
+    var form=document.getElementById("msgForm");
+    if(form){
+      var ta=document.getElementById("msgTexte");
+      ta.addEventListener("keydown",function(e){
+        if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event("submit",{cancelable:true})); }
+      });
+      form.addEventListener("submit",function(e){
+        e.preventDefault();
+        var texte=ta.value.trim(); if(!texte) return;
+        var btn=form.querySelector('button[type="submit"]');
+        if(btn) btn.disabled=true;
+        sendConversationMessage(c,texte).then(function(){
+          ta.value=""; setMsg("msgSendMsg","Message envoyé ✓",true);
+          if(btn) btn.disabled=false;
+        }).catch(function(err){
+          setMsg("msgSendMsg",authErrorMsg(err));
+          if(btn) btn.disabled=false;
+        });
+      });
+    }
+  };
+  FB.db.collection("conversations").doc(id).get().then(function(doc){
+    if(doc.exists){ var c=doc.data(); c.id=doc.id; renderConv(c); return null; }
+    /* Conversation pas encore créée : la rouvrir depuis la candidature. */
+    return FB.db.collection("candidatures").doc(id).get().then(function(cdoc){
+      if(!cdoc.exists) throw new Error("not-found");
+      var cand=cdoc.data();
+      return createConversationForCandidature(cand,id).then(function(){
+        return FB.db.collection("conversations").doc(id).get();
+      }).then(function(doc2){
+        if(!doc2.exists) throw new Error("not-found");
+        var c2=doc2.data(); c2.id=doc2.id; renderConv(c2);
+      });
+    });
+  }).catch(function(){
+    accountShell("Messagerie","Mon compte",
+      '<div class="note">Cette conversation est introuvable ou ne vous est pas accessible.</div>'
+      +'<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/messages">Retour aux messages</a><a class="btn btn-ghost" href="#/compte">Retour à mon compte</a></div>');
+  });
+}
+/* ---------- Badges temps réel (cloche + compte) ---------- */
+function startBadgeListeners(){
+  stopBadgeListeners();
+  if(!FB.user||!FB.db) { updateAccountBtn(); return; }
+  var uid=FB.user.uid;
+  var counts={mine:0,ga:0};
+  var apply=function(){ FB.unreadMsg=counts.mine+counts.ga; updateAccountBtn(); };
+  BADGE_UNSUBS.push(FB.db.collection("conversations").where("participants","array-contains",uid)
+    .onSnapshot(function(snap){
+      var n=0;
+      snap.forEach(function(doc){ var c=doc.data(); c.id=doc.id; n+=convUnread(c); });
+      counts.mine=n; apply();
+    },function(){ counts.mine=0; apply(); }));
+  if(isSiteAdmin()){
+    BADGE_UNSUBS.push(FB.db.collection("conversations").where("associationId","==","")
+      .onSnapshot(function(snap){
+        var n=0;
+        snap.forEach(function(doc){ var c=doc.data(); if(c.benevoleId!==uid) n+=(c.unreadAssociation||0); });
+        counts.ga=n; apply();
+      },function(){ counts.ga=0; apply(); }));
+  }
+  BADGE_UNSUBS.push(FB.db.collection("notifications").where("destinataireId","==",uid)
+    .onSnapshot(function(snap){
+      var n=0;
+      snap.forEach(function(doc){ if(!doc.data().lu) n++; });
+      FB.unreadNotif=n; updateAccountBtn();
+    },function(){ FB.unreadNotif=0; updateAccountBtn(); }));
+  updateAccountBtn();
+}
+
 /* ---------- Créer / modifier une mission ---------- */
 function openMissionForm(editId,push){
   var hash=editId?"#/modifier-mission/"+editId:"#/creer-mission";
@@ -3241,7 +3913,7 @@ function openMissionDetail(id,push){
   }
 }
 /* ---------- Panneau d'administration ---------- */
-var ADMIN_STATE={users:[],missions:[],candidatures:[],tab:"",search:"",filter:""};
+var ADMIN_STATE={users:[],missions:[],candidatures:[],conversations:[],emailConfig:null,tab:"",search:"",filter:""};
 function openAdmin(push){
   if(push!==false&&location.hash!=="#/admin") location.hash="/admin";
   if(!fbConfigured()){ accountShell("Panneau d'administration","Administration",unavailableHTML()); bindUnavailableCopy(); return; }
@@ -3257,11 +3929,16 @@ function openAdmin(push){
   jobs.push(per.administrateur?FB.db.collection("users").get():Promise.resolve(null));
   jobs.push(per.moderateurMissions?FB.db.collection("missions").get():Promise.resolve(null));
   jobs.push(per.gestionCandidatures?FB.db.collection("candidatures").get():Promise.resolve(null));
+  jobs.push(per.administrateur?FB.db.collection("conversations").get().catch(function(){ return null; }):Promise.resolve(null));
+  jobs.push(per.administrateur?FB.db.collection("config").doc("emailjs").get().catch(function(){ return null; }):Promise.resolve(null));
   Promise.all(jobs).then(function(res){
-    ADMIN_STATE.users=[]; ADMIN_STATE.missions=[]; ADMIN_STATE.candidatures=[];
+    ADMIN_STATE.users=[]; ADMIN_STATE.missions=[]; ADMIN_STATE.candidatures=[]; ADMIN_STATE.conversations=[];
     if(res[0]) res[0].forEach(function(doc){ var d=doc.data(); d.id=doc.id; ADMIN_STATE.users.push(d); });
     if(res[1]) res[1].forEach(function(doc){ var d=doc.data(); d.id=doc.id; ADMIN_STATE.missions.push(d); });
     if(res[2]) res[2].forEach(function(doc){ var d=doc.data(); d.id=doc.id; ADMIN_STATE.candidatures.push(d); });
+    if(res[3]) res[3].forEach(function(doc){ var d=doc.data(); d.id=doc.id; ADMIN_STATE.conversations.push(d); });
+    ADMIN_STATE.emailConfig=(res[4]&&res[4].exists)?res[4].data():null;
+    if(ADMIN_STATE.emailConfig){ EMAIL_CONFIG=ADMIN_STATE.emailConfig; EMAIL_CONFIG_LOADED=true; }
     if(!ADMIN_STATE.tab) ADMIN_STATE.tab=per.administrateur?"comptes":(per.moderateurMissions?"missions":"candidatures");
     renderAdmin();
   }).catch(function(){
@@ -3279,6 +3956,7 @@ function adminCountersHTML(){
   if(per.administrateur){ cards.push([benevoles,"bénévoles"]); cards.push([assos,"associations"]); }
   if(per.moderateurMissions){ cards.push([attente,"missions en attente de validation"]); cards.push([publiees,"missions publiées"]); }
   if(per.gestionCandidatures){ cards.push([ADMIN_STATE.candidatures.length,"candidatures"]); cards.push([candAttente,"candidatures en attente"]); }
+  if(per.administrateur){ cards.push([ADMIN_STATE.conversations.length,"conversations"]); }
   return '<div class="admin-counters">'+cards.map(function(c){ return '<div class="side-card" style="text-align:center"><strong style="font-family:Archivo;font-size:1.6rem;display:block">'+c[0]+'</strong><span style="color:var(--ink-2)">'+c[1]+'</span></div>'; }).join("")+'</div>';
 }
 function renderAdmin(){
@@ -3287,6 +3965,8 @@ function renderAdmin(){
   if(per.administrateur) tabs.push(["comptes","Comptes et permissions"]);
   if(per.moderateurMissions) tabs.push(["missions","Missions"]);
   if(per.gestionCandidatures) tabs.push(["candidatures","Candidatures"]);
+  if(per.administrateur) tabs.push(["messages","Messages"]);
+  if(per.administrateur) tabs.push(["emails","E-mails"]);
   if(!tabs.some(function(t){ return t[0]===ADMIN_STATE.tab; })) ADMIN_STATE.tab=tabs.length?tabs[0][0]:"";
   var q=ADMIN_STATE.search.toLowerCase(), f=ADMIN_STATE.filter;
   var body="";
@@ -3339,17 +4019,63 @@ function renderAdmin(){
     });
     body=cs.length?cs.map(function(c){ return candidatureCardHTML(c,"admin"); }).join(""):'<div class="note">Aucune candidature ne correspond à ce filtre.</div>';
   }
+  if(ADMIN_STATE.tab==="messages"){
+    body='<p class="sub" style="margin-top:0">Toutes les conversations du site, entre bénévoles et associations. Cliquez pour lire le fil ; la suppression est réservée aux administrateurs.</p>'
+      +'<div id="adminConvList"><p class="sub">Chargement…</p></div>';
+  }else if(ADMIN_STATE.tab==="emails"){
+    var cfg=ADMIN_STATE.emailConfig||{};
+    var previews=["message","nouvelle_candidature","candidature_acceptee","candidature_refusee"].map(function(t){
+      var txt=emailTexts(t,{nom:"[Nom]",missionTitre:"[Mission]",lien:"#/messages/[conversation]"});
+      return '<article class="cat-mission"><h3 data-no-i18n>'+esc(txt.sujet)+'</h3><p data-no-i18n style="white-space:pre-wrap">'+esc(txt.corps)+'</p></article>';
+    }).join("");
+    body='<p class="sub" style="margin-top:0">Les e-mails partent via EmailJS, un service d\'envoi qui fonctionne depuis le navigateur, sans serveur. Tant que les trois champs ci-dessous sont vides, aucun e-mail n\'est envoyé ni simulé : seules les notifications dans le compte fonctionnent. Une fois la configuration remplie, un e-mail est déclenché sur les mêmes événements (nouveau message, nouvelle candidature, candidature acceptée ou refusée) lorsque l\'adresse du destinataire est connue du site — pour Global Alliance, association.globalalliance@gmail.com. Les e-mails partent vers l\'e-mail de notification que chaque membre choisit d\'ajouter à son profil ; sans cette adresse, seule la notification dans le compte est créée.</p>'
+      +'<form class="form-card" id="emailConfigForm" style="margin-top:20px"><h3 style="margin-bottom:16px">Configuration des e-mails (EmailJS)</h3>'
+      +'<div class="field"><label for="cfgServiceId">Service ID EmailJS</label><input id="cfgServiceId" value="'+esc(cfg.serviceId||"")+'" placeholder="service_…" autocomplete="off"></div>'
+      +'<div class="field"><label for="cfgTemplateId">Template ID EmailJS</label><input id="cfgTemplateId" value="'+esc(cfg.templateId||"")+'" placeholder="template_…" autocomplete="off"></div>'
+      +'<div class="field"><label for="cfgPublicKey">Clé publique EmailJS</label><input id="cfgPublicKey" value="'+esc(cfg.publicKey||"")+'" placeholder="Clé publique du compte EmailJS" autocomplete="off"></div>'
+      +'<p class="privacy-note">Dans le modèle EmailJS, mettez {{to_email}} comme destinataire, {{sujet}} comme objet, et {{message}} comme corps. Devant {{lien}}, mettez l\'adresse du site : https://associationglobalalliance.github.io/benevoleglobalalliance/ — les variables {{nom}} et {{mission}} sont aussi disponibles.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Enregistrer la configuration</button>'
+      +'<button class="btn btn-ghost" type="button" id="emailTestBtn">Envoyer un e-mail de test à Global Alliance</button></div>'
+      +'<p id="emailConfigMsg" role="status"></p></form>'
+      +'<h2 style="margin:30px 0 14px;font-size:1.4rem">Textes des e-mails envoyés</h2>'+previews;
+  }
   var filterOptions=ADMIN_STATE.tab==="comptes"
     ? '<option value="">Tous les comptes</option><option value="benevole"'+(f==="benevole"?" selected":"")+'>Bénévoles</option><option value="association"'+(f==="association"?" selected":"")+'>Associations</option>'
     : ADMIN_STATE.tab==="missions"
       ? '<option value="">Tous les statuts</option>'+["En attente de validation","Publiée","Refusée","Clôturée"].map(function(s){ return '<option'+(f===s?" selected":"")+'>'+s+'</option>'; }).join("")
       : '<option value="">Tous les statuts</option>'+["En attente","Acceptée","Refusée"].map(function(s){ return '<option'+(f===s?" selected":"")+'>'+s+'</option>'; }).join("");
+  var showFilterBar=ADMIN_STATE.tab!=="emails";
   accountShell("Panneau d'administration","Administration",
     adminCountersHTML()
     +'<div class="cat-tabs" style="margin-top:22px">'+tabs.map(function(t){ return '<button type="button" data-admin-tab="'+t[0]+'" class="'+(ADMIN_STATE.tab===t[0]?"active":"")+'">'+t[1]+'</button>'; }).join("")+'</div>'
-    +'<div class="sector-bar"><div class="sf"><label for="adminSearch">Rechercher</label><input id="adminSearch" type="search" value="'+esc(ADMIN_STATE.search)+'" placeholder="Nom, mission, association…" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--bg);color:var(--ink)"></div>'
-    +'<div class="sf"><label for="adminFilter">Filtrer</label><select id="adminFilter">'+filterOptions+'</select></div></div>'
+    +(showFilterBar?'<div class="sector-bar"><div class="sf"><label for="adminSearch">Rechercher</label><input id="adminSearch" type="search" value="'+esc(ADMIN_STATE.search)+'" placeholder="Nom, mission, association…" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--bg);color:var(--ink)"></div>'
+      +(ADMIN_STATE.tab==="messages"?"":'<div class="sf"><label for="adminFilter">Filtrer</label><select id="adminFilter">'+filterOptions+'</select></div>')+'</div>':"")
     +'<p id="adminMsg" role="status"></p><div style="margin-top:20px">'+body+'</div>');
+  if(ADMIN_STATE.tab==="messages") loadConversationsInto("adminConvList",true);
+  if(ADMIN_STATE.tab==="emails"){
+    var cfgForm=document.getElementById("emailConfigForm");
+    if(cfgForm) cfgForm.addEventListener("submit",function(e){
+      e.preventDefault();
+      var cfg={serviceId:fieldVal("cfgServiceId"),templateId:fieldVal("cfgTemplateId"),publicKey:fieldVal("cfgPublicKey"),
+        updatedBy:FB.user.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+      FB.db.collection("config").doc("emailjs").set(cfg).then(function(){
+        ADMIN_STATE.emailConfig=cfg; EMAIL_CONFIG=cfg; EMAIL_CONFIG_LOADED=true;
+        setMsg("emailConfigMsg","Configuration des e-mails enregistrée ✓",true);
+      }).catch(function(err){ setMsg("emailConfigMsg",authErrorMsg(err)); });
+    });
+    var testBtn=document.getElementById("emailTestBtn");
+    if(testBtn) testBtn.addEventListener("click",function(){
+      var cfgNow={serviceId:fieldVal("cfgServiceId"),templateId:fieldVal("cfgTemplateId"),publicKey:fieldVal("cfgPublicKey")};
+      if(!emailConfigComplete(cfgNow)){ setMsg("emailConfigMsg","Remplissez d'abord les trois champs EmailJS, puis enregistrez la configuration."); return; }
+      EMAIL_CONFIG=cfgNow; EMAIL_CONFIG_LOADED=true;
+      testBtn.disabled=true;
+      maybeSendEmail("test",GA_EMAIL,{nom:"Global Alliance",missionTitre:"",lien:"#/admin"}).then(function(ok){
+        testBtn.disabled=false;
+        if(ok) setMsg("emailConfigMsg","E-mail de test envoyé ✓ Vérifiez la boîte association.globalalliance@gmail.com.",true);
+        else setMsg("emailConfigMsg",authErrorMsg(new Error("emailjs")));
+      });
+    });
+  }
   app.querySelectorAll("[data-admin-tab]").forEach(function(b){ b.addEventListener("click",function(){ ADMIN_STATE.tab=b.dataset.adminTab; ADMIN_STATE.filter=""; renderAdmin(); }); });
   var search=document.getElementById("adminSearch");
   if(search) search.addEventListener("input",function(){ ADMIN_STATE.search=search.value; var pos=search.selectionStart; renderAdmin(); var s2=document.getElementById("adminSearch"); if(s2){ s2.focus(); try{s2.setSelectionRange(pos,pos);}catch(e){} } });
@@ -3437,16 +4163,22 @@ function initFirebase(){
       FB.db.collection("users").doc(user.uid).get().then(function(doc){
         FB.profile=doc.exists?doc.data():null;
         FB.profileLoaded=true;
+        startBadgeListeners();
+        loadEmailConfig(false);
         updateAccountBtn();
         enhanceHomeMissions();
         var h=location.hash||"";
-        if(h.indexOf("#/compte")===0||h.indexOf("#/connexion")===0||h.indexOf("#/inscription")===0||h.indexOf("#/creer-mission")===0||h.indexOf("#/modifier-mission")===0||h.indexOf("#/admin")===0||h.indexOf("#/mission/")===0||h.indexOf("#/missions")===0) routeFromHash(h);
+        if(h.indexOf("#/compte")===0||h.indexOf("#/connexion")===0||h.indexOf("#/inscription")===0||h.indexOf("#/creer-mission")===0||h.indexOf("#/modifier-mission")===0||h.indexOf("#/admin")===0||h.indexOf("#/mission/")===0||h.indexOf("#/missions")===0||h.indexOf("#/messages")===0||h.indexOf("#/notifications")===0) routeFromHash(h);
         if(pendingApplyId&&(h.indexOf("#/missions")===0||h.indexOf("#/mission/")===0||h==="#/"||h==="")) setTimeout(function(){ openInlineApply(pendingApplyId); },250);
       }).catch(function(){ FB.profileLoaded=true; });
     }else{
+      stopBadgeListeners();
+      ENSURED_CONV_FOR="";
+      EMAIL_CONFIG=null; EMAIL_CONFIG_LOADED=false;
+      updateAccountBtn();
       enhanceHomeMissions();
       var h2=location.hash||"";
-      if(h2.indexOf("#/compte")===0||h2.indexOf("#/admin")===0||h2.indexOf("#/creer-mission")===0||h2.indexOf("#/missions")===0||h2.indexOf("#/mission/")===0) routeFromHash(h2);
+      if(h2.indexOf("#/compte")===0||h2.indexOf("#/admin")===0||h2.indexOf("#/creer-mission")===0||h2.indexOf("#/missions")===0||h2.indexOf("#/mission/")===0||h2.indexOf("#/messages")===0||h2.indexOf("#/notifications")===0) routeFromHash(h2);
     }
   });
 }
@@ -3466,6 +4198,7 @@ function unifiedHash(st){
   return '#/missions';
 }
 function openMissions(state,push){
+  if(typeof stopMsgPageListeners==="function") stopMsgPageListeners();
   state=state||{};
   var dom=null; if(state.cat){ domains.forEach(function(d){ if(d.slug===state.cat) dom=d; }); if(!dom) state.cat=''; }
   var info=null; if(state.kind){ info=sectorInfo(state.kind,state.value||''); if(!info){ state.kind=''; state.value=''; } }
@@ -3571,6 +4304,9 @@ function routeFromHash(h){
   if(h==='#/creer-mission'){ openMissionForm(null,false); return; }
   if(h.indexOf('#/modifier-mission/')===0){ openMissionForm(h.replace('#/modifier-mission/','').split('/')[0],false); return; }
   if(h==='#/admin'){ openAdmin(false); return; }
+  if(h==='#/messages'){ openMessages(false); return; }
+  if(h.indexOf('#/messages/')===0){ openConversation(h.replace('#/messages/','').split('/')[0],false); return; }
+  if(h==='#/notifications'){ openNotifications(false); return; }
   if(h.indexOf('#/mission/')===0){ openMissionDetail(h.replace('#/mission/','').split('/')[0],false); return; }
   if(h==='#/missions'){ openMissions({},false); return; }
   if(h.indexOf('#/missions/secteur/')===0){ var sp=h.replace('#/missions/secteur/','').split('/'); openMissions({kind:sp[0],value:sp[1]||''},false); return; }
@@ -3597,6 +4333,7 @@ function routeFromHash(h){
    distinctes (une page à la fois), comme Missions et les pages légales.
    Adresses : #/domaines · #/missions · #/comment-ca-marche · #/faq · #/candidature */
 function showPage(page){
+  if(typeof stopMsgPageListeners==="function") stopMsgPageListeners();
   if(!PAGE_TITLES[page]) page='accueil';
   /* Garder l'adresse synchronisée avec la page affichée : sans cela, après un
      clic « Accueil » depuis une vue Missions/légale, l'URL restait sur
