@@ -2034,7 +2034,7 @@ PHRASES.push(
 ["Enregistrer grade et rôles","Save grade and roles","Guardar grado y roles","Grad und Rollen speichern"],
 ["Grade et rôles enregistrés ✓","Grade and roles saved ✓","Grado y roles guardados ✓","Grad und Rollen gespeichert ✓"],
 ["Permission mise à jour ✓","Permission updated ✓","Permiso actualizado ✓","Berechtigung aktualisiert ✓"],
-["Cochez ou décochez les permissions de chaque compte : elles ouvrent immédiatement les sections correspondantes du panneau. « Association de confiance » permet à une association de publier ses missions directement, sans validation.","Tick or untick each account's permissions: they immediately open the corresponding sections of the panel. \"Trusted association\" lets an association publish its assignments directly, without approval.","Marque o desmarque los permisos de cada cuenta: abren inmediatamente las secciones correspondientes del panel. «Asociación de confianza» permite a una asociación publicar sus misiones directamente, sin validación.","Aktivieren oder deaktivieren Sie die Berechtigungen jedes Kontos: Sie öffnen sofort die entsprechenden Bereiche. „Vertrauenswürdiger Verein“ erlaubt einem Verein, seine Einsätze direkt ohne Prüfung zu veröffentlichen."],
+["Cochez ou décochez les permissions de chaque compte : elles ouvrent immédiatement les sections correspondantes du panneau. « Association de confiance » permet à une association de publier ses missions directement, sans validation. Attribuer un poste (Président, Co-Président, Vice-Président, Trésorier Général, Trésorier Adjoint, Secrétaire Général, Secrétaire Adjoint, Secrétaire, Bureau de l'association) donne automatiquement la permission administrateur ; retirer le poste la retire aussi.","Tick or untick each account's permissions: they immediately open the corresponding sections of the panel. \"Trusted association\" lets an association publish its assignments directly, without approval. Assigning a position (President, Co-president, Vice-president, General Treasurer, Deputy Treasurer, Secretary General, Deputy Secretary, Secretary, Association board) automatically grants the administrator permission; removing the position also removes it.","Marque o desmarque los permisos de cada cuenta: abren inmediatamente las secciones correspondientes del panel. «Asociación de confianza» permite a una asociación publicar sus misiones directamente, sin validación. Asignar un cargo (Presidente, Copresidente, Vicepresidente, Tesorero general, Tesorero adjunto, Secretario general, Secretario adjunto, Secretario, Junta directiva de la asociación) concede automáticamente el permiso de administrador; retirar el cargo también lo retira.","Aktivieren oder deaktivieren Sie die Berechtigungen jedes Kontos: Sie öffnen sofort die entsprechenden Bereiche. „Vertrauenswürdiger Verein“ erlaubt einem Verein, seine Einsätze direkt ohne Prüfung zu veröffentlichen. Die Vergabe eines Amtes (Präsident, Co-Präsident, Vizepräsident, Generalschatzmeister, Stellvertretender Schatzmeister, Generalsekretär, Stellvertretender Sekretär, Sekretär, Vereinsvorstand) erteilt automatisch die Administratorberechtigung; das Entfernen des Amtes entzieht sie auch."],
 ["Aucun compte ne correspond à ce filtre.","No account matches this filter.","Ninguna cuenta coincide con este filtro.","Kein Konto entspricht diesem Filter."],
 ["Aucune mission ne correspond à ce filtre.","No assignment matches this filter.","Ninguna misión coincide con este filtro.","Kein Einsatz entspricht diesem Filter."],
 ["Aucune candidature ne correspond à ce filtre.","No application matches this filter.","Ninguna candidatura coincide con este filtro.","Keine Bewerbung entspricht diesem Filter."],
@@ -2166,6 +2166,23 @@ PHRASES.push(
 ["Pour exercer vos droits d'accès, de rectification ou d'effacement concernant votre compte, vos missions ou vos candidatures, écrivez à association.globalalliance@gmail.com.","To exercise your rights of access, rectification or erasure concerning your account, your assignments or your applications, write to association.globalalliance@gmail.com.","Para ejercer sus derechos de acceso, rectificación o supresión relativos a su cuenta, sus misiones o sus candidaturas, escriba a association.globalalliance@gmail.com.","Um Ihre Rechte auf Auskunft, Berichtigung oder Löschung zu Ihrem Konto, Ihren Einsätzen oder Ihren Bewerbungen auszuüben, schreiben Sie an association.globalalliance@gmail.com."]
 );
 
+PHRASES.push(
+["Poste (permission administrateur)","Position (administrator permission)","Cargo (permiso de administrador)","Amt (Administratorberechtigung)"],
+["Aucun poste","No position","Sin cargo","Kein Amt"],
+["Poste mis à jour ✓","Position updated ✓","Cargo actualizado ✓","Amt aktualisiert ✓"],
+["Poste :","Position:","Cargo:","Amt:"],
+["Bureau de l'association","Association board","Junta directiva de la asociación","Vereinsvorstand"],
+["Trésorier Général","General Treasurer","Tesorero general","Generalschatzmeister"],
+["Trésorier Adjoint","Deputy Treasurer","Tesorero adjunto","Stellvertretender Schatzmeister"],
+["Secrétaire Général","Secretary General","Secretario general","Generalsekretär"],
+["Secrétaire Adjoint","Deputy Secretary","Secretario adjunto","Stellvertretender Sekretär"],
+["Co-Président","Co-president","Copresidente","Co-Präsident"],
+["Vice-Président","Vice-president","Vicepresidente","Vizepräsident"],
+["Président","President","Presidente","Präsident"],
+["Secrétaire","Secretary","Secretario","Sekretär"],
+["Poste","Position","Cargo","Amt"]
+);
+
 /* ================= COMPTES, MISSIONS D'ASSOCIATIONS, CANDIDATURES, ADMINISTRATION =================
    Même principe que les autres sites de Julien : comptes Firebase Auth +
    Firestore, projet indépendant « benevoles-global-alliance ». Si la
@@ -2175,9 +2192,13 @@ PHRASES.push(
    Collections Firestore :
    - users/{uid} : type (benevole|association), prénom/nom ou nom de
      l'association, ville, code postal, secteur, domaines, compétences,
-     disponibilités / présentation, admin, confiance, grade, roles,
+     disponibilités / présentation, admin, confiance, grade, roles, poste,
      permissions {administrateur, moderateurMissions, gestionCandidatures,
      associationConfiance}. L'adresse e-mail n'est JAMAIS stockée ici.
+     Le poste (Président, Co-Président, Vice-Président, Trésorier Général,
+     Trésorier Adjoint, Secrétaire Général, Secrétaire Adjoint, Secrétaire,
+     Bureau de l'association) est attribué par un administrateur et donne
+     automatiquement la permission administrateur ; le retirer la retire.
    - missions/{id} : mission créée par une association, statut « Publiée »
      si l'association est de confiance, sinon « En attente de validation ».
    - candidatures/{id} : candidature d'un bénévole à une mission publiée,
@@ -2198,12 +2219,23 @@ function fbConfigured(){
 }
 function initialMissionStatus(confiance){ return confiance?"Publiée":"En attente de validation"; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+/* Postes du bureau : chacun donne la permission administrateur. */
+var POSTES_ADMIN=["Président","Co-Président","Vice-Président","Trésorier Général","Trésorier Adjoint","Secrétaire Général","Secrétaire Adjoint","Secrétaire","Bureau de l'association"];
+function isAdminPoste(poste){ return POSTES_ADMIN.indexOf(poste)>-1; }
+function posteOptionsHTML(selected){
+  var opts='<option value=""'+(!selected?" selected":"")+'>Aucun poste</option>';
+  if(selected&&!isAdminPoste(selected)) opts+='<option value="'+esc(selected)+'" selected>'+esc(selected)+'</option>';
+  return opts+POSTES_ADMIN.map(function(poste){
+    return '<option value="'+esc(poste)+'"'+(poste===selected?" selected":"")+'>'+esc(poste)+'</option>';
+  }).join("");
+}
 function permOf(p){
   p=p||{}; var per=p.permissions||{};
+  var posteAdmin=isAdminPoste(p.poste);
   return {
-    administrateur:!!(p.admin||per.administrateur),
-    moderateurMissions:!!(p.admin||per.administrateur||per.moderateurMissions),
-    gestionCandidatures:!!(p.admin||per.administrateur||per.gestionCandidatures),
+    administrateur:!!(p.admin||per.administrateur||posteAdmin),
+    moderateurMissions:!!(p.admin||per.administrateur||posteAdmin||per.moderateurMissions),
+    gestionCandidatures:!!(p.admin||per.administrateur||posteAdmin||per.gestionCandidatures),
     associationConfiance:!!(p.confiance||per.associationConfiance)
   };
 }
@@ -2222,7 +2254,7 @@ function publishedItems(){
     return {kind:"asso",id:m.id,t:m.titre||"",d:m.domaine||"",place:m.lieuType||"terrain",rythme:m.rythme||"ponctuel",z:missionZ(m),desc:m.description||"",associationNom:m.associationNom||"",dates:m.dates||"",nombreBenevoles:m.nombreBenevoles||"",ville:m.ville||"",lieuPrecis:m.lieuPrecis||"",statut:m.statut};
   });
 }
-if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess};
+if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess,POSTES_ADMIN:POSTES_ADMIN,isAdminPoste:isAdminPoste};
 function sectorLabelFromFields(m){
   if(m.lieuType==="distance") return "Partout — à distance";
   var parts=[];
@@ -2379,7 +2411,7 @@ function openRegister(type,push){
         adresse:fieldVal("regAdresse"),ville:fieldVal("regVille"),codePostal:fieldVal("regCp"),
         region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,
         domaine:fieldVal("regDomaine"),presentation:fieldVal("regPresentation"),telephone:fieldVal("regTelephone"),
-        admin:false,confiance:false,grade:"",roles:[],
+        admin:false,confiance:false,grade:"",roles:[],poste:"",
         permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false}};
     }else{
       var doms=[]; document.querySelectorAll('input[name="regDomaines"]:checked').forEach(function(c){ doms.push(c.value); });
@@ -2388,7 +2420,7 @@ function openRegister(type,push){
         region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,
         domainesInteret:doms,disponibilites:fieldVal("regDispo"),competences:fieldVal("regCompetences"),
         telephone:fieldVal("regTelephone"),
-        admin:false,confiance:false,grade:"",roles:[],
+        admin:false,confiance:false,grade:"",roles:[],poste:"",
         permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false}};
     }
     profile.membreDepuis=new Date().toISOString().slice(0,10);
@@ -2430,6 +2462,7 @@ function openAccount(push){
     +(p.ville?' · <span data-no-i18n>'+esc(p.ville)+'</span>':"")
     +(p.grade?' · <span data-no-i18n>'+esc(p.grade)+'</span>':"")
     +'</p><div class="meta">'
+    +(p.poste?'<span>Poste : '+esc(p.poste)+'</span>':"")
     +(per.administrateur?'<span>Administrateur</span>':"")
     +(per.moderateurMissions&&!per.administrateur?'<span>Modérateur des missions</span>':"")
     +(per.gestionCandidatures&&!per.administrateur?'<span>Gestion des candidatures</span>':"")
@@ -2776,13 +2809,13 @@ function renderAdmin(){
   var body="";
   if(ADMIN_STATE.tab==="comptes"){
     var users=ADMIN_STATE.users.filter(function(u){
-      var hay=(profileDisplayName(u)+" "+(u.ville||"")+" "+(u.domaine||"")).toLowerCase();
+      var hay=(profileDisplayName(u)+" "+(u.ville||"")+" "+(u.domaine||"")+" "+(u.poste||"")).toLowerCase();
       return (!q||hay.indexOf(q)>-1)&&(!f||u.type===f);
     });
-    body='<p class="sub" style="margin-top:0">Cochez ou décochez les permissions de chaque compte : elles ouvrent immédiatement les sections correspondantes du panneau. « Association de confiance » permet à une association de publier ses missions directement, sans validation.</p>'
+    body='<p class="sub" style="margin-top:0">Cochez ou décochez les permissions de chaque compte : elles ouvrent immédiatement les sections correspondantes du panneau. « Association de confiance » permet à une association de publier ses missions directement, sans validation. Attribuer un poste (Président, Co-Président, Vice-Président, Trésorier Général, Trésorier Adjoint, Secrétaire Général, Secrétaire Adjoint, Secrétaire, Bureau de l\'association) donne automatiquement la permission administrateur ; retirer le poste la retire aussi.</p>'
       +(users.length?users.map(function(u){
         var up=permOf(u); var isAsso=u.type==="association";
-        return '<article class="cat-mission"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h3 data-no-i18n>'+esc(profileDisplayName(u))+'</h3><span class="meta"><span>'+(isAsso?"Association":"Bénévole")+'</span></span></div>'
+        return '<article class="cat-mission"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h3 data-no-i18n>'+esc(profileDisplayName(u))+'</h3><span class="meta"><span>'+(isAsso?"Association":"Bénévole")+'</span>'+(u.poste?'<span>Poste : '+esc(u.poste)+'</span>':"")+'</span></div>'
           +'<p>'+(u.ville?'<span data-no-i18n>'+esc(u.ville)+(u.codePostal?" "+esc(u.codePostal):"")+'</span>':"")
           +(u.telephone?' · <span data-no-i18n>'+esc(u.telephone)+'</span>':"")
           +(isAsso&&u.contactNom?' · <strong>Contact :</strong> <span data-no-i18n>'+esc(u.contactNom)+'</span>':"")
@@ -2790,11 +2823,12 @@ function renderAdmin(){
           +(u.domaine?' · '+esc(u.domaine):"")+'</p>'
           +(!isAsso&&u.domainesInteret&&u.domainesInteret.length?'<p>'+u.domainesInteret.map(esc).join(" · ")+'</p>':"")
           +'<div class="perm-grid">'
-          +'<label class="check-item"><input type="checkbox" data-perm="administrateur" data-uid="'+esc(u.id)+'"'+(up.administrateur?" checked":"")+'> <span>Administrateur</span></label>'
+          +'<label class="check-item"><input type="checkbox" data-perm="administrateur" data-uid="'+esc(u.id)+'"'+(up.administrateur?" checked":"")+(isAdminPoste(u.poste)?" disabled":"")+'> <span>Administrateur</span></label>'
           +'<label class="check-item"><input type="checkbox" data-perm="moderateurMissions" data-uid="'+esc(u.id)+'"'+(up.moderateurMissions&&!up.administrateur?" checked":"")+(up.administrateur?" checked disabled":"")+'> <span>Modérateur des missions</span></label>'
           +'<label class="check-item"><input type="checkbox" data-perm="gestionCandidatures" data-uid="'+esc(u.id)+'"'+(up.gestionCandidatures&&!up.administrateur?" checked":"")+(up.administrateur?" checked disabled":"")+'> <span>Gestion des candidatures</span></label>'
           +(isAsso?'<label class="check-item"><input type="checkbox" data-perm="associationConfiance" data-uid="'+esc(u.id)+'"'+(up.associationConfiance?" checked":"")+'> <span>Association de confiance</span></label>':"")
           +'</div>'
+          +'<div class="field" style="margin:12px 0 0"><label>Poste (permission administrateur)</label><select data-poste="'+esc(u.id)+'">'+posteOptionsHTML(u.poste||"")+'</select></div>'
           +(!isAsso?'<div class="two" style="margin-top:12px"><div class="field" style="margin:0"><label>Grade</label><input data-grade="'+esc(u.id)+'" value="'+esc(u.grade||"")+'" placeholder="Ex. : Bénévole référent"></div>'
             +'<div class="field" style="margin:0"><label>Rôles (séparés par des virgules)</label><input data-roles="'+esc(u.id)+'" value="'+esc((u.roles||[]).join(", "))+'" placeholder="Ex. : Accueil, Événementiel"></div></div>'
             +'<div style="margin-top:10px"><button class="btn btn-ghost" type="button" data-save-grade="'+esc(u.id)+'">Enregistrer grade et rôles</button></div>':"")
@@ -2856,6 +2890,23 @@ function renderAdmin(){
       renderAdmin();
       setMsg("adminMsg","Permission mise à jour ✓",true);
     }).catch(function(err){ setMsg("adminMsg",authErrorMsg(err)); cb.checked=!val; });
+  }); });
+  app.querySelectorAll("[data-poste]").forEach(function(sel){ sel.addEventListener("change",function(){
+    var uid=sel.dataset.poste, poste=sel.value;
+    var target=null; ADMIN_STATE.users.forEach(function(u){ if(u.id===uid) target=u; });
+    if(!target) return;
+    var posteAdmin=isAdminPoste(poste);
+    var permissions=Object.assign({},target.permissions||{});
+    permissions.administrateur=posteAdmin;
+    if(posteAdmin){ permissions.moderateurMissions=true; permissions.gestionCandidatures=true; }
+    FB.db.collection("users").doc(uid).update({poste:poste,permissions:permissions,admin:posteAdmin}).then(function(){
+      target.poste=poste;
+      target.permissions=permissions;
+      target.admin=posteAdmin;
+      if(uid===FB.user.uid&&FB.profile){ FB.profile.poste=poste; FB.profile.permissions=permissions; FB.profile.admin=posteAdmin; }
+      renderAdmin();
+      setMsg("adminMsg","Poste mis à jour ✓",true);
+    }).catch(function(err){ setMsg("adminMsg",authErrorMsg(err)); sel.value=target.poste||""; });
   }); });
   app.querySelectorAll("[data-save-grade]").forEach(function(b){ b.addEventListener("click",function(){
     var uid=b.dataset.saveGrade;
