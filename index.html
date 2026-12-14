@@ -293,6 +293,36 @@ nav.main a.active{background:var(--navy);color:#fff}
 .admin-counters .side-card{margin:0}
 @media(max-width:900px){.admin-counters{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.check-grid,.perm-grid,.admin-counters{grid-template-columns:1fr}#accountBtn{flex:1 1 auto}}
+/* ---- Formulaires intégrés aux fiches missions + missions d'exemple ---- */
+nav.main a.create-mission-nav{background:var(--amber);color:#1a1a00}
+nav.main a.create-mission-nav:hover{background:var(--amber);filter:brightness(.96)}
+.mission-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag-pill{font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block}
+.tag-domain{background:var(--amber-bg);color:#7a5a00}
+.tag-type{background:var(--bg-soft);color:var(--ink-2)}
+.tag-asso{background:var(--teal-bg);color:var(--teal)}
+.tag-example{background:#e7defc;color:#4b2e83}
+.example-card{background:#faf8ff;border-color:#c9bdf5}
+@media (prefers-color-scheme: dark){.tag-domain{color:var(--amber)}.tag-example{background:#372a5e;color:#d9ceff}.example-card{background:#1b2440;border-color:#55458c}}
+.mission-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.mission-detail-grid h4{font-family:"Archivo",sans-serif;font-size:.98rem;margin:0 0 8px}
+.mission-detail-grid ul{margin:0;padding-left:18px;color:var(--ink-2)}
+.mission-detail-grid li{margin:5px 0}
+.apply-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.apply-actions .btn{flex:1 1 210px;min-width:0;text-align:center}
+.inline-apply{margin-top:16px;border-top:1px solid var(--line);padding-top:18px;min-width:0}
+.inline-apply[hidden]{display:none!important}
+.inline-apply h4{font-family:"Archivo",sans-serif;font-size:1.05rem;margin:0 0 8px}
+.inline-apply .field input,.inline-apply .field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.inline-apply .field textarea{min-height:96px;resize:vertical}
+.profile-prefill{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink-2);font-size:.93rem;margin:0 0 16px;overflow-wrap:anywhere}
+.create-mission-band{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--amber-bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:18px}
+.create-mission-band h2{font-size:1.3rem}
+.create-mission-band p{margin:8px 0 0;color:var(--ink-2);max-width:42em}
+.create-mission-band .btn{flex:none}
+.home-stats .wrap{grid-template-columns:repeat(6,1fr)}
+@media(max-width:900px){.home-stats .wrap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.mission-detail-grid{grid-template-columns:1fr}.apply-actions .btn{flex:1 1 100%}.create-mission-band .btn{width:100%}.home-stats .wrap{grid-template-columns:1fr 1fr}.cat-mission,.mission,.home-mission{padding:18px}}
 </style>
 </head>
 <body>
@@ -302,7 +332,7 @@ nav.main a.active{background:var(--navy);color:#fff}
   <div class="wrap">
     <a class="brand" href="#/" data-page-link="accueil"><span class="brand-mark">GA</span><span><b>Bénévoles</b><span>Global Alliance</span></span></a>
     <nav class="main" aria-label="Navigation principale">
-      <a href="#/" data-page-link="accueil" class="active">Accueil</a><a href="#/domaines" data-page-link="domaines">Domaines</a><a href="#/missions" id="navMissions">Missions</a><a href="#/comment-ca-marche" data-page-link="comment">Comment ça marche</a><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/contact" data-page-link="contact">Contact</a><a href="#/proposer-une-mission" data-page-link="proposer">Proposer une mission</a>
+      <a href="#/" data-page-link="accueil" class="active">Accueil</a><a href="#/domaines" data-page-link="domaines">Domaines</a><a href="#/missions" id="navMissions">Missions</a><a href="#/comment-ca-marche" data-page-link="comment">Comment ça marche</a><a href="#/faq" data-page-link="faq">FAQ</a><a href="#/contact" data-page-link="contact">Contact</a><a href="#/creer-mission" class="create-mission-nav">Créer une mission</a>
     </nav>
     <select class="langsel" id="langSel" aria-label="Langue / Language">
       <option value="fr">FR · Français</option>
@@ -364,6 +394,7 @@ nav.main a.active{background:var(--navy);color:#fff}
     <div class="wrap">
       <div><strong>14</strong><span>Domaines d'engagement</span></div>
       <div><strong>15</strong><span>missions types</span></div>
+      <div><strong>14</strong><span>missions d'exemple</span></div>
       <div><strong>13</strong><span>régions</span></div>
       <div><strong>96</strong><span>départements</span></div>
       <div><strong>235</strong><span>villes référencées</span></div>
@@ -400,13 +431,13 @@ nav.main a.active{background:var(--navy);color:#fff}
   <section class="soft page-block" data-page-block="accueil" style="padding:48px 0">
     <div class="wrap">
       <div class="home-head">
-        <div><h2>Quelques missions types</h2><p class="sub">Des besoins récurrents des associations du réseau. La mission précise — lieu, dates, association d'accueil — vous est confirmée après candidature.</p></div>
+        <div><h2>Quelques missions types</h2><p class="sub">Des besoins récurrents des associations du réseau. Chaque fiche contient son formulaire de candidature intégré : postulez directement dans la fiche, sans texte à copier. Sur la page Missions, vous trouverez aussi une mission d'exemple complète pour chacun des 14 domaines.</p></div>
         <a class="btn btn-ghost" href="#/missions">Voir toutes les missions →</a>
       </div>
       <div class="home-missions">
-        <article class="home-mission"><span class="tag">Solidarité</span><h3>Accueil et orientation du public</h3><p>Accueillir, informer et orienter les personnes reçues par une association du réseau, lors de permanences ou d'actions locales.</p><div class="meta"><span>Sur le terrain</span><span>Régulier</span><span class="sector">Secteur : Cholet</span></div><a class="btn btn-primary" href="#/missions/solidarite" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
-        <article class="home-mission"><span class="tag">Événementiel</span><h3>Accueil lors d'événements associatifs</h3><p>Accueillir les participants, tenir un stand d'information et aider à l'installation lors d'un événement du réseau.</p><div class="meta"><span>Sur le terrain</span><span>Ponctuel</span><span class="sector">Secteur : Région Pays de la Loire</span></div><a class="btn btn-primary" href="#/missions/evenementiel" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
-        <article class="home-mission"><span class="tag">Communication</span><h3>Animation des réseaux sociaux</h3><p>Rédiger et publier les actualités d'une association, répondre aux messages et faire connaître ses actions.</p><div class="meta"><span>À distance</span><span>Régulier</span><span class="sector">Secteur : Partout — à distance</span></div><a class="btn btn-primary" href="#/missions/communication" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
+        <article class="home-mission" data-apply-kind="type" data-apply-id="type-accueil-et-orientation-du-public" data-apply-title="Accueil et orientation du public" data-apply-domaine="Solidarité" data-apply-secteur="Cholet"><span class="tag">Solidarité</span><h3>Accueil et orientation du public</h3><p>Accueillir, informer et orienter les personnes reçues par une association du réseau, lors de permanences ou d'actions locales.</p><div class="meta"><span>Sur le terrain</span><span>Régulier</span><span class="sector">Secteur : Cholet</span></div><a class="btn btn-primary" href="#/missions/solidarite" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
+        <article class="home-mission" data-apply-kind="type" data-apply-id="type-accueil-lors-d-evenements-associatifs" data-apply-title="Accueil lors d'événements associatifs" data-apply-domaine="Événementiel" data-apply-secteur="Région Pays de la Loire"><span class="tag">Événementiel</span><h3>Accueil lors d'événements associatifs</h3><p>Accueillir les participants, tenir un stand d'information et aider à l'installation lors d'un événement du réseau.</p><div class="meta"><span>Sur le terrain</span><span>Ponctuel</span><span class="sector">Secteur : Région Pays de la Loire</span></div><a class="btn btn-primary" href="#/missions/evenementiel" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
+        <article class="home-mission" data-apply-kind="type" data-apply-id="type-animation-des-reseaux-sociaux" data-apply-title="Animation des réseaux sociaux" data-apply-domaine="Communication" data-apply-secteur="Partout — à distance"><span class="tag">Communication</span><h3>Animation des réseaux sociaux</h3><p>Rédiger et publier les actualités d'une association, répondre aux messages et faire connaître ses actions.</p><div class="meta"><span>À distance</span><span>Régulier</span><span class="sector">Secteur : Partout — à distance</span></div><a class="btn btn-primary" href="#/missions/communication" style="align-self:flex-start;margin-top:6px">Voir cette mission</a></article>
       </div>
     </div>
   </section>
@@ -434,7 +465,7 @@ nav.main a.active{background:var(--navy);color:#fff}
         <a class="btn btn-amber" href="#/candidature">Je deviens bénévole</a>
       </div>
       <p style="margin:18px 0 0;color:var(--ink-2);font-size:.94rem">Une question avant de vous lancer ? <a href="#/faq">Consultez la FAQ →</a></p>
-      <p style="margin:8px 0 0;color:var(--ink-2);font-size:.94rem">Vous représentez une association ? <a href="#/inscription/association">Créer un compte association</a> · <a href="#/creer-mission">Créer une mission →</a></p>
+      <div class="create-mission-band"><div><h2>Vous représentez une association ?</h2><p>Créez le compte de votre association, puis publiez votre mission directement sur le site et recevez les candidatures des bénévoles dans votre compte.</p></div><a class="btn btn-amber" href="#/creer-mission">Créer une mission</a></div>
     </div>
   </section>
 
@@ -510,7 +541,7 @@ nav.main a.active{background:var(--navy);color:#fff}
       <nav class="page-crumb" aria-label="Fil d'Ariane"><a href="#/">Accueil</a><span>›</span><span aria-current="page">Candidature bénévole</span></nav>
       <p class="kicker">Candidature bénévole</p>
       <h2>Je propose mon aide</h2>
-      <div class="note" style="margin-top:18px"><strong>Le plus simple : créez votre compte bénévole.</strong> Vous pourrez postuler directement aux missions publiées par les associations et suivre vos candidatures dans votre compte. <a href="#/inscription/benevole" style="font-weight:700">Créer un compte bénévole →</a> · <a href="#/connexion" style="font-weight:700">Se connecter</a><br>Le formulaire ci-dessous reste disponible pour une candidature générale sans compte : il prépare un texte à copier.</div>
+      <div class="note" style="margin-top:18px"><strong>Postulez directement dans chaque fiche mission.</strong> Chaque mission — mission d'association, mission d'exemple et mission type — contient son formulaire de candidature intégré. Créez votre compte bénévole, ouvrez une fiche et envoyez votre candidature sans texte à copier. <a href="#/missions" style="font-weight:700">Voir les missions →</a> · <a href="#/inscription/benevole" style="font-weight:700">Créer un compte bénévole →</a> · <a href="#/connexion" style="font-weight:700">Se connecter</a><br>Le formulaire ci-dessous reste disponible pour une candidature générale sans compte : il prépare un texte à copier.</div>
       <div class="form-layout">
         <div>
           <p class="sub" style="margin-top:0">Remplissez ce formulaire : il ne transmet rien tout seul. À la fin, vous obtenez un texte de candidature prêt à copier, à envoyer vous-même à Global Alliance.</p>
@@ -558,7 +589,7 @@ nav.main a.active{background:var(--navy);color:#fff}
       <details><summary>Faut-il de l'expérience pour devenir bénévole ?</summary><p>Non. La plupart des missions types ne demandent aucune expérience : l'association qui vous accueille vous explique ce qu'il y a à faire. Certaines missions spécialisées (traduction, informatique, communication) s'appuient sur des compétences que vous pouvez simplement indiquer dans votre candidature.</p></details>
       <details><summary>Puis-je être bénévole à distance ?</summary><p>Oui. Plusieurs besoins du réseau se font entièrement à distance : communication, réseaux sociaux, traduction, tâches administratives ou informatiques. Précisez-le dans le formulaire.</p></details>
       <details><summary>Combien de temps dois-je donner ?</summary><p>C'est vous qui choisissez : une aide ponctuelle pour un événement, ou un engagement régulier de quelques heures par semaine ou par mois. Vous pouvez arrêter ou faire une pause en prévenant l'association.</p></details>
-      <details><summary>Comment ma candidature est-elle traitée ?</summary><p>Avec un compte bénévole, votre candidature est envoyée directement sur le site à l'association concernée, qui l'accepte ou la refuse ; vous suivez son statut dans votre compte. Sans compte, le formulaire de candidature générale prépare un texte à copier et à envoyer vous-même à association.globalalliance@gmail.com.</p></details>
+      <details><summary>Comment ma candidature est-elle traitée ?</summary><p>Chaque fiche mission contient son formulaire de candidature intégré. Avec un compte bénévole, le formulaire est pré-rempli avec votre profil : vous ajoutez votre motivation, vos disponibilités et vos compétences, puis vous envoyez votre candidature directement depuis la fiche. Elle arrive avec le statut « En attente » chez l'association concernée — ou chez Global Alliance pour les missions types et les missions d'exemple — qui l'accepte ou la refuse ; vous suivez son statut dans votre compte. Sans compte, le formulaire de la fiche vous invite à créer un compte bénévole ou à vous connecter, puis vous ramène directement à la mission.</p></details>
       <details><summary>Je représente une association, comment proposer une mission ?</summary><p>Créez un compte association, puis créez votre mission depuis votre compte : titre, domaine, description, lieu, dates et nombre de bénévoles recherchés. Si votre association est marquée « de confiance » par Global Alliance, la mission est publiée directement ; sinon, elle est validée avant publication. Vous recevez ensuite les candidatures des bénévoles dans votre compte.</p></details>
       <details><summary>Mon adresse e-mail est-elle visible par les autres membres ?</summary><p>Non. Votre adresse e-mail sert uniquement à la connexion et n'est jamais affichée publiquement. Vos coordonnées de contact ne sont visibles que par les administrateurs et, pour une candidature, par l'association concernée.</p></details>
       <details><summary>Puis-je choisir le secteur où j'interviens ?</summary><p>Oui. L'annuaire des secteurs répertorie les missions types par région, par département et par ville : ouvrez la page de votre secteur pour voir les missions qui y sont rattachées, puis candidatez — le formulaire reprend automatiquement le secteur choisi. Les missions à distance sont accessibles depuis tous les secteurs, et les missions terrain sont aujourd'hui coordonnées autour du siège de Global Alliance, à Cholet (Maine-et-Loire).</p></details>
@@ -598,7 +629,8 @@ nav.main a.active{background:var(--navy);color:#fff}
       <p class="kicker">Pour les associations</p>
       <h2>Proposer une mission</h2>
       <p class="sub">Vous représentez une association du réseau ou une association partenaire et vous cherchez des bénévoles ? Créez le compte de votre association, publiez vos missions et recevez directement les candidatures des bénévoles.</p>
-      <div class="note" style="margin-top:18px"><strong>Publiez vos missions depuis votre compte association.</strong> Les associations marquées « de confiance » par Global Alliance publient directement ; les autres missions sont validées avant publication. <a href="#/inscription/association" style="font-weight:700">Créer un compte association →</a> · <a href="#/creer-mission" style="font-weight:700">Créer une mission</a> · <a href="#/connexion" style="font-weight:700">Se connecter</a><br>Le formulaire ci-dessous reste disponible sans compte : il prépare un texte à copier.</div>
+      <div class="create-mission-band"><div><h2>Créez votre mission directement sur le site</h2><p>Avec un compte association, remplissez le formulaire complet de création de mission : titre, domaine, description, tâches, lieu, dates et nombre de bénévoles. Les associations marquées « de confiance » publient directement ; les autres missions sont validées avant publication.</p></div><a class="btn btn-amber" href="#/creer-mission">Créer une mission</a></div>
+      <p style="margin:14px 0 0;color:var(--ink-2);font-size:.94rem"><a href="#/inscription/association" style="font-weight:700">Créer un compte association →</a> · <a href="#/connexion" style="font-weight:700">Se connecter</a><br>Le formulaire ci-dessous reste disponible sans compte : il prépare un texte à copier.</p>
       <div class="form-layout">
         <div>
           <p class="sub" style="margin-top:0">Remplissez ce formulaire : il ne transmet rien tout seul. À la fin, vous obtenez un texte de proposition prêt à copier, à envoyer vous-même à Global Alliance.</p>
@@ -1340,6 +1372,197 @@ var missions=[
  {t:"Aide en refuge animalier",d:"Protection animale",place:"terrain",rythme:"regulier",z:["dept:49"],desc:"Aider un refuge partenaire : soins quotidiens aux animaux, promenades, entretien des espaces et aide lors des adoptions."},
  {t:"Visites et accompagnement de personnes âgées",d:"Aide aux personnes âgées",place:"terrain",rythme:"regulier",z:["ville:cholet","dept:49"],desc:"Rendre visite à des personnes âgées, les accompagner aux courses ou en sortie et partager des moments de convivialité."}
 ];
+/* Une mission d'exemple complète et automatique par domaine (14), présentée par
+   Global Alliance et clairement étiquetée « Mission d'exemple ». Distinctes des
+   missions publiées par les associations et des missions types. */
+var exampleMissions=[
+ {
+  "id": "exemple-solidarite",
+  "t": "Permanence d'accueil du samedi matin",
+  "d": "Solidarité",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "ville:cholet",
+   "dept:49"
+  ],
+  "desc": "Exemple : accueillir les personnes qui se présentent à la permanence du samedi matin à Cholet, les écouter, les orienter vers le bon interlocuteur et aider à la distribution de colis, avec l'équipe en place.",
+  "dates": "Tous les samedis matin",
+  "nb": 4
+ },
+ {
+  "id": "exemple-evenementiel",
+  "t": "Accueil du public lors d'une journée portes ouvertes",
+  "d": "Événementiel",
+  "place": "terrain",
+  "rythme": "ponctuel",
+  "z": [
+   "region:pays-de-la-loire"
+  ],
+  "desc": "Exemple : accueillir les visiteurs d'une journée portes ouvertes associative en Pays de la Loire, tenir le stand d'information, orienter les participants et aider à l'installation puis au rangement.",
+  "dates": "Une journée, de 9 h à 18 h",
+  "nb": 12
+ },
+ {
+  "id": "exemple-communication",
+  "t": "Publication des actualités sur les réseaux sociaux",
+  "d": "Communication",
+  "place": "distance",
+  "rythme": "regulier",
+  "z": [
+   "national"
+  ],
+  "desc": "Exemple : préparer deux publications par semaine pour une association du réseau, à partir de ses photos et de ses informations, répondre aux messages simples et proposer des idées de contenus, entièrement à distance.",
+  "dates": "2 heures par semaine",
+  "nb": 2
+ },
+ {
+  "id": "exemple-education-jeunesse",
+  "t": "Aide aux devoirs du mercredi après-midi",
+  "d": "Éducation & jeunesse",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "dept:49"
+  ],
+  "desc": "Exemple : aider un petit groupe d'enfants du Maine-et-Loire dans leurs devoirs le mercredi après-midi, relire avec eux, les encourager et animer un temps de lecture, avec l'équipe encadrante.",
+  "dates": "Les mercredis après-midi",
+  "nb": 6
+ },
+ {
+  "id": "exemple-logistique-terrain",
+  "t": "Collecte et préparation de colis solidaires",
+  "d": "Logistique & terrain",
+  "place": "terrain",
+  "rythme": "ponctuel",
+  "z": [
+   "ville:cholet",
+   "dept:49"
+  ],
+  "desc": "Exemple : participer un samedi par mois à Cholet à une collecte de dons, trier les produits, préparer les colis et aider à leur distribution, en équipe.",
+  "dates": "Un samedi par mois",
+  "nb": 10
+ },
+ {
+  "id": "exemple-administration",
+  "t": "Suivi des listes et des plannings de bénévoles",
+  "d": "Administration",
+  "place": "distance",
+  "rythme": "regulier",
+  "z": [
+   "national"
+  ],
+  "desc": "Exemple : mettre à jour les listes de bénévoles d'une association, préparer les plannings de permanences et classer les documents courants, depuis chez vous, avec des outils bureautiques simples.",
+  "dates": "3 heures par semaine",
+  "nb": 2
+ },
+ {
+  "id": "exemple-traduction-international",
+  "t": "Traduction de pages de présentation",
+  "d": "Traduction & international",
+  "place": "distance",
+  "rythme": "ponctuel",
+  "z": [
+   "national"
+  ],
+  "desc": "Exemple : traduire de courts textes de présentation d'associations du réseau du français vers l'anglais, l'espagnol ou l'allemand, à votre rythme et entièrement à distance.",
+  "dates": "Selon vos disponibilités",
+  "nb": 3
+ },
+ {
+  "id": "exemple-numerique",
+  "t": "Aide à la mise à jour d'un site d'association",
+  "d": "Numérique",
+  "place": "hybride",
+  "rythme": "regulier",
+  "z": [
+   "national"
+  ],
+  "desc": "Exemple : aider une association du réseau à mettre à jour les pages de son site, publier ses actualités et créer un formulaire simple d'inscription, à distance ou en hybride selon les besoins.",
+  "dates": "2 heures par semaine",
+  "nb": 3
+ },
+ {
+  "id": "exemple-sante",
+  "t": "Accueil lors d'une journée de prévention santé",
+  "d": "Santé",
+  "place": "terrain",
+  "rythme": "ponctuel",
+  "z": [
+   "dept:49"
+  ],
+  "desc": "Exemple : accueillir le public lors d'une journée de prévention santé dans le Maine-et-Loire, orienter les visiteurs vers les stands et aider à l'installation, sans aucune compétence médicale exigée.",
+  "dates": "Une journée par trimestre",
+  "nb": 8
+ },
+ {
+  "id": "exemple-environnement",
+  "t": "Nettoyage d'un espace naturel à Cholet",
+  "d": "Environnement",
+  "place": "terrain",
+  "rythme": "ponctuel",
+  "z": [
+   "ville:cholet",
+   "dept:49"
+  ],
+  "desc": "Exemple : participer un dimanche matin par mois, en équipe, au ramassage des déchets et à l'entretien d'un espace naturel à Cholet, matériel fourni par l'association d'accueil.",
+  "dates": "Un dimanche matin par mois",
+  "nb": 15
+ },
+ {
+  "id": "exemple-culture",
+  "t": "Accueil et animations en bibliothèque",
+  "d": "Culture",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "dept:49"
+  ],
+  "desc": "Exemple : accueillir les lecteurs d'une bibliothèque du Maine-et-Loire le samedi après-midi, aider au classement des livres et participer à une animation lecture pour les enfants.",
+  "dates": "Les samedis après-midi",
+  "nb": 5
+ },
+ {
+  "id": "exemple-sport",
+  "t": "Aide à l'encadrement d'un tournoi de jeunes",
+  "d": "Sport",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "dept:49"
+  ],
+  "desc": "Exemple : aider l'équipe encadrante lors d'un tournoi sportif de jeunes dans le Maine-et-Loire : accueil des équipes, tenue des feuilles de match et installation du matériel.",
+  "dates": "Les mercredis et samedis",
+  "nb": 6
+ },
+ {
+  "id": "exemple-protection-animale",
+  "t": "Soins et promenades en refuge animalier",
+  "d": "Protection animale",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "dept:49"
+  ],
+  "desc": "Exemple : aider un refuge du Maine-et-Loire deux demi-journées par semaine : nourrissage, nettoyage des espaces, promenades des chiens et accueil des visiteurs lors des journées d'adoption.",
+  "dates": "Deux demi-journées par semaine",
+  "nb": 8
+ },
+ {
+  "id": "exemple-aide-aux-personnes-agees",
+  "t": "Visites de convivialité à domicile",
+  "d": "Aide aux personnes âgées",
+  "place": "terrain",
+  "rythme": "regulier",
+  "z": [
+   "ville:cholet",
+   "dept:49"
+  ],
+  "desc": "Exemple : rendre visite une fois par semaine à une personne âgée à Cholet pour discuter, l'accompagner à de petites courses ou à une sortie, en lien avec l'association d'accueil.",
+  "dates": "Une visite par semaine",
+  "nb": 5
+ }
+];
 /* ---------- Annuaire des secteurs : régions, départements, villes ---------- */
 /* Données géographiques réelles (France métropolitaine) : [code, nom du département, [préfecture, autres villes principales]] */
 var GEO=[
@@ -1407,9 +1630,10 @@ function sectorLabel(m){
    porte ses propres secteurs (ville / département / région / à distance),
    avec une page combinée par catégorie + secteur, ex. #/missions/evenementiel/secteur/ville/cholet */
 function missionsForCategory(dom){ return missions.filter(function(m){ return domainForMission(m)===dom; }); }
+function examplesForCategory(dom){ return exampleMissions.filter(function(m){ return domainForMission(m)===dom; }); }
 function sectorsForCategory(dom){
   var regs={}, depts={}, cities={}, dist=false, seenR=[], seenD=[], seenC=[];
-  missionsForCategory(dom).forEach(function(m){
+  missionsForCategory(dom).concat(examplesForCategory(dom)).forEach(function(m){
     m.z.forEach(function(z){
       if(z==='national'){ dist=true; }
       else if(z.indexOf('region:')===0){ var r=regionBySlug(z.slice(7)); if(r&&!regs[r.slug]){ regs[r.slug]=r; seenR.push(r); } }
@@ -1430,10 +1654,10 @@ function missionsForCatSector(dom,kind,value){ var info=sectorInfo(kind,value); 
 function catSectorAttr(dom,kind,value){ return dom.slug+':'+kind+':'+value; }
 function catSectorChipsHTML(dom,activeKind,activeValue){
   var s=sectorsForCategory(dom); var h='';
-  s.cities.forEach(function(c){ var nb=missionsForCatSector(dom,'ville',c.slug).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'ville',c.slug)+'"'+(activeKind==='ville'&&activeValue===c.slug?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>'+c.name+' · <span class="nb">'+nb+'</span></button>'; });
-  s.depts.forEach(function(d){ var nb=missionsForCatSector(dom,'departement',d.code).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'departement',d.code)+'"'+(activeKind==='departement'&&activeValue===d.code?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>'+d.code+' — '+d.name+' · <span class="nb">'+nb+'</span></button>'; });
-  s.regions.forEach(function(r){ var nb=missionsForCatSector(dom,'region',r.slug).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'region',r.slug)+'"'+(activeKind==='region'&&activeValue===r.slug?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>Région '+r.name+' · <span class="nb">'+nb+'</span></button>'; });
-  if(s.distance){ var nd=missionsForCatSector(dom,'distance','').length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'distance','partout')+'"'+(activeKind==='distance'?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>À distance — partout · <span class="nb">'+nd+'</span></button>'; }
+  s.cities.forEach(function(c){ var nb=missionsForCatSector(dom,'ville',c.slug).length+examplesForCategory(dom).filter(function(m){return missionInCity(m,c);}).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'ville',c.slug)+'"'+(activeKind==='ville'&&activeValue===c.slug?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>'+c.name+' · <span class="nb">'+nb+'</span></button>'; });
+  s.depts.forEach(function(d){ var nb=missionsForCatSector(dom,'departement',d.code).length+examplesForCategory(dom).filter(function(m){return missionInDept(m,d);}).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'departement',d.code)+'"'+(activeKind==='departement'&&activeValue===d.code?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>'+d.code+' — '+d.name+' · <span class="nb">'+nb+'</span></button>'; });
+  s.regions.forEach(function(r){ var nb=missionsForCatSector(dom,'region',r.slug).length+examplesForCategory(dom).filter(function(m){return missionInRegion(m,r);}).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'region',r.slug)+'"'+(activeKind==='region'&&activeValue===r.slug?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>Région '+r.name+' · <span class="nb">'+nb+'</span></button>'; });
+  if(s.distance){ var nd=missionsForCatSector(dom,'distance','').length+examplesForCategory(dom).filter(function(m){return m.z.indexOf('national')>-1;}).length; h+='<button type="button" data-catsector="'+catSectorAttr(dom,'distance','partout')+'"'+(activeKind==='distance'?' style="border-color:var(--navy);background:var(--navy);color:#fff"':'')+'>À distance — partout · <span class="nb">'+nd+'</span></button>'; }
   return h||'<span style="color:var(--ink-2);font-size:.92rem">Aucun secteur précis pour le moment : candidature ouverte partout.</span>';
 }
 function categoriesInSectorHTML(kind,value){
@@ -1494,9 +1718,33 @@ function chosenSectorText(){
 }
 /* Rendu d'une fiche mission dans les pages secteurs */
 function secAttrs(sec){ if(!sec) return ''; var s=''; if(sec.region) s+=' data-secregion="'+sec.region+'"'; if(sec.dept) s+=' data-secdept="'+sec.dept+'"'; if(sec.city) s+=' data-seccity="'+sec.city+'"'; return s; }
+function missionDetailGridHTML(dom){
+  if(!dom) return '';
+  return '<div class="mission-detail-grid"><div><h4>Tâches confiées aux bénévoles</h4><ul>'+dom.tasks.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
+    +'<div><h4>Compétences recherchées</h4><ul>'+dom.skills.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>';
+}
 function missionRowHTML(m,sec){
   var dom=domainForMission(m);
-  return '<article class="cat-mission"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="tag" style="background:var(--bg-soft);color:var(--ink-2);font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block">Mission type</span><span class="tag" style="background:var(--amber-bg);color:#7a5a00;font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block">'+(dom?dom.short:m.d)+'</span></div><h3>'+m.t+'</h3><p>'+m.desc+'</p><div class="meta"><span>'+placeLabel(m.place)+'</span><span>'+rythmeLabel(m.rythme)+'</span><span class="sector">Secteur : '+sectorLabel(m)+'</span></div><div style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary" type="button" data-candidature="'+(dom?dom.name:m.d)+'"'+secAttrs(sec)+'>Je propose mon aide</button>'+(dom?'<button class="cat-link" type="button" data-slug="'+dom.slug+'">Page de la catégorie '+dom.short+' →</button>':'')+'</div></article>';
+  var target=applyTarget("type","type-"+slugify(m.t),m.t,dom?dom.name:m.d,"","Global Alliance",sectorLabel(m));
+  return '<article class="cat-mission"><div class="mission-tags"><span class="tag-pill tag-type">Mission type</span><span class="tag-pill tag-domain">'+(dom?dom.short:m.d)+'</span></div>'
+    +'<h3>'+m.t+'</h3><p>'+m.desc+'</p>'
+    +'<div class="meta"><span>'+placeLabel(m.place)+'</span><span>'+rythmeLabel(m.rythme)+'</span><span class="sector">Secteur : '+sectorLabel(m)+'</span></div>'
+    +missionDetailGridHTML(dom)
+    +(dom?'<div style="margin-top:10px"><button class="cat-link" type="button" data-slug="'+dom.slug+'">Page de la catégorie '+dom.short+' →</button></div>':'')
+    +inlineApplyHTML(target,"missions",false)+'</article>';
+}
+function exampleMissionCardHTML(m,sec){
+  var dom=domainForMission(m);
+  var target=applyTarget("exemple",m.id,m.t,dom?dom.name:m.d,"","Global Alliance",sectorLabel(m));
+  return '<article class="cat-mission example-card"><div class="mission-tags"><span class="tag-pill tag-example">Mission d\'exemple</span><span class="tag-pill tag-domain">'+(dom?dom.short:m.d)+'</span></div>'
+    +'<h3>'+m.t+'</h3><p>'+m.desc+'</p>'
+    +'<p><strong>Association :</strong> Global Alliance — mission d\'exemple</p>'
+    +'<div class="meta"><span>'+placeLabel(m.place)+'</span><span>'+rythmeLabel(m.rythme)+'</span>'
+    +'<span class="sector">Lieu / secteur : '+sectorLabel(m)+'</span>'
+    +'<span>Dates : '+m.dates+'</span><span>'+m.nb+' bénévole(s) recherché(s)</span></div>'
+    +missionDetailGridHTML(dom)
+    +'<div class="note" style="margin-top:16px">Ceci est une mission d\'exemple présentée par Global Alliance pour montrer le type de mission proposée dans ce domaine. Vous pouvez candidater directement ci-dessous : Global Alliance vous orientera ensuite vers une mission concrète.</div>'
+    +inlineApplyHTML(target,"missions",false)+'</article>';
 }
 function bindGeo(root){
   root.querySelectorAll('[data-region]').forEach(function(b){ b.addEventListener('click',function(){ openRegion(b.dataset.region); }); });
@@ -1617,7 +1865,7 @@ function buildDomainGrid(){
   domains.forEach(function(dom){
     var b=document.createElement('button'); b.className='domain'; b.type='button';
     var nb=missions.filter(function(m){return domainForMission(m)===dom;}).length;
-    b.innerHTML='<span class="ico">'+dom.icon+'</span><h3>'+dom.name+'</h3><p>'+dom.desc+'</p><span class="go">Ouvrir la page Missions · '+dom.short+' → &nbsp;('+nb+' mission'+(nb>1?'s':'')+' type'+(nb>1?'s':'')+')</span>';
+    b.innerHTML='<span class="ico">'+dom.icon+'</span><h3>'+dom.name+'</h3><p>'+dom.desc+'</p><span class="go">Ouvrir la page Missions · '+dom.short+' → &nbsp;('+nb+' mission'+(nb>1?'s':'')+' type'+(nb>1?'s':'')+' · 1 mission d\'exemple)</span>';
     b.addEventListener('click',function(){ openCategory(dom.slug); });
     domainGrid.appendChild(b);
   });
@@ -1653,9 +1901,9 @@ function render(){
     el.innerHTML='<span class="tag">'+m.d+'</span><h3>'+m.t+'</h3><p>'+m.desc+'</p><div class="meta"><span>'+(m.place==='terrain'?'Sur le terrain':m.place==='distance'?'À distance':'Hybride')+'</span><span>'+(m.rythme==='ponctuel'?'Ponctuel':'Régulier')+'</span><span class="sector">Secteur : '+sectorLabel(m)+'</span></div>';
     var dom=domainForMission(m);
     if(dom){ var lk=document.createElement('button'); lk.className='cat-link'; lk.type='button'; lk.textContent='Voir la page de la catégorie '+dom.short+' →'; lk.addEventListener('click',function(){ openCategory(dom.slug); }); el.appendChild(lk); }
-    var btn=document.createElement('button'); btn.className='btn btn-primary'; btn.textContent='Je propose mon aide'; btn.type='button';
-    btn.addEventListener('click',function(){ goCandidature(dom?dom.name:m.d); });
-    el.appendChild(btn); grid.appendChild(el);
+    var wrap=document.createElement('div');
+    wrap.innerHTML=inlineApplyHTML(applyTarget("type","type-"+slugify(m.t),m.t,dom?dom.name:m.d,"","Global Alliance",sectorLabel(m)),"grille",false);
+    el.appendChild(wrap); grid.appendChild(el);
   });
 }
 function setSearch(q){ currentQuery=q; document.getElementById('q').value=q==='À distance'?'':q; if(q==='À distance'){currentPlace='distance'; document.getElementById('place').value='distance';} render(); }
@@ -1723,7 +1971,8 @@ function openHub(push){
   window.scrollTo(0,0); document.title='Missions — Toutes les catégories · Bénévoles Global Alliance';
 }
 function catMissionCardHTML(m,dom,sec){
-  return '<article class="cat-mission"><span class="tag" style="background:var(--amber-bg);color:#7a5a00;font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block;margin-bottom:10px">'+dom.short+'</span><h3>'+m.t+'</h3><p>'+m.desc+'</p><div class="meta"><span>'+placeLabel(m.place)+'</span><span>'+rythmeLabel(m.rythme)+'</span><span class="sector">Secteur : '+sectorLabel(m)+'</span></div><div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary" type="button" data-candidature="'+dom.name+'"'+secAttrs(sec||null)+'>Je propose mon aide — '+dom.short+'</button></div></article>';
+  var target=applyTarget("type","type-"+slugify(m.t),m.t,dom.name,"","Global Alliance",sectorLabel(m));
+  return '<article class="cat-mission"><div class="mission-tags"><span class="tag-pill tag-type">Mission type</span><span class="tag-pill tag-domain">'+dom.short+'</span></div><h3>'+m.t+'</h3><p>'+m.desc+'</p><div class="meta"><span>'+placeLabel(m.place)+'</span><span>'+rythmeLabel(m.rythme)+'</span><span class="sector">Secteur : '+sectorLabel(m)+'</span></div>'+missionDetailGridHTML(dom)+inlineApplyHTML(target,"categorie",false)+'</article>';
 }
 function openCategory(slug,push){
   var dom=null, idx=-1; domains.forEach(function(d,i){ if(d.slug===slug){dom=d;idx=i;} });
@@ -1921,6 +2170,7 @@ function setLang(v){
   refreshCascadeSet(fRegionEl,fDeptEl,fVilleEl,'Région (optionnel)','Département (optionnel)','Ville (optionnel)');
   refreshCascadeSet(pRegionEl,pDeptEl,pVilleEl,'Région (optionnel)','Département (optionnel)','Ville (optionnel)');
   render();
+  enhanceHomeMissions();
   if(!app.hidden){ routeFromHash(); }
   else { document.title='Bénévoles Global Alliance — Trouvez votre mission'; }
   /* Toujours appliquer la passe complète : elle traduit depuis le français
@@ -2183,6 +2433,102 @@ PHRASES.push(
 ["Poste","Position","Cargo","Amt"]
 );
 
+
+/* Traductions : formulaires intégrés aux fiches + missions d'exemple */
+PHRASES.push(
+["Mission d'exemple", "Example assignment", "Misión de ejemplo", "Beispiel-Einsatz"],
+["Missions d'exemple", "Example assignments", "Misiones de ejemplo", "Beispiel-Einsätze"],
+["missions d'exemple", "example assignments", "misiones de ejemplo", "Beispiel-Einsätze"],
+["mission d'exemple", "example assignment", "misión de ejemplo", "Beispiel-Einsatz"],
+["Missions d'exemple — une par domaine", "Example assignments — one per area", "Misiones de ejemplo — una por ámbito", "Beispiel-Einsätze — einer pro Bereich"],
+["Une mission d'exemple complète pour chaque domaine, présentée par Global Alliance. Elles sont distinctes des missions publiées par les associations.", "A complete example assignment for each area, presented by Global Alliance. They are distinct from assignments published by associations.", "Una misión de ejemplo completa para cada ámbito, presentada por Global Alliance. Son distintas de las misiones publicadas por las asociaciones.", "Ein vollständiger Beispiel-Einsatz für jeden Bereich, vorgestellt von Global Alliance. Sie unterscheiden sich von den von Vereinen veröffentlichten Einsätzen."],
+["Ceci est une mission d'exemple présentée par Global Alliance pour montrer le type de mission proposée dans ce domaine. Vous pouvez candidater directement ci-dessous : Global Alliance vous orientera ensuite vers une mission concrète.", "This is an example assignment presented by Global Alliance to show the type of assignment offered in this area. You can apply directly below: Global Alliance will then direct you to a concrete assignment.", "Esta es una misión de ejemplo presentada por Global Alliance para mostrar el tipo de misión propuesta en este ámbito. Puede postularse directamente abajo: Global Alliance le orientará después hacia una misión concreta.", "Dies ist ein von Global Alliance vorgestellter Beispiel-Einsatz, der zeigt, welche Art von Einsatz in diesem Bereich angeboten wird. Sie können sich direkt unten bewerben: Global Alliance vermittelt Sie dann an einen konkreten Einsatz."],
+["Global Alliance — mission d'exemple", "Global Alliance — example assignment", "Global Alliance — misión de ejemplo", "Global Alliance — Beispiel-Einsatz"],
+["Aucune mission d'exemple ne correspond à ce filtre.", "No example assignment matches this filter.", "Ninguna misión de ejemplo corresponde a este filtro.", "Kein Beispiel-Einsatz entspricht diesem Filter."],
+["Postuler directement ici", "Apply directly here", "Postularse directamente aquí", "Direkt hier bewerben"],
+["Masquer le formulaire", "Hide the form", "Ocultar el formulario", "Formular ausblenden"],
+["Formulaire de candidature intégré à cette fiche", "Application form built into this card", "Formulario de candidatura integrado en esta ficha", "In diese Karte integriertes Bewerbungsformular"],
+["Pour postuler à cette mission, créez votre compte bénévole ou connectez-vous. Vous reviendrez ensuite directement à cette mission pour envoyer votre candidature.", "To apply for this assignment, create your volunteer account or sign in. You will then come straight back to this assignment to send your application.", "Para postularse a esta misión, cree su cuenta de voluntario o inicie sesión. Después volverá directamente a esta misión para enviar su candidatura.", "Um sich für diesen Einsatz zu bewerben, erstellen Sie Ihr Freiwilligenkonto oder melden Sie sich an. Sie kehren dann direkt zu diesem Einsatz zurück, um Ihre Bewerbung zu senden."],
+["Votre profil est pré-rempli ci-dessous : ajoutez votre motivation, vérifiez vos disponibilités et vos compétences, puis envoyez votre candidature directement depuis cette fiche.", "Your profile is pre-filled below: add your motivation, check your availability and skills, then send your application directly from this card.", "Su perfil está pre-rellenado abajo: añada su motivación, compruebe su disponibilidad y competencias, y envíe su candidatura directamente desde esta ficha.", "Ihr Profil ist unten vorausgefüllt: Fügen Sie Ihre Motivation hinzu, prüfen Sie Ihre Verfügbarkeiten und Kompetenzen und senden Sie Ihre Bewerbung direkt aus dieser Karte."],
+["Nom et ville repris de votre profil :", "Name and town taken from your profile:", "Nombre y ciudad tomados de su perfil:", "Name und Ort aus Ihrem Profil übernommen:"],
+["Candidature envoyée ✓ Vous pouvez suivre son statut « En attente » dans votre compte.", "Application sent ✓ You can track its \"Pending\" status in your account.", "Candidatura enviada ✓ Puede seguir su estado «En espera» en su cuenta.", "Bewerbung gesendet ✓ Sie können ihren Status „Ausstehend“ in Ihrem Konto verfolgen."],
+["Voir mes candidatures", "See my applications", "Ver mis candidaturas", "Meine Bewerbungen ansehen"],
+["Envoi en cours…", "Sending…", "Enviando…", "Wird gesendet…"],
+["Lieu / secteur :", "Place / area:", "Lugar / sector:", "Ort / Gebiet:"],
+["Créez votre mission directement sur le site", "Create your assignment directly on the site", "Cree su misión directamente en el sitio", "Erstellen Sie Ihren Einsatz direkt auf der Website"],
+["Avec un compte association, remplissez le formulaire complet de création de mission : titre, domaine, description, tâches, lieu, dates et nombre de bénévoles. Les associations marquées « de confiance » publient directement ; les autres missions sont validées avant publication.", "With an association account, fill in the complete assignment creation form: title, area, description, tasks, place, dates and number of volunteers. Associations marked as \"trusted\" publish directly; other assignments are approved before publication.", "Con una cuenta de asociación, rellene el formulario completo de creación de misión: título, ámbito, descripción, tareas, lugar, fechas y número de voluntarios. Las asociaciones marcadas «de confianza» publican directamente; las demás misiones se validan antes de su publicación.", "Füllen Sie mit einem Vereinskonto das vollständige Formular zum Erstellen eines Einsatzes aus: Titel, Bereich, Beschreibung, Aufgaben, Ort, Daten und Anzahl der Freiwilligen. Als „vertrauenswürdig“ markierte Vereine veröffentlichen direkt; andere Einsätze werden vor der Veröffentlichung geprüft."],
+["Vous représentez une association ? Créez votre mission directement sur le site, puis recevez les candidatures des bénévoles dans votre compte.", "Do you represent an association? Create your assignment directly on the site, then receive volunteers' applications in your account.", "¿Representa una asociación? Cree su misión directamente en el sitio y reciba las candidaturas de los voluntarios en su cuenta.", "Vertreten Sie einen Verein? Erstellen Sie Ihren Einsatz direkt auf der Website und erhalten Sie die Bewerbungen der Freiwilligen in Ihrem Konto."],
+["Postulez directement dans chaque fiche", "Apply directly in each card", "Postúlese directamente en cada ficha", "Bewerben Sie sich direkt in jeder Karte"],
+["Chaque fiche mission ci-contre contient son formulaire de candidature intégré : ouvrez « Postuler directement ici », le formulaire est pré-rempli avec votre profil bénévole.", "Each assignment card opposite contains its built-in application form: open \"Apply directly here\" and the form is pre-filled with your volunteer profile.", "Cada ficha de misión de al lado contiene su formulario de candidatura integrado: abra «Postularse directamente aquí» y el formulario estará pre-rellenado con su perfil de voluntario.", "Jede Einsatzkarte daneben enthält ihr integriertes Bewerbungsformular: Öffnen Sie „Direkt hier bewerben“, das Formular ist mit Ihrem Freiwilligenprofil vorausgefüllt."],
+["La création de missions est réservée aux comptes associations. Votre compte actuel est un compte bénévole : pour publier une mission, il faut un compte association, créé avec l'adresse e-mail de l'association.", "Creating assignments is reserved for association accounts. Your current account is a volunteer account: to publish an assignment, you need an association account, created with the association's email address.", "La creación de misiones está reservada a las cuentas de asociación. Su cuenta actual es de voluntario: para publicar una misión necesita una cuenta de asociación, creada con el correo de la asociación.", "Das Erstellen von Einsätzen ist Vereinskonto vorbehalten. Ihr aktuelles Konto ist ein Freiwilligenkonto: Um einen Einsatz zu veröffentlichen, brauchen Sie ein Vereinskonto, erstellt mit der E-Mail-Adresse des Vereins."],
+["Se déconnecter et créer un compte association", "Sign out and create an association account", "Cerrar sesión y crear una cuenta de asociación", "Abmelden und ein Vereinskonto erstellen"],
+["Voir mes missions", "See my assignments", "Ver mis misiones", "Meine Einsätze ansehen"],
+["Créer une autre mission", "Create another assignment", "Crear otra misión", "Weiteren Einsatz erstellen"],
+["Voir la fiche publiée", "See the published card", "Ver la ficha publicada", "Veröffentlichte Karte ansehen"],
+["Postulez directement dans chaque fiche mission.", "Apply directly in each assignment card.", "Postúlese directamente en cada ficha de misión.", "Bewerben Sie sich direkt in jeder Einsatzkarte."],
+["Chaque fiche mission — mission d'association, mission d'exemple et mission type — contient son formulaire de candidature intégré. Créez votre compte bénévole, ouvrez une fiche et envoyez votre candidature sans texte à copier.", "Each assignment card — association assignment, example assignment and typical assignment — contains its built-in application form. Create your volunteer account, open a card and send your application with no text to copy.", "Cada ficha de misión — misión de asociación, misión de ejemplo y misión tipo — contiene su formulario de candidatura integrado. Cree su cuenta de voluntario, abra una ficha y envíe su candidatura sin texto que copiar.", "Jede Einsatzkarte — Vereinseinsatz, Beispiel-Einsatz und typischer Einsatz — enthält ihr integriertes Bewerbungsformular. Erstellen Sie Ihr Freiwilligenkonto, öffnen Sie eine Karte und senden Sie Ihre Bewerbung ohne zu kopierenden Text."],
+["Des besoins récurrents des associations du réseau. Chaque fiche contient son formulaire de candidature intégré : postulez directement dans la fiche, sans texte à copier. Sur la page Missions, vous trouverez aussi une mission d'exemple complète pour chacun des 14 domaines.", "Recurring needs of the network's associations. Each card contains its built-in application form: apply directly in the card, with no text to copy. On the Assignments page, you will also find a complete example assignment for each of the 14 areas.", "Necesidades recurrentes de las asociaciones de la red. Cada ficha contiene su formulario de candidatura integrado: postúlese directamente en la ficha, sin texto que copiar. En la página de Misiones encontrará también una misión de ejemplo completa para cada uno de los 14 ámbitos.", "Wiederkehrende Bedürfnisse der Vereine des Netzwerks. Jede Karte enthält ihr integriertes Bewerbungsformular: Bewerben Sie sich direkt in der Karte, ohne Text kopieren zu müssen. Auf der Einsatzseite finden Sie außerdem einen vollständigen Beispiel-Einsatz für jeden der 14 Bereiche."],
+["Créez le compte de votre association, puis publiez votre mission directement sur le site et recevez les candidatures des bénévoles dans votre compte.", "Create your association's account, then publish your assignment directly on the site and receive volunteers' applications in your account.", "Cree la cuenta de su asociación, publique su misión directamente en el sitio y reciba las candidaturas de los voluntarios en su cuenta.", "Erstellen Sie das Konto Ihres Vereins, veröffentlichen Sie Ihren Einsatz direkt auf der Website und erhalten Sie die Bewerbungen der Freiwilligen in Ihrem Konto."],
+["Chaque fiche mission contient son formulaire de candidature intégré. Avec un compte bénévole, le formulaire est pré-rempli avec votre profil : vous ajoutez votre motivation, vos disponibilités et vos compétences, puis vous envoyez votre candidature directement depuis la fiche. Elle arrive avec le statut « En attente » chez l'association concernée — ou chez Global Alliance pour les missions types et les missions d'exemple — qui l'accepte ou la refuse ; vous suivez son statut dans votre compte. Sans compte, le formulaire de la fiche vous invite à créer un compte bénévole ou à vous connecter, puis vous ramène directement à la mission.", "Each assignment card contains its built-in application form. With a volunteer account, the form is pre-filled with your profile: you add your motivation, availability and skills, then send your application directly from the card. It arrives with \"Pending\" status at the association concerned — or at Global Alliance for typical and example assignments — which accepts or refuses it; you track its status in your account. Without an account, the card's form invites you to create a volunteer account or sign in, then brings you straight back to the assignment.", "Cada ficha de misión contiene su formulario de candidatura integrado. Con una cuenta de voluntario, el formulario está pre-rellenado con su perfil: añade su motivación, disponibilidad y competencias, y envía su candidatura directamente desde la ficha. Llega con estado «En espera» a la asociación correspondiente — o a Global Alliance para las misiones tipo y de ejemplo — que la acepta o la rechaza; usted sigue su estado en su cuenta. Sin cuenta, el formulario de la ficha le invita a crear una cuenta de voluntario o a iniciar sesión, y después le devuelve directamente a la misión.", "Jede Einsatzkarte enthält ihr integriertes Bewerbungsformular. Mit einem Freiwilligenkonto ist das Formular mit Ihrem Profil vorausgefüllt: Sie fügen Motivation, Verfügbarkeiten und Kompetenzen hinzu und senden Ihre Bewerbung direkt aus der Karte. Sie kommt mit dem Status „Ausstehend“ beim betreffenden Verein an — oder bei Global Alliance für typische und Beispiel-Einsätze — der sie annimmt oder ablehnt; Sie verfolgen ihren Status in Ihrem Konto. Ohne Konto lädt das Formular der Karte Sie ein, ein Freiwilligenkonto zu erstellen oder sich anzumelden, und bringt Sie dann direkt zum Einsatz zurück."],
+["Un seul système : filtrez en même temps par catégorie et par secteur (région, département, ville ou distanciel). Les missions publiées par les associations apparaissent en premier, puis une mission d'exemple complète par domaine, puis les missions types. Chaque fiche contient son formulaire de candidature intégré.", "One single system: filter by category and area at the same time (region, department, town or remote). Assignments published by associations appear first, then a complete example assignment per area, then typical assignments. Each card contains its built-in application form.", "Un solo sistema: filtre a la vez por categoría y sector (región, departamento, ciudad o a distancia). Las misiones publicadas por las asociaciones aparecen primero, después una misión de ejemplo completa por ámbito y luego las misiones tipo. Cada ficha contiene su formulario de candidatura integrado.", "Ein einziges System: Filtern Sie gleichzeitig nach Kategorie und Gebiet (Region, Département, Stadt oder Fernarbeit). Von Vereinen veröffentlichte Einsätze erscheinen zuerst, dann ein vollständiger Beispiel-Einsatz pro Bereich, dann typische Einsätze. Jede Karte enthält ihr integriertes Bewerbungsformular."],
+["Tous les samedis matin", "Every Saturday morning", "Todos los sábados por la mañana", "Jeden Samstagvormittag"],
+["Une journée, de 9 h à 18 h", "One day, from 9 a.m. to 6 p.m.", "Un día, de 9 h a 18 h", "Ein Tag, von 9 bis 18 Uhr"],
+["2 heures par semaine", "2 hours a week", "2 horas por semana", "2 Stunden pro Woche"],
+["Les mercredis après-midi", "Wednesday afternoons", "Los miércoles por la tarde", "Mittwochnachmittags"],
+["Un samedi par mois", "One Saturday a month", "Un sábado al mes", "Ein Samstag im Monat"],
+["3 heures par semaine", "3 hours a week", "3 horas por semana", "3 Stunden pro Woche"],
+["Selon vos disponibilités", "Depending on your availability", "Según su disponibilidad", "Je nach Ihren Verfügbarkeiten"],
+["Une journée par trimestre", "One day per quarter", "Un día por trimestre", "Ein Tag pro Quartal"],
+["Un dimanche matin par mois", "One Sunday morning a month", "Un domingo por la mañana al mes", "Ein Sonntagvormittag im Monat"],
+["Les samedis après-midi", "Saturday afternoons", "Los sábados por la tarde", "Samstagnachmittags"],
+["Les mercredis et samedis", "Wednesdays and Saturdays", "Los miércoles y sábados", "Mittwochs und samstags"],
+["Deux demi-journées par semaine", "Two half-days a week", "Dos medias jornadas por semana", "Zwei halbe Tage pro Woche"],
+["Une visite par semaine", "One visit a week", "Una visita por semana", "Ein Besuch pro Woche"],
+["Permanence d'accueil du samedi matin", "Saturday morning welcome desk", "Turno de acogida del sábado por la mañana", "Begrüßungsdienst am Samstagvormittag"],
+["Exemple : accueillir les personnes qui se présentent à la permanence du samedi matin à Cholet, les écouter, les orienter vers le bon interlocuteur et aider à la distribution de colis, avec l'équipe en place.", "Example: welcome people who come to the Saturday morning drop-in session in Cholet, listen to them, direct them to the right person and help distribute parcels, alongside the team in place.", "Ejemplo: acoger a las personas que acuden al turno del sábado por la mañana en Cholet, escucharlas, orientarlas hacia la persona adecuada y ayudar en la distribución de paquetes, con el equipo presente.", "Beispiel: Menschen begrüßen, die am Samstagvormittag zur Anlaufstelle in Cholet kommen, ihnen zuhören, sie an die richtige Ansprechperson weiterleiten und bei der Paketausgabe helfen, gemeinsam mit dem Team vor Ort."],
+["Accueil du public lors d'une journée portes ouvertes", "Welcoming visitors at an open day", "Acogida del público en una jornada de puertas abiertas", "Publikumsempfang bei einem Tag der offenen Tür"],
+["Exemple : accueillir les visiteurs d'une journée portes ouvertes associative en Pays de la Loire, tenir le stand d'information, orienter les participants et aider à l'installation puis au rangement.", "Example: welcome visitors to an association open day in Pays de la Loire, staff the information stand, guide participants and help with setting up and tidying away.", "Ejemplo: acoger a los visitantes de una jornada de puertas abiertas asociativa en Pays de la Loire, atender el puesto de información, orientar a los participantes y ayudar en la instalación y la recogida.", "Beispiel: Besucher eines Vereins-Tags der offenen Tür in Pays de la Loire begrüßen, den Informationsstand betreuen, Teilnehmende orientieren und beim Aufbau und Aufräumen helfen."],
+["Publication des actualités sur les réseaux sociaux", "Posting news on social media", "Publicación de novedades en redes sociales", "Veröffentlichung von Neuigkeiten in sozialen Netzwerken"],
+["Exemple : préparer deux publications par semaine pour une association du réseau, à partir de ses photos et de ses informations, répondre aux messages simples et proposer des idées de contenus, entièrement à distance.", "Example: prepare two posts a week for an association in the network, using its photos and information, reply to simple messages and suggest content ideas, entirely remotely.", "Ejemplo: preparar dos publicaciones por semana para una asociación de la red, a partir de sus fotos e informaciones, responder a los mensajes sencillos y proponer ideas de contenido, totalmente a distancia.", "Beispiel: zwei Beiträge pro Woche für einen Verein des Netzwerks vorbereiten, ausgehend von seinen Fotos und Informationen, einfache Nachrichten beantworten und Content-Ideen vorschlagen, vollständig aus der Ferne."],
+["Aide aux devoirs du mercredi après-midi", "Wednesday afternoon homework help", "Ayuda con los deberes del miércoles por la tarde", "Hausaufgabenhilfe am Mittwochnachmittag"],
+["Exemple : aider un petit groupe d'enfants du Maine-et-Loire dans leurs devoirs le mercredi après-midi, relire avec eux, les encourager et animer un temps de lecture, avec l'équipe encadrante.", "Example: help a small group of children in Maine-et-Loire with their homework on Wednesday afternoons, read through it with them, encourage them and run a reading activity, alongside the supervising team.", "Ejemplo: ayudar a un pequeño grupo de niños de Maine-et-Loire con sus deberes el miércoles por la tarde, releer con ellos, animarlos y dinamizar un momento de lectura, con el equipo supervisor.", "Beispiel: einer kleinen Gruppe von Kindern in Maine-et-Loire am Mittwochnachmittag bei den Hausaufgaben helfen, mit ihnen nachlesen, sie ermutigen und eine Lesezeit gestalten, gemeinsam mit dem Betreuungsteam."],
+["Collecte et préparation de colis solidaires", "Collecting and preparing solidarity parcels", "Recogida y preparación de paquetes solidarios", "Sammeln und Vorbereiten von Solidaritätspaketen"],
+["Exemple : participer un samedi par mois à Cholet à une collecte de dons, trier les produits, préparer les colis et aider à leur distribution, en équipe.", "Example: take part one Saturday a month in Cholet in a donation collection, sort the products, prepare the parcels and help distribute them, as part of a team.", "Ejemplo: participar un sábado al mes en Cholet en una recogida de donaciones, clasificar los productos, preparar los paquetes y ayudar en su distribución, en equipo.", "Beispiel: einmal im Monat samstags in Cholet an einer Spendensammlung teilnehmen, die Produkte sortieren, die Pakete vorbereiten und bei ihrer Verteilung helfen, im Team."],
+["Suivi des listes et des plannings de bénévoles", "Keeping volunteer lists and schedules up to date", "Seguimiento de listas y turnos de voluntarios", "Pflege der Freiwilligenlisten und Dienstpläne"],
+["Exemple : mettre à jour les listes de bénévoles d'une association, préparer les plannings de permanences et classer les documents courants, depuis chez vous, avec des outils bureautiques simples.", "Example: update an association's volunteer lists, prepare duty schedules and file everyday documents, from home, using simple office tools.", "Ejemplo: actualizar las listas de voluntarios de una asociación, preparar los turnos de permanencia y archivar los documentos corrientes, desde casa, con herramientas ofimáticas sencillas.", "Beispiel: die Freiwilligenlisten eines Vereins aktualisieren, Dienstpläne vorbereiten und laufende Dokumente ablegen, von zu Hause aus, mit einfachen Büroprogrammen."],
+["Traduction de pages de présentation", "Translating presentation pages", "Traducción de páginas de presentación", "Übersetzung von Vorstellungsseiten"],
+["Exemple : traduire de courts textes de présentation d'associations du réseau du français vers l'anglais, l'espagnol ou l'allemand, à votre rythme et entièrement à distance.", "Example: translate short presentation texts for associations in the network from French into English, Spanish or German, at your own pace and entirely remotely.", "Ejemplo: traducir textos cortos de presentación de asociaciones de la red del francés al inglés, el español o el alemán, a su ritmo y totalmente a distancia.", "Beispiel: kurze Vorstellungstexte von Vereinen des Netzwerks aus dem Französischen ins Englische, Spanische oder Deutsche übersetzen, in Ihrem eigenen Tempo und vollständig aus der Ferne."],
+["Aide à la mise à jour d'un site d'association", "Helping update an association website", "Ayuda para actualizar el sitio de una asociación", "Hilfe bei der Aktualisierung einer Vereinswebsite"],
+["Exemple : aider une association du réseau à mettre à jour les pages de son site, publier ses actualités et créer un formulaire simple d'inscription, à distance ou en hybride selon les besoins.", "Example: help an association in the network update its website pages, publish its news and create a simple registration form, remotely or in hybrid mode depending on needs.", "Ejemplo: ayudar a una asociación de la red a actualizar las páginas de su sitio, publicar sus novedades y crear un formulario sencillo de inscripción, a distancia o en híbrido según las necesidades.", "Beispiel: einem Verein des Netzwerks helfen, seine Webseiten zu aktualisieren, Neuigkeiten zu veröffentlichen und ein einfaches Anmeldeformular zu erstellen, aus der Ferne oder hybrid je nach Bedarf."],
+["Accueil lors d'une journée de prévention santé", "Welcoming visitors at a health prevention day", "Acogida en una jornada de prevención de salud", "Empfang bei einem Tag der Gesundheitsprävention"],
+["Exemple : accueillir le public lors d'une journée de prévention santé dans le Maine-et-Loire, orienter les visiteurs vers les stands et aider à l'installation, sans aucune compétence médicale exigée.", "Example: welcome the public at a health prevention day in Maine-et-Loire, direct visitors to the stands and help with setting up, with no medical skills required.", "Ejemplo: acoger al público en una jornada de prevención de salud en Maine-et-Loire, orientar a los visitantes hacia los puestos y ayudar en la instalación, sin ninguna competencia médica exigida.", "Beispiel: das Publikum bei einem Tag der Gesundheitsprävention in Maine-et-Loire begrüßen, Besucher zu den Ständen leiten und beim Aufbau helfen, ganz ohne medizinische Kenntnisse."],
+["Nettoyage d'un espace naturel à Cholet", "Cleaning up a natural area in Cholet", "Limpieza de un espacio natural en Cholet", "Reinigung eines Naturgebiets in Cholet"],
+["Exemple : participer un dimanche matin par mois, en équipe, au ramassage des déchets et à l'entretien d'un espace naturel à Cholet, matériel fourni par l'association d'accueil.", "Example: take part one Sunday morning a month, as part of a team, in litter picking and maintaining a natural area in Cholet, with equipment provided by the host association.", "Ejemplo: participar un domingo por la mañana al mes, en equipo, en la recogida de residuos y el mantenimiento de un espacio natural en Cholet, con material proporcionado por la asociación de acogida.", "Beispiel: einmal im Monat sonntagvormittags im Team Müll sammeln und ein Naturgebiet in Cholet pflegen, Ausrüstung wird vom aufnehmenden Verein gestellt."],
+["Accueil et animations en bibliothèque", "Welcome and activities at the library", "Acogida y actividades en la biblioteca", "Empfang und Veranstaltungen in der Bibliothek"],
+["Exemple : accueillir les lecteurs d'une bibliothèque du Maine-et-Loire le samedi après-midi, aider au classement des livres et participer à une animation lecture pour les enfants.", "Example: welcome readers at a library in Maine-et-Loire on Saturday afternoons, help shelve books and take part in a reading activity for children.", "Ejemplo: acoger a los lectores de una biblioteca de Maine-et-Loire el sábado por la tarde, ayudar en la clasificación de libros y participar en una actividad de lectura para niños.", "Beispiel: Leser einer Bibliothek in Maine-et-Loire am Samstagnachmittag begrüßen, beim Einsortieren der Bücher helfen und an einer Leseveranstaltung für Kinder teilnehmen."],
+["Aide à l'encadrement d'un tournoi de jeunes", "Helping supervise a youth tournament", "Ayuda en la supervisión de un torneo juvenil", "Hilfe bei der Betreuung eines Jugendturniers"],
+["Exemple : aider l'équipe encadrante lors d'un tournoi sportif de jeunes dans le Maine-et-Loire : accueil des équipes, tenue des feuilles de match et installation du matériel.", "Example: help the supervising team at a youth sports tournament in Maine-et-Loire: welcoming teams, keeping match sheets and setting up equipment.", "Ejemplo: ayudar al equipo supervisor en un torneo deportivo juvenil en Maine-et-Loire: acogida de equipos, actas de partidos e instalación del material.", "Beispiel: dem Betreuungsteam bei einem Jugendsportturnier in Maine-et-Loire helfen: Teams begrüßen, Spielbögen führen und Material aufbauen."],
+["Soins et promenades en refuge animalier", "Care and walks at an animal shelter", "Cuidados y paseos en un refugio de animales", "Pflege und Spaziergänge im Tierheim"],
+["Exemple : aider un refuge du Maine-et-Loire deux demi-journées par semaine : nourrissage, nettoyage des espaces, promenades des chiens et accueil des visiteurs lors des journées d'adoption.", "Example: help a shelter in Maine-et-Loire two half-days a week: feeding, cleaning the areas, walking the dogs and welcoming visitors on adoption days.", "Ejemplo: ayudar a un refugio de Maine-et-Loire dos medias jornadas por semana: alimentación, limpieza de espacios, paseos de perros y acogida de visitantes en jornadas de adopción.", "Beispiel: einem Tierheim in Maine-et-Loire zwei halbe Tage pro Woche helfen: Füttern, Reinigen der Bereiche, Hunde ausführen und Besucher an Adoptionstagen begrüßen."],
+["Visites de convivialité à domicile", "Friendly home visits", "Visitas de compañía a domicilio", "Gesellige Besuche zu Hause"],
+["Exemple : rendre visite une fois par semaine à une personne âgée à Cholet pour discuter, l'accompagner à de petites courses ou à une sortie, en lien avec l'association d'accueil.", "Example: visit an older person in Cholet once a week to chat, accompany them on small errands or an outing, in liaison with the host association.", "Ejemplo: visitar una vez por semana a una persona mayor en Cholet para conversar, acompañarla a pequeñas compras o a una salida, en contacto con la asociación de acogida.", "Beispiel: eine ältere Person in Cholet einmal pro Woche besuchen, um sich zu unterhalten, sie bei kleinen Einkäufen oder einem Ausflug zu begleiten, in Verbindung mit dem aufnehmenden Verein."]
+);
+
+
+PHRASES.push(
+["Voir la fiche complète →", "See the full card →", "Ver la ficha completa →", "Vollständige Karte ansehen →"],
+["créez votre mission", "create your assignment", "cree su misión", "erstellen Sie Ihren Einsatz"],
+["Candidature envoyée ✓", "Application sent ✓", "Candidatura enviada ✓", "Bewerbung gesendet ✓"],
+["Pour créer une mission, connectez-vous avec le compte de votre association, ou créez-en un. Vous reviendrez ensuite directement au formulaire de création de mission.", "To create an assignment, sign in with your association account, or create one. You will then come straight back to the assignment creation form.", "Para crear una misión, inicie sesión con la cuenta de su asociación o cree una. Después volverá directamente al formulario de creación de misión.", "Um einen Einsatz zu erstellen, melden Sie sich mit dem Konto Ihres Vereins an oder erstellen Sie eines. Sie kehren dann direkt zum Formular zum Erstellen eines Einsatzes zurück."],
+["Aucune mission d’association publiée ne correspond à ce filtre pour le moment. Vous représentez une association ?", "No published association assignment matches this filter at the moment. Do you represent an association?", "Ninguna misión de asociación publicada corresponde a este filtro por el momento. ¿Representa una asociación?", "Derzeit entspricht kein veröffentlichter Vereinseinsatz diesem Filter. Vertreten Sie einen Verein?"],
+["Créez votre compte association", "Create your association account", "Cree su cuenta de asociación", "Erstellen Sie Ihr Vereinskonto"]
+);
+
+
+PHRASES.push(
+["Créez votre mission directement sur le site, puis recevez les candidatures des bénévoles dans votre compte.", "Create your assignment directly on the site, then receive volunteers' applications in your account.", "Cree su misión directamente en el sitio y reciba las candidaturas de los voluntarios en su cuenta.", "Erstellen Sie Ihren Einsatz direkt auf der Website und erhalten Sie die Bewerbungen der Freiwilligen in Ihrem Konto."]
+);
+
 /* ================= COMPTES, MISSIONS D'ASSOCIATIONS, CANDIDATURES, ADMINISTRATION =================
    Même principe que les autres sites de Julien : comptes Firebase Auth +
    Firestore, projet indépendant « benevoles-global-alliance ». Si la
@@ -2236,7 +2582,7 @@ function permOf(p){
     administrateur:!!(p.admin||per.administrateur||posteAdmin),
     moderateurMissions:!!(p.admin||per.administrateur||posteAdmin||per.moderateurMissions),
     gestionCandidatures:!!(p.admin||per.administrateur||posteAdmin||per.gestionCandidatures),
-    associationConfiance:!!(p.confiance||per.associationConfiance)
+    associationConfiance:!!(p.confiance||per.associationConfiance||per.confiance)
   };
 }
 function hasAnyAdminAccess(p){ var x=permOf(p); return x.administrateur||x.moderateurMissions||x.gestionCandidatures; }
@@ -2251,10 +2597,10 @@ function missionZ(m){
 }
 function publishedItems(){
   return publishedMissions.filter(function(m){ return m.statut==="Publiée"; }).map(function(m){
-    return {kind:"asso",id:m.id,t:m.titre||"",d:m.domaine||"",place:m.lieuType||"terrain",rythme:m.rythme||"ponctuel",z:missionZ(m),desc:m.description||"",associationNom:m.associationNom||"",dates:m.dates||"",nombreBenevoles:m.nombreBenevoles||"",ville:m.ville||"",lieuPrecis:m.lieuPrecis||"",statut:m.statut};
+    return {kind:"asso",id:m.id,t:m.titre||"",d:m.domaine||"",place:m.lieuType||"terrain",rythme:m.rythme||"ponctuel",z:missionZ(m),desc:m.description||"",taches:m.taches||"",competences:m.competences||"",associationId:m.associationId||"",associationNom:m.associationNom||"",dates:m.dates||"",nombreBenevoles:m.nombreBenevoles||"",ville:m.ville||"",lieuPrecis:m.lieuPrecis||"",statut:m.statut};
   });
 }
-if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess,POSTES_ADMIN:POSTES_ADMIN,isAdminPoste:isAdminPoste};
+if(typeof window!=="undefined") window.__benevolesLogic={initialMissionStatus:initialMissionStatus,permOf:permOf,missionZ:missionZ,hasAnyAdminAccess:hasAnyAdminAccess,POSTES_ADMIN:POSTES_ADMIN,isAdminPoste:isAdminPoste,exampleMissions:(typeof exampleMissions!=="undefined"?exampleMissions:[]),buildCandidatureData:buildCandidatureData,inlineApplyHTML:inlineApplyHTML};
 function sectorLabelFromFields(m){
   if(m.lieuType==="distance") return "Partout — à distance";
   var parts=[];
@@ -2333,6 +2679,150 @@ function setMsg(id,text,ok){
   el.style.color=ok?"var(--teal)":"var(--coral)";
   el.style.fontWeight="700";
 }
+
+/* ---------- Formulaire de candidature intégré directement dans chaque fiche ----------
+   Missions d'associations, missions d'exemple et missions types : le formulaire
+   vit dans la fiche (bouton « Postuler directement ici » qui le déplie sur place,
+   sans changer de page ni texte à copier). Bénévole connecté : pré-rempli avec
+   son profil, envoi stocké dans Firestore « candidatures » (statut En attente).
+   Non connecté : invitation à créer un compte / se connecter, puis retour
+   automatique à la mission (pendingReturn + réouverture du formulaire). */
+var pendingReturn="";
+var pendingApplyId="";
+function applyTarget(kind,id,title,domaine,associationId,associationNom,secteur){
+  return {kind:kind||"type",id:id||"",title:title||"",domaine:domaine||"",associationId:associationId||"",associationNom:associationNom||"Global Alliance",secteur:secteur||""};
+}
+function applyPanelId(target,context){
+  return (context||"fiche")+"-"+target.kind+"-"+String(target.id||slugify(target.title)).replace(/[^a-zA-Z0-9_-]/g,"-");
+}
+function buildCandidatureData(target,profile,fields,uid){
+  profile=profile||{}; fields=fields||{};
+  return {
+    missionId:target.id,missionTitre:target.title,missionKind:target.kind,domaine:target.domaine,secteur:target.secteur,
+    associationId:target.associationId||"",associationNom:target.associationNom||"Global Alliance",
+    benevoleId:uid,benevoleNom:profileDisplayName(profile),benevoleVille:profile.ville||"",
+    benevoleCodePostal:profile.codePostal||"",benevoleTelephone:fields.telephone||profile.telephone||"",
+    motivation:fields.motivation||"",disponibilites:fields.disponibilites||"",competences:fields.competences||"",
+    statut:"En attente"
+  };
+}
+function inlineApplyHTML(target,context,expanded){
+  var pid=applyPanelId(target,context);
+  var h=expanded?'':'<div class="apply-actions"><button class="btn btn-primary" type="button" data-apply-toggle="'+esc(pid)+'" aria-expanded="false" aria-controls="'+esc(pid)+'">Postuler directement ici</button></div>';
+  h+='<div class="inline-apply" id="'+esc(pid)+'" data-apply-panel="'+esc(pid)+'"'+(expanded?"":" hidden")+'>'
+    +'<h4>Postuler à cette mission</h4>'
+    +'<p style="color:var(--ink-2);margin:0 0 14px;font-size:.93rem">Formulaire de candidature intégré à cette fiche</p>';
+  var fbOk=(typeof FB!=="undefined"&&FB&&typeof fbConfigured==="function"&&fbConfigured());
+  if(!fbOk&&typeof FB!=="undefined"&&FB&&FB.user){
+    h+='<div class="note">Service momentanément indisponible.</div></div>';
+    return h;
+  }
+  if(typeof FB==="undefined"||!FB||!FB.user){
+    var ret=(typeof location!=="undefined"&&location.hash)?location.hash:"#/";
+    h+='<p style="color:var(--ink-2);margin:0 0 14px">Pour postuler à cette mission, créez votre compte bénévole ou connectez-vous. Vous reviendrez ensuite directement à cette mission pour envoyer votre candidature.</p>'
+      +'<div class="apply-actions" style="margin-top:0"><a class="btn btn-primary" href="#/inscription/benevole" data-return-hash="'+esc(ret)+'" data-return-apply="'+esc(pid)+'">Créer un compte bénévole</a>'
+      +'<a class="btn btn-ghost" href="#/connexion" data-return-hash="'+esc(ret)+'" data-return-apply="'+esc(pid)+'">Se connecter</a></div></div>';
+    return h;
+  }
+  if(!FB.profileLoaded){
+    h+='<p style="color:var(--ink-2);margin:0">Chargement de votre compte…</p></div>';
+    return h;
+  }
+  var prof=FB.profile||{};
+  if(prof.type==="association"){
+    h+='<p style="color:var(--ink-2);margin:0 0 14px">Les candidatures sont réservées aux comptes bénévoles. Votre compte actuel est un compte association.</p>'
+      +'<div class="apply-actions" style="margin-top:0"><a class="btn btn-primary" href="#/creer-mission">Créer une mission</a><a class="btn btn-ghost" href="#/compte">Retour à mon compte</a></div></div>';
+    return h;
+  }
+  h+='<p style="color:var(--ink-2);margin:0 0 14px">Votre profil est pré-rempli ci-dessous : ajoutez votre motivation, vérifiez vos disponibilités et vos compétences, puis envoyez votre candidature directement depuis cette fiche.</p>'
+    +'<p class="profile-prefill">Nom et ville repris de votre profil : <strong data-no-i18n>'+esc(profileDisplayName(prof))+'</strong>'+(prof.ville?' · <span data-no-i18n>'+esc(prof.ville)+(prof.codePostal?" "+esc(prof.codePostal):"")+'</span>':"")+'</p>'
+    +'<form class="inline-apply-form" data-apply-form="'+esc(pid)+'"'
+    +' data-mission-kind="'+esc(target.kind)+'" data-mission-id="'+esc(target.id)+'" data-mission-title="'+esc(target.title)+'"'
+    +' data-mission-domaine="'+esc(target.domaine)+'" data-association-id="'+esc(target.associationId)+'" data-association-nom="'+esc(target.associationNom)+'" data-mission-secteur="'+esc(target.secteur)+'">'
+    +'<div class="field"><label for="'+esc(pid)+'-motivation">Votre motivation *</label><textarea id="'+esc(pid)+'-motivation" name="motivation" required placeholder="Pourquoi cette mission vous intéresse…"></textarea></div>'
+    +'<div class="two"><div class="field"><label for="'+esc(pid)+'-dispo">Vos disponibilités</label><input id="'+esc(pid)+'-dispo" name="disponibilites" value="'+esc(prof.disponibilites||"")+'" placeholder="Ex. : les samedis, ou deux heures par semaine"></div>'
+    +'<div class="field"><label for="'+esc(pid)+'-tel">Téléphone (facultatif)</label><input id="'+esc(pid)+'-tel" name="telephone" type="tel" value="'+esc(prof.telephone||"")+'" placeholder="Ex. : 06 00 00 00 00"></div></div>'
+    +'<div class="field"><label for="'+esc(pid)+'-competences">Vos compétences</label><textarea id="'+esc(pid)+'-competences" name="competences" placeholder="Compétences utiles pour cette mission…">'+esc(prof.competences||"")+'</textarea></div>'
+    +'<p class="privacy-note">'+EMAIL_MENTION+'</p>'
+    +'<button class="btn btn-primary" type="submit" style="width:100%">Envoyer ma candidature</button>'
+    +'<p class="apply-msg" role="status"></p></form></div>';
+  return h;
+}
+function openInlineApply(pid){
+  if(!pid) return;
+  var panel=document.querySelector('[data-apply-panel="'+pid+'"]');
+  if(!panel) return;
+  panel.hidden=false;
+  var btn=document.querySelector('[data-apply-toggle="'+pid+'"]');
+  if(btn){ btn.setAttribute("aria-expanded","true"); btn.textContent="Masquer le formulaire"; }
+  if(window.translateDom) translateDom(panel);
+  setTimeout(function(){ panel.scrollIntoView({behavior:"smooth",block:"nearest"}); },60);
+}
+/* Délégation : déplier le formulaire dans la fiche, mémoriser le retour après
+   connexion/inscription, et envoyer la candidature sans quitter la fiche. */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var ret=t&&t.closest?t.closest("[data-return-hash]"):null;
+  if(ret){ pendingReturn=ret.getAttribute("data-return-hash")||""; pendingApplyId=ret.getAttribute("data-return-apply")||""; }
+  var tog=t&&t.closest?t.closest("[data-apply-toggle]"):null;
+  if(!tog) return;
+  var pid=tog.getAttribute("data-apply-toggle");
+  var panel=document.querySelector('[data-apply-panel="'+pid+'"]');
+  if(!panel) return;
+  var opening=panel.hidden;
+  panel.hidden=!opening;
+  tog.setAttribute("aria-expanded",opening?"true":"false");
+  tog.textContent=opening?"Masquer le formulaire":"Postuler directement ici";
+  if(window.translateDom) translateDom(panel.parentElement||panel);
+  if(opening){ var first=panel.querySelector("textarea,input,a.btn"); if(first) setTimeout(function(){ try{first.focus({preventScroll:true});}catch(err){} },80); }
+});
+document.addEventListener("submit",function(e){
+  var form=e.target;
+  if(!form||!form.classList||!form.classList.contains("inline-apply-form")) return;
+  e.preventDefault();
+  var msg=form.querySelector(".apply-msg");
+  var btn=form.querySelector('button[type="submit"]');
+  function showMsg(html,ok){ if(msg){ msg.innerHTML=html; msg.style.color=ok?"var(--teal)":"var(--coral)"; msg.style.fontWeight="700"; if(window.translateDom) translateDom(msg); } }
+  if(typeof FB==="undefined"||!FB||!FB.user||!FB.db){ showMsg("Service momentanément indisponible."); return; }
+  var target=applyTarget(form.getAttribute("data-mission-kind"),form.getAttribute("data-mission-id"),form.getAttribute("data-mission-title"),
+    form.getAttribute("data-mission-domaine"),form.getAttribute("data-association-id"),form.getAttribute("data-association-nom"),form.getAttribute("data-mission-secteur"));
+  var fields={
+    motivation:(form.querySelector('[name="motivation"]')||{}).value||"",
+    disponibilites:(form.querySelector('[name="disponibilites"]')||{}).value||"",
+    competences:(form.querySelector('[name="competences"]')||{}).value||"",
+    telephone:(form.querySelector('[name="telephone"]')||{}).value||""
+  };
+  fields.motivation=fields.motivation.trim(); fields.disponibilites=fields.disponibilites.trim();
+  fields.competences=fields.competences.trim(); fields.telephone=fields.telephone.trim();
+  if(btn){ btn.disabled=true; btn.textContent="Envoi en cours…"; if(window.translateDom) translateDom(btn); }
+  FB.db.collection("candidatures").where("benevoleId","==",FB.user.uid).where("missionId","==",target.id).get().then(function(snap){
+    if(snap&&!snap.empty){ showMsg("Vous avez déjà candidaté à cette mission. Suivez son statut dans votre compte."); if(btn){ btn.disabled=false; btn.textContent="Envoyer ma candidature"; } return null; }
+    var data=buildCandidatureData(target,FB.profile||{},fields,FB.user.uid);
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    return FB.db.collection("candidatures").add(data);
+  }).then(function(res){
+    if(!res) return;
+    showMsg('Candidature envoyée ✓ Vous pouvez suivre son statut « En attente » dans votre compte. <a href="#/compte">Voir mes candidatures</a>',true);
+    if(btn){ btn.disabled=true; btn.textContent="Candidature envoyée ✓"; if(window.translateDom) translateDom(btn); }
+    pendingApplyId="";
+  }).catch(function(err){
+    showMsg(esc(authErrorMsg(err)));
+    if(btn){ btn.disabled=false; btn.textContent="Envoyer ma candidature"; if(window.translateDom) translateDom(btn); }
+  });
+});
+/* Accueil : les 3 fiches mises en avant contiennent aussi le formulaire intégré. */
+function enhanceHomeMissions(){
+  document.querySelectorAll(".home-mission[data-apply-id]").forEach(function(card){
+    var old=card.querySelector(".home-inline-apply"); if(old) old.remove();
+    var link=card.querySelector('a.btn[href^="#/missions/"]'); if(link) link.remove();
+    var target=applyTarget(card.getAttribute("data-apply-kind"),card.getAttribute("data-apply-id"),card.getAttribute("data-apply-title"),
+      card.getAttribute("data-apply-domaine"),"","Global Alliance",card.getAttribute("data-apply-secteur"));
+    var wrap=document.createElement("div"); wrap.className="home-inline-apply";
+    wrap.innerHTML=inlineApplyHTML(target,"accueil",false);
+    card.appendChild(wrap);
+  });
+  if(window.translateDom) translateDom(document.body);
+}
 /* ---------- Connexion / inscription ---------- */
 function openLogin(push){
   if(push!==false&&location.hash!=="#/connexion") location.hash="/connexion";
@@ -2350,7 +2840,7 @@ function openLogin(push){
   document.getElementById("loginForm").addEventListener("submit",function(e){
     e.preventDefault();
     FB.auth.signInWithEmailAndPassword(fieldVal("loginEmail"),document.getElementById("loginPassword").value)
-      .then(function(){ location.hash="/compte"; })
+      .then(function(){ var dest=pendingReturn; pendingReturn=""; if(dest){ location.hash=dest.slice(1); routeFromHash(dest); if(pendingApplyId) setTimeout(function(){ openInlineApply(pendingApplyId); },350); } else location.hash="/compte"; })
       .catch(function(err){ setMsg("loginMsg",authErrorMsg(err)); });
   });
   document.getElementById("forgotBtn").addEventListener("click",function(){
@@ -2412,7 +2902,7 @@ function openRegister(type,push){
         region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,
         domaine:fieldVal("regDomaine"),presentation:fieldVal("regPresentation"),telephone:fieldVal("regTelephone"),
         admin:false,confiance:false,grade:"",roles:[],poste:"",
-        permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false}};
+        permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false,confiance:false}};
     }else{
       var doms=[]; document.querySelectorAll('input[name="regDomaines"]:checked').forEach(function(c){ doms.push(c.value); });
       profile={type:"benevole",prenom:fieldVal("regPrenom"),nom:fieldVal("regNom"),
@@ -2421,14 +2911,14 @@ function openRegister(type,push){
         domainesInteret:doms,disponibilites:fieldVal("regDispo"),competences:fieldVal("regCompetences"),
         telephone:fieldVal("regTelephone"),
         admin:false,confiance:false,grade:"",roles:[],poste:"",
-        permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false}};
+        permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false,confiance:false}};
     }
     profile.membreDepuis=new Date().toISOString().slice(0,10);
     FB.auth.createUserWithEmailAndPassword(email,password).then(function(cred){
       profile.createdAt=firebase.firestore.FieldValue.serverTimestamp();
       return FB.db.collection("users").doc(cred.user.uid).set(profile);
     }).then(function(){
-      location.hash="/compte";
+      var dest=pendingReturn; pendingReturn=""; if(dest){ location.hash=dest.slice(1); routeFromHash(dest); if(pendingApplyId) setTimeout(function(){ openInlineApply(pendingApplyId); },350); } else location.hash="/compte";
     }).catch(function(err){ setMsg("registerMsg",authErrorMsg(err)); });
   });
 }
@@ -2537,6 +3027,7 @@ function candidatureCardHTML(c,mode){
       +(c.benevoleTelephone?' · <span data-no-i18n>'+esc(c.benevoleTelephone)+'</span>':"")+'</p>';
   }
   if(mode==="admin"&&c.associationNom) h+='<p><strong>Association :</strong> <span data-no-i18n>'+esc(c.associationNom)+'</span></p>';
+  if(c.missionKind||c.domaine) h+='<div class="meta" style="margin:8px 0">'+(c.missionKind?'<span>'+(c.missionKind==="exemple"?"Mission d\'exemple":c.missionKind==="association"?"Mission d\'association":"Mission type")+'</span>':"")+(c.domaine?'<span>'+esc(c.domaine)+'</span>':"")+(c.secteur?'<span class="sector">Secteur : <span data-no-i18n>'+esc(c.secteur)+'</span></span>':"")+'</div>';
   if(c.motivation) h+='<p data-no-i18n>'+esc(c.motivation)+'</p>';
   if(c.disponibilites) h+='<p><strong>Disponibilités :</strong> <span data-no-i18n>'+esc(c.disponibilites)+'</span></p>';
   if(c.competences) h+='<p><strong>Compétences :</strong> <span data-no-i18n>'+esc(c.competences)+'</span></p>';
@@ -2597,10 +3088,18 @@ function loadMyMissions(){
 function openMissionForm(editId,push){
   var hash=editId?"#/modifier-mission/"+editId:"#/creer-mission";
   if(push!==false&&location.hash!==hash) location.hash=hash.slice(1);
-  if(!fbConfigured()){ accountShell("Créer une mission","Pour les associations",unavailableHTML()); bindUnavailableCopy(); return; }
-  if(!FB.user){
+  if(!fbConfigured()){
+    pendingReturn="#/creer-mission"; pendingApplyId="";
     accountShell("Créer une mission","Pour les associations",
-      '<p class="sub" style="margin-top:0">Pour créer une mission, connectez-vous avec le compte de votre association, ou créez-en un.</p>'
+      '<p class="sub" style="margin-top:0">Pour créer une mission, connectez-vous avec le compte de votre association, ou créez-en un. Vous reviendrez ensuite directement au formulaire de création de mission.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="#/inscription/association">Créer un compte association</a><a class="btn btn-ghost" href="#/connexion">Se connecter</a></div>'
+      +'<div class="note" style="margin-top:22px">Service momentanément indisponible.</div>');
+    return;
+  }
+  if(!FB.user){
+    pendingReturn="#/creer-mission"; pendingApplyId="";
+    accountShell("Créer une mission","Pour les associations",
+      '<p class="sub" style="margin-top:0">Pour créer une mission, connectez-vous avec le compte de votre association, ou créez-en un. Vous reviendrez ensuite directement au formulaire de création de mission.</p>'
       +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary" href="#/inscription/association">Créer un compte association</a><a class="btn btn-ghost" href="#/connexion">Se connecter</a></div>');
     return;
   }
@@ -2608,8 +3107,10 @@ function openMissionForm(editId,push){
   var p=FB.profile||{};
   if(p.type!=="association"&&!permOf(p).administrateur){
     accountShell("Créer une mission","Pour les associations",
-      '<div class="note">La création de missions est réservée aux comptes associations. Votre compte actuel est un compte bénévole : vous pouvez postuler aux missions publiées.</div>'
-      +'<div style="margin-top:18px"><a class="btn btn-primary" href="#/missions">Voir les missions</a></div>');
+      '<div class="note">La création de missions est réservée aux comptes associations. Votre compte actuel est un compte bénévole : pour publier une mission, il faut un compte association, créé avec l\'adresse e-mail de l\'association.</div>'
+      +'<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-amber" type="button" id="logoutForAsso">Se déconnecter et créer un compte association</button><a class="btn btn-primary" href="#/missions">Voir les missions</a></div>');
+    var lb=document.getElementById("logoutForAsso");
+    if(lb) lb.addEventListener("click",function(){ pendingReturn="#/creer-mission"; FB.auth.signOut().then(function(){ location.hash="/inscription/association"; routeFromHash("#/inscription/association"); }); });
     return;
   }
   var renderForm=function(m){
@@ -2648,24 +3149,26 @@ function openMissionForm(editId,push){
         ville:fieldVal("misVille"),region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,
         nombreBenevoles:fieldVal("misNb"),competences:fieldVal("misCompetences"),
         updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-      var done=function(statut){
+      var done=function(statut,missionId){
         accountShell(editId?"Mission enregistrée":"Mission créée","Pour les associations",
           '<div class="note"><strong>'+(statut==="Publiée"?"Votre mission est publiée.":"Votre mission est en attente de validation.")+'</strong><br>'
           +(statut==="Publiée"?"Elle apparaît dès maintenant sur la page Missions, avec les filtres par catégorie et par secteur, et les bénévoles peuvent y postuler."
                               :"Global Alliance la relit avant publication. Vous retrouverez son statut dans votre compte, et les candidatures reçues y apparaîtront dès sa publication.")
-          +'</div><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/compte">Retour à mon compte</a><a class="btn btn-ghost" href="#/missions">Voir les missions</a></div>');
+          +'</div><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/compte">Voir mes missions</a>'
+          +(statut==="Publiée"&&missionId?'<a class="btn btn-ghost" href="#/mission/'+esc(missionId)+'">Voir la fiche publiée</a>':"")
+          +'<a class="btn btn-ghost" href="#/creer-mission">Créer une autre mission</a><a class="btn btn-ghost" href="#/missions">Voir les missions</a></div>');
       };
       if(editId){
         var statut=(m.statut==="Clôturée")?"Clôturée":initialMissionStatus(confiance||m.statut==="Publiée");
         data.statut=statut;
-        FB.db.collection("missions").doc(editId).update(data).then(function(){ done(statut); })
+        FB.db.collection("missions").doc(editId).update(data).then(function(){ done(statut,editId); })
           .catch(function(err){ setMsg("missionMsg",authErrorMsg(err)); });
       }else{
         data.associationId=FB.user.uid;
         data.associationNom=p.nom||"";
         data.statut=initialMissionStatus(confiance);
         data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-        FB.db.collection("missions").add(data).then(function(){ done(data.statut); })
+        FB.db.collection("missions").add(data).then(function(ref){ done(data.statut,ref&&ref.id); })
           .catch(function(err){ setMsg("missionMsg",authErrorMsg(err)); });
       }
     });
@@ -2684,14 +3187,21 @@ function openMissionForm(editId,push){
 }
 /* ---------- Fiche mission d'association + candidature ---------- */
 function publishedCardHTML(item){
-  return '<article class="cat-mission"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="tag" style="background:var(--teal-bg);color:var(--teal);font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block">Mission d\'association</span>'
-    +'<span class="tag" style="background:var(--amber-bg);color:#7a5a00;font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block">'+esc(item.d)+'</span></div>'
+  var target=applyTarget("association",item.id,item.t,item.d,item.associationId||"",item.associationNom||"",sectorLabel(item));
+  return '<article class="cat-mission"><div class="mission-tags"><span class="tag-pill tag-asso">Mission d\'association</span>'
+    +'<span class="tag-pill tag-domain">'+esc(item.d)+'</span></div>'
     +'<h3 data-no-i18n>'+esc(item.t)+'</h3><p data-no-i18n>'+esc(item.desc)+'</p>'
     +(item.associationNom?'<p><strong>Association :</strong> <span data-no-i18n>'+esc(item.associationNom)+'</span></p>':"")
     +'<div class="meta"><span>'+placeLabel(item.place)+'</span><span>'+rythmeLabel(item.rythme)+'</span><span class="sector">Secteur : '+esc(sectorLabel(item))+'</span>'
+    +(item.lieuPrecis?'<span data-no-i18n>'+esc(item.lieuPrecis)+'</span>':"")
     +(item.dates?'<span data-no-i18n>'+esc(item.dates)+'</span>':"")
     +(item.nombreBenevoles?'<span>'+esc(item.nombreBenevoles)+' bénévole(s) recherché(s)</span>':"")+'</div>'
-    +'<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/mission/'+esc(item.id)+'">Voir la fiche et postuler</a></div></article>';
+    +(item.taches||item.competences?'<div class="mission-detail-grid">'
+      +(item.taches?'<div><h4>Tâches confiées aux bénévoles</h4><p data-no-i18n style="color:var(--ink-2);margin:0">'+esc(item.taches)+'</p></div>':"")
+      +(item.competences?'<div><h4>Compétences recherchées</h4><p data-no-i18n style="color:var(--ink-2);margin:0">'+esc(item.competences)+'</p></div>':"")
+      +'</div>':"")
+    +inlineApplyHTML(target,"missions",false)
+    +'<div style="margin-top:12px"><a class="cat-link" href="#/mission/'+esc(item.id)+'">Voir la fiche complète →</a></div></article>';
 }
 function openMissionDetail(id,push){
   if(push!==false&&location.hash!=="#/mission/"+id) location.hash="/mission/"+id;
@@ -2702,19 +3212,7 @@ function openMissionDetail(id,push){
       return;
     }
     var p=FB.profile||{};
-    var applyBlock;
-    if(!FB.user){
-      applyBlock='<div class="side-card"><h3>Postuler à cette mission</h3><p>Connectez-vous avec votre compte bénévole, ou créez-en un, pour envoyer votre candidature directement sur le site.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/inscription/benevole">Créer un compte bénévole</a><a class="btn btn-ghost" href="#/connexion">Se connecter</a></div></div>';
-    }else if(p.type==="association"){
-      applyBlock='<div class="side-card"><h3>Postuler à cette mission</h3><p>Les candidatures sont réservées aux comptes bénévoles. Votre compte actuel est un compte association.</p><a class="btn btn-primary" href="#/compte">Retour à mon compte</a></div>';
-    }else{
-      applyBlock='<form class="form-card" id="applyForm"><h3 style="margin-bottom:16px">Postuler à cette mission</h3>'
-        +'<div class="field"><label for="applyMotivation">Votre motivation *</label><textarea id="applyMotivation" required placeholder="Pourquoi cette mission vous intéresse…"></textarea></div>'
-        +'<div class="field"><label for="applyDispo">Vos disponibilités</label><input id="applyDispo" value="'+esc(p.disponibilites||"")+'" placeholder="Ex. : les samedis, ou deux heures par semaine"></div>'
-        +'<div class="field"><label for="applyCompetences">Vos compétences</label><textarea id="applyCompetences" placeholder="Compétences utiles pour cette mission…">'+esc(p.competences||"")+'</textarea></div>'
-        +'<p class="privacy-note">Vos coordonnées de contact (nom, ville, téléphone) ne sont transmises qu\'à l\'association concernée et aux administrateurs. '+EMAIL_MENTION+'</p>'
-        +'<button class="btn btn-primary" type="submit" style="width:100%">Envoyer ma candidature</button><p id="applyMsg" role="status"></p></form>';
-    }
+    var applyBlock='<div class="side-card" style="padding:0;border:0;background:transparent">'+inlineApplyHTML(applyTarget("association",id,m.titre||"",m.domaine||"",m.associationId||"",m.associationNom||"",sectorLabelFromFields(m)),"fiche",true)+'</div>';
     accountShell(m.titre||"Mission","Missions des associations",
       '<div class="cat-layout" style="padding-bottom:0"><div class="cat-main">'
       +'<article class="cat-mission"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="tag" style="background:var(--teal-bg);color:var(--teal);font-weight:800;font-size:.78rem;padding:5px 10px;border-radius:999px;display:inline-block">Mission d\'association</span>'+statusBadge(m.statut)+'</div>'
@@ -2731,21 +3229,6 @@ function openMissionDetail(id,push){
       +(m.dates?'<li><strong>Dates :</strong> <span data-no-i18n>'+esc(m.dates)+'</span></li>':"")
       +(m.nombreBenevoles?'<li><strong>Bénévoles recherchés :</strong> '+esc(m.nombreBenevoles)+'</li>':"")
       +'</ul></div>'+applyBlock+'</aside></div>');
-    var form=document.getElementById("applyForm");
-    if(form) form.addEventListener("submit",function(e){
-      e.preventDefault();
-      FB.db.collection("candidatures").where("benevoleId","==",FB.user.uid).where("missionId","==",id).get().then(function(snap){
-        if(!snap.empty){ setMsg("applyMsg","Vous avez déjà candidaté à cette mission. Suivez son statut dans votre compte."); return null; }
-        return FB.db.collection("candidatures").add({
-          missionId:id,missionTitre:m.titre||"",associationId:m.associationId||"",associationNom:m.associationNom||"",
-          benevoleId:FB.user.uid,benevoleNom:profileDisplayName(p),benevoleVille:p.ville||"",benevoleCodePostal:p.codePostal||"",benevoleTelephone:p.telephone||"",
-          motivation:fieldVal("applyMotivation"),disponibilites:fieldVal("applyDispo"),competences:fieldVal("applyCompetences"),
-          statut:"En attente",createdAt:firebase.firestore.FieldValue.serverTimestamp()
-        });
-      }).then(function(res){
-        if(res) setMsg("applyMsg","Candidature envoyée ✓ L'association concernée peut maintenant l'accepter ou la refuser ; suivez son statut dans votre compte.",true);
-      }).catch(function(err){ setMsg("applyMsg",authErrorMsg(err)); });
-    });
   };
   var cached=null;
   publishedMissions.forEach(function(m){ if(m.id===id) cached=m; });
@@ -2878,6 +3361,7 @@ function renderAdmin(){
     if(!target) return;
     var permissions=Object.assign({},target.permissions||{});
     permissions[key]=val;
+    if(key==="associationConfiance") permissions.confiance=val;
     if(key==="administrateur"&&val){ permissions.moderateurMissions=true; permissions.gestionCandidatures=true; }
     var upd={permissions:permissions};
     if(key==="administrateur") upd.admin=val;
@@ -2886,7 +3370,7 @@ function renderAdmin(){
       target.permissions=permissions;
       if(key==="administrateur") target.admin=val;
       if(key==="associationConfiance") target.confiance=val;
-      if(uid===FB.user.uid){ FB.profile.permissions=permissions; if(key==="administrateur") FB.profile.admin=val; }
+      if(uid===FB.user.uid){ FB.profile.permissions=permissions; if(key==="administrateur") FB.profile.admin=val; if(key==="associationConfiance") FB.profile.confiance=val; }
       renderAdmin();
       setMsg("adminMsg","Permission mise à jour ✓",true);
     }).catch(function(err){ setMsg("adminMsg",authErrorMsg(err)); cb.checked=!val; });
@@ -2954,12 +3438,15 @@ function initFirebase(){
         FB.profile=doc.exists?doc.data():null;
         FB.profileLoaded=true;
         updateAccountBtn();
+        enhanceHomeMissions();
         var h=location.hash||"";
-        if(h.indexOf("#/compte")===0||h.indexOf("#/connexion")===0||h.indexOf("#/inscription")===0||h.indexOf("#/creer-mission")===0||h.indexOf("#/modifier-mission")===0||h.indexOf("#/admin")===0||h.indexOf("#/mission/")===0) routeFromHash(h);
+        if(h.indexOf("#/compte")===0||h.indexOf("#/connexion")===0||h.indexOf("#/inscription")===0||h.indexOf("#/creer-mission")===0||h.indexOf("#/modifier-mission")===0||h.indexOf("#/admin")===0||h.indexOf("#/mission/")===0||h.indexOf("#/missions")===0) routeFromHash(h);
+        if(pendingApplyId&&(h.indexOf("#/missions")===0||h.indexOf("#/mission/")===0||h==="#/"||h==="")) setTimeout(function(){ openInlineApply(pendingApplyId); },250);
       }).catch(function(){ FB.profileLoaded=true; });
     }else{
+      enhanceHomeMissions();
       var h2=location.hash||"";
-      if(h2.indexOf("#/compte")===0||h2.indexOf("#/admin")===0||h2.indexOf("#/creer-mission")===0) routeFromHash(h2);
+      if(h2.indexOf("#/compte")===0||h2.indexOf("#/admin")===0||h2.indexOf("#/creer-mission")===0||h2.indexOf("#/missions")===0||h2.indexOf("#/mission/")===0) routeFromHash(h2);
     }
   });
 }
@@ -2985,8 +3472,9 @@ function openMissions(state,push){
   var catSlug=dom?dom.slug:'';
   homeMain.hidden=true; app.hidden=false;
   var listTypes=missions.filter(function(m){ return (!dom||domainForMission(m)===dom)&&(!info||info.filter(m)); });
+  var listExamples=exampleMissions.filter(function(m){ return (!dom||domainForMission(m)===dom)&&(!info||info.filter(m)); });
   var listPub=publishedItems().filter(function(m){ return (!dom||m.d===dom.name||m.d===dom.short)&&(!info||info.filter(m)); });
-  var list=listPub.concat(listTypes);
+  var list=listPub.concat(listExamples).concat(listTypes);
   /* Titre + fil d'Ariane uniques */
   var titleSector=!info?'':(info.kind==='distance'?' — à distance / distanciel':info.kind==='ville'?' à '+info.city.name:info.kind==='departement'?' en '+info.dept.name+' ('+info.dept.code+')':' en '+info.reg.name);
   var h1='Missions'+(dom?' '+dom.short:'')+titleSector;
@@ -3000,29 +3488,34 @@ function openMissions(state,push){
     if(info&&!dom) crumb+='<span>›</span><span aria-current="page">'+info.short+'</span>';
   }
   /* Compteurs partagés : par catégorie dans le secteur courant, par secteur dans la catégorie courante */
-  function countInSector(d){ return missionsForCategory(d).filter(function(m){ return !info||info.filter(m); }).length+publishedItems().filter(function(m){ return (m.d===d.name||m.d===d.short)&&(!info||info.filter(m)); }).length; }
-  var totalInSector=missions.filter(function(m){ return !info||info.filter(m); }).length+publishedItems().filter(function(m){ return !info||info.filter(m); }).length;
+  function countInSector(d){ return missionsForCategory(d).filter(function(m){ return !info||info.filter(m); }).length+examplesForCategory(d).filter(function(m){ return !info||info.filter(m); }).length+publishedItems().filter(function(m){ return (m.d===d.name||m.d===d.short)&&(!info||info.filter(m)); }).length; }
+  var totalInSector=missions.filter(function(m){ return !info||info.filter(m); }).length+exampleMissions.filter(function(m){ return !info||info.filter(m); }).length+publishedItems().filter(function(m){ return !info||info.filter(m); }).length;
   var catChips='<button type="button" data-ucat="" class="'+(!dom?'active':'')+'">Toutes les catégories · '+totalInSector+'</button>'+domains.map(function(d){ return '<button type="button" data-ucat="'+d.slug+'" class="'+(dom===d?'active':'')+'">'+d.short+' · '+countInSector(d)+'</button>'; }).join('');
   var distActive=(state.kind==='distance');
   /* Parcourir par secteur : compteurs dans la catégorie courante */
   var sectorBrowse='';
   if(dom){ sectorBrowse='<div class="geo-chips">'+catSectorChipsHTML(dom,state.kind||'',state.kind==='departement'&&info?info.value:(state.kind==='ville'&&info?info.value:(state.kind==='region'&&info?info.value:'')))+'</div>'; }
   else{
-    sectorBrowse='<div class="geo-chips">'+REGIONS.map(function(r){ return '<button type="button" data-region="'+r.slug+'">'+r.name+' · <span class="nb">'+(missionsForRegion(r).length+publishedItems().filter(function(m){ return missionInRegion(m,r); }).length)+'</span></button>'; }).join('')+'<button type="button" data-distance="1">À distance — partout · <span class="nb">'+(missions.filter(function(m){return m.z.indexOf('national')>-1;}).length+publishedItems().filter(function(m){return m.z.indexOf('national')>-1;}).length)+'</span></button></div>';
-    if(info&&info.kind==='region'){ sectorBrowse+='<h3 style="margin:16px 0 10px;font-size:1rem">Départements de la région</h3><div class="geo-chips">'+info.reg.depts.map(function(d){ return '<button type="button" data-dept="'+d.code+'">'+d.code+' — '+d.name+' · <span class="nb">'+(missionsForDept(d).length+publishedItems().filter(function(m){ return missionInDept(m,d); }).length)+'</span></button>'; }).join('')+'</div>'; }
-    if(info&&info.kind==='departement'){ sectorBrowse+='<h3 style="margin:16px 0 10px;font-size:1rem">Villes du département</h3><div class="geo-chips">'+info.dept.cities.map(function(c){ return '<button type="button" data-city="'+c.slug+'">'+c.name+' · <span class="nb">'+(missionsForCity(c).length+publishedItems().filter(function(m){ return missionInCity(m,c); }).length)+'</span></button>'; }).join('')+'</div>'; }
+    sectorBrowse='<div class="geo-chips">'+REGIONS.map(function(r){ return '<button type="button" data-region="'+r.slug+'">'+r.name+' · <span class="nb">'+(missionsForRegion(r).length+exampleMissions.filter(function(m){ return missionInRegion(m,r); }).length+publishedItems().filter(function(m){ return missionInRegion(m,r); }).length)+'</span></button>'; }).join('')+'<button type="button" data-distance="1">À distance — partout · <span class="nb">'+(missions.filter(function(m){return m.z.indexOf('national')>-1;}).length+exampleMissions.filter(function(m){return m.z.indexOf('national')>-1;}).length+publishedItems().filter(function(m){return m.z.indexOf('national')>-1;}).length)+'</span></button></div>';
+    if(info&&info.kind==='region'){ sectorBrowse+='<h3 style="margin:16px 0 10px;font-size:1rem">Départements de la région</h3><div class="geo-chips">'+info.reg.depts.map(function(d){ return '<button type="button" data-dept="'+d.code+'">'+d.code+' — '+d.name+' · <span class="nb">'+(missionsForDept(d).length+exampleMissions.filter(function(m){ return missionInDept(m,d); }).length+publishedItems().filter(function(m){ return missionInDept(m,d); }).length)+'</span></button>'; }).join('')+'</div>'; }
+    if(info&&info.kind==='departement'){ sectorBrowse+='<h3 style="margin:16px 0 10px;font-size:1rem">Villes du département</h3><div class="geo-chips">'+info.dept.cities.map(function(c){ return '<button type="button" data-city="'+c.slug+'">'+c.name+' · <span class="nb">'+(missionsForCity(c).length+exampleMissions.filter(function(m){ return missionInCity(m,c); }).length+publishedItems().filter(function(m){ return missionInCity(m,c); }).length)+'</span></button>'; }).join('')+'</div>'; }
   }
   var catBrowse=domains.map(function(d){ if(dom===d) return ''; var nb=countInSector(d); if(info) return '<button type="button" data-catsector="'+catSectorAttr(d,state.kind,state.kind==='distance'?'partout':state.value)+'">'+d.short+' · '+nb+' mission'+(nb>1?'s':'')+' dans ce secteur →</button>'; return '<button type="button" data-slug="'+d.slug+'">'+d.short+' · '+nb+' mission'+(nb>1?'s':'')+' →</button>'; }).join('');
   var cards='<h2 style="font-size:1.35rem;margin-bottom:14px">Missions des associations</h2>'
     +(listPub.length?listPub.map(function(m){ return publishedCardHTML(m); }).join('')
-      :'<div class="note" style="margin-bottom:18px">Aucune mission d\u2019association publiée ne correspond à ce filtre pour le moment. Vous représentez une association ? <a href="#/inscription/association" style="font-weight:700">Créez votre compte association</a> et publiez votre mission.</div>')
+      :'<div class="note" style="margin-bottom:18px">Aucune mission d\u2019association publiée ne correspond à ce filtre pour le moment. Vous représentez une association ? <a href="#/inscription/association" style="font-weight:700">Créez votre compte association</a>, puis <a href="#/creer-mission" style="font-weight:700">créez votre mission</a>.</div>')
+    +'<h2 style="font-size:1.35rem;margin:26px 0 8px">Missions d\'exemple — une par domaine</h2>'
+    +'<p style="color:var(--ink-2);margin:0 0 14px">Une mission d\'exemple complète pour chaque domaine, présentée par Global Alliance. Elles sont distinctes des missions publiées par les associations.</p>'
+    +(listExamples.length?listExamples.map(function(m){ return exampleMissionCardHTML(m,info?info.sec:null); }).join('')
+      :'<div class="note" style="margin-bottom:18px">Aucune mission d\'exemple ne correspond à ce filtre.</div>')
     +'<h2 style="font-size:1.35rem;margin:26px 0 14px">Missions types</h2>'
     +(listTypes.length?listTypes.map(function(m){ return missionRowHTML(m,info?info.sec:null); }).join('')
       :'<div class="note">Aucune mission type ne correspond à ce filtre combiné pour le moment. Élargissez la catégorie ou le secteur — les missions à distance restent ouvertes partout.</div>');
-  var summary=listPub.length+' mission'+(listPub.length>1?'s':'')+' d\u2019association publiée'+(listPub.length>1?'s':'')+' · '+listTypes.length+' mission'+(listTypes.length>1?'s':'')+' type'+(listTypes.length>1?'s':'')+' · Catégorie : '+(dom?dom.short:'Toutes les catégories')+' · Secteur : '+(info?info.label:'Tous les secteurs');
+  var summary=listPub.length+' mission'+(listPub.length>1?'s':'')+' d\u2019association publiée'+(listPub.length>1?'s':'')+' · '+listExamples.length+' mission'+(listExamples.length>1?'s':'')+' d\'exemple · '+listTypes.length+' mission'+(listTypes.length>1?'s':'')+' type'+(listTypes.length>1?'s':'')+' · Catégorie : '+(dom?dom.short:'Toutes les catégories')+' · Secteur : '+(info?info.label:'Tous les secteurs');
   var candSec=info?info.sec:{};
   app.innerHTML='<div class="wrap"><nav class="breadcrumb">'+crumb+'</nav>'
-    +'<div class="cat-hero">'+(dom?'<span class="ico-lg">'+dom.icon+'</span>':'')+'<p class="kicker" style="color:var(--amber)">Missions · Catégories et secteurs</p><h1>'+h1+'</h1><p>Un seul système : filtrez en même temps par catégorie et par secteur (région, département, ville ou distanciel). Les missions publiées par les associations apparaissent en premier, distinctes des missions types du réseau.</p><div class="meta"><span>'+summary+'</span></div></div>'
+     +'<div class="cat-hero">'+(dom?'<span class="ico-lg">'+dom.icon+'</span>':'')+'<p class="kicker" style="color:var(--amber)">Missions · Catégories et secteurs</p><h1>'+h1+'</h1><p>Un seul système : filtrez en même temps par catégorie et par secteur (région, département, ville ou distanciel). Les missions publiées par les associations apparaissent en premier, puis une mission d\'exemple complète par domaine, puis les missions types. Chaque fiche contient son formulaire de candidature intégré.</p><div class="meta"><span>'+summary+'</span></div></div>'
+    +'<div class="create-mission-band"><div><h2>Vous représentez une association ?</h2><p>Créez votre mission directement sur le site, puis recevez les candidatures des bénévoles dans votre compte.</p></div><a class="btn btn-amber" href="#/creer-mission">Créer une mission</a></div>'
     +'<div class="sector-bar" aria-label="Filtre combiné catégorie et secteur" style="margin-top:18px"><div style="flex:1 1 100%"><strong>Filtre combiné — catégorie + secteur</strong></div>'
     +'<div class="sf" style="flex:1 1 100%"><label>Catégorie</label><div class="cat-tabs" style="margin-top:2px">'+catChips+'</div></div>'
     +'<div class="sf"><label for="uRegion">Région</label><select id="uRegion"></select></div><div class="sf"><label for="uDept">Département</label><select id="uDept"></select></div><div class="sf"><label for="uVille">Ville</label><select id="uVille"></select></div>'
@@ -3031,7 +3524,8 @@ function openMissions(state,push){
     +'<p class="count">'+summary+'</p>'
     +'<div class="cat-layout"><div class="cat-main">'+cards+'</div>'
     +'<aside>'
-    +'<div class="side-card"><h3>Candidater avec ce filtre</h3><p>Le formulaire sera pré-rempli avec '+(dom?'la catégorie « '+dom.name+' »':'la catégorie de votre choix')+(info?' et le secteur « '+info.label+' »':'')+'.</p><button class="btn btn-amber" type="button" data-candidature="'+(dom?dom.name:'')+'" data-secregion="'+(candSec.region||'')+'" data-secdept="'+(candSec.dept||'')+'" data-seccity="'+(candSec.city||'')+'" style="width:100%">Je propose mon aide</button></div>'
+    +'<div class="side-card"><h3>Postulez directement dans chaque fiche</h3><p>Chaque fiche mission ci-contre contient son formulaire de candidature intégré : ouvrez « Postuler directement ici », le formulaire est pré-rempli avec votre profil bénévole.</p><a class="btn btn-primary" href="#/inscription/benevole" style="width:100%">Créer un compte bénévole</a></div>'
+    +'<div class="side-card"><h3>Vous représentez une association ?</h3><p>Créez votre mission directement sur le site, puis recevez les candidatures des bénévoles dans votre compte.</p><a class="btn btn-amber" href="#/creer-mission" style="width:100%">Créer une mission</a></div>'
     +(dom?'<div class="side-card"><h3>Ce que vous pourrez faire</h3><ul>'+dom.tasks.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div><div class="side-card"><h3>Profil recherché</h3><ul>'+dom.skills.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>':'')
     +'<div class="side-card"><h3>Parcourir par catégorie</h3><div class="other-cats">'+catBrowse+'</div></div>'
     +'<div class="side-card"><h3>Parcourir par secteur</h3>'+sectorBrowse+'</div>'
@@ -3146,6 +3640,7 @@ document.addEventListener('click',function(e){
   routeFromHash(href);
 });
 window.addEventListener('popstate',function(){ routeFromHash(); });
+enhanceHomeMissions();
 routeFromHash();
 </script>
 </body>
