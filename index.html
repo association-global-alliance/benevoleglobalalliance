@@ -3352,13 +3352,13 @@ function openRegister(type,push){
         admin:false,confiance:false,grade:"",roles:[],poste:"",
         permissions:{administrateur:false,moderateurMissions:false,gestionCandidatures:false,associationConfiance:false,confiance:false}};
     }
-    profile.emailNotification=fieldVal("regEmailNotif");
+    var notifEmail=fieldVal("regEmailNotif"); /* contacts uniquement, jamais dans users */
     profile.membreDepuis=new Date().toISOString().slice(0,10);
     FB.auth.createUserWithEmailAndPassword(email,password).then(function(cred){
       profile.createdAt=firebase.firestore.FieldValue.serverTimestamp();
       return FB.db.collection("users").doc(cred.user.uid).set(profile).then(function(){
         var jobs=[syncAlertPrefs(cred.user.uid,profile),syncAnnuaireEntry(cred.user.uid,profile)];
-        if(profile.emailNotification) jobs.push(FB.db.collection("contacts").doc(cred.user.uid).set({emailNotification:profile.emailNotification,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){ return null; }));
+        if(notifEmail) jobs.push(FB.db.collection("contacts").doc(cred.user.uid).set({emailNotification:notifEmail,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){ return null; }));
         return Promise.all(jobs);
       });
     }).then(function(){
@@ -3477,7 +3477,8 @@ function openAccount(push){
   document.getElementById("profileForm").addEventListener("submit",function(e){
     e.preventDefault();
     var sec=readSectorFields("prof");
-    var upd={ville:fieldVal("profVille"),codePostal:fieldVal("profCp"),region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,telephone:fieldVal("profTelephone"),emailNotification:fieldVal("profEmailNotif")};
+    var upd={ville:fieldVal("profVille"),codePostal:fieldVal("profCp"),region:sec.region,departement:sec.departement,villeSlug:sec.villeSlug,telephone:fieldVal("profTelephone")};
+    var notifEmail=fieldVal("profEmailNotif"); /* contacts uniquement, jamais dans users */
     if(isAsso){
       upd.nom=fieldVal("profNom"); upd.rnaSiret=fieldVal("profRna"); upd.contactNom=fieldVal("profContact");
       upd.adresse=fieldVal("profAdresse"); upd.domaine=fieldVal("profDomaine"); upd.presentation=fieldVal("profPresentation");
@@ -3489,12 +3490,15 @@ function openAccount(push){
     }
     FB.db.collection("users").doc(FB.user.uid).update(upd).then(function(){
       Object.keys(upd).forEach(function(k){ FB.profile[k]=upd[k]; });
-      return Promise.all([syncNotificationContact(upd.emailNotification),
+      FB.profile.emailNotification=notifEmail;
+      return Promise.all([syncNotificationContact(notifEmail),
         syncAlertPrefs(FB.user.uid,FB.profile),syncAnnuaireEntry(FB.user.uid,FB.profile)]);
     }).then(function(){
       setMsg("profileMsg","Profil enregistré ✓",true);
     }).catch(function(err){ setMsg("profileMsg",authErrorMsg(err)); });
   });
+  /* Pré-remplir l'e-mail de notification depuis contacts (jamais stocké dans users). */
+  (function(){ var inp=document.getElementById("profEmailNotif"); if(inp&&!inp.value&&FB.user) resolveNotificationEmail(FB.user.uid).then(function(em){ if(em&&!inp.value) inp.value=em; }); })();
   /* Auto-réparation des miroirs alertes / annuaire pour les comptes existants. */
   syncAlertPrefs(FB.user.uid,p); syncAnnuaireEntry(FB.user.uid,p);
   loadAvisRecus("myAvisRecus",FB.user.uid);
